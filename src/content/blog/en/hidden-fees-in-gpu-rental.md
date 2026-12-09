@@ -3,7 +3,7 @@ title: "The Real Cost of Renting a GPU: What the Hourly Price Leaves Out"
 description: "Storage while stopped, bandwidth, deposits and card holds, setup and idle time, billing minimums and card fees on Vast.ai, RunPod, Lambda, AWS and GPUFlow."
 excerpt: "The hourly price is often less than half of what a GPU rental costs. Here is every extra charge we could confirm on the main platforms in September 2026, with the source for each and a worked example."
 pubDate: 2026-02-15
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "en"
 category: "pricing"
 featured: false
@@ -17,7 +17,7 @@ faq:
   - question: "Which GPU rental platforms charge for bandwidth?"
     answer: "On Vast.ai each host sets a bandwidth price and every byte sent or received is billed, whatever state the instance is in. RunPod and Lambda say they charge nothing for ingress or egress. AWS gives 100 GB of data out to the internet free each month, then bills per GB."
   - question: "Is there a minimum deposit to rent a GPU?"
-    answer: "Vast.ai's minimum deposit is $5. RunPod needs at least one hour of credit for the pod you pick, and prepaid cards should deposit at least $100 per transaction. Lambda places a $10 pre-authorization on your card. GPUFlow top-ups start at $10 with no fee, and the full booked amount is held when a rental starts."
+    answer: "Vast.ai's minimum deposit is $5. RunPod needs at least one hour of credit for the pod you pick, and prepaid cards should deposit at least $100 per transaction. Lambda places a $10 pre-authorization on your card. GPUFlow top-ups start at $10, and the full booked amount is held when a rental starts."
   - question: "Does a stopped cloud GPU instance still cost money?"
     answer: "The GPU stops billing, but storage does not. A stopped AWS instance still pays for its EBS volumes and any attached Elastic IP. On Azure, a VM that is only Stopped still bills for its cores; it has to be Stopped (Deallocated) to stop the compute charge."
   - question: "What happens if my balance runs out during a GPU rental?"
@@ -74,7 +74,7 @@ Most GPU platforms are prepaid: you buy credit, then spend it. The money you par
 - **RunPod**: you need at least one hour's worth of credit for the pod you pick, and prepaid cards should deposit at least $100 per transaction. Credits are non-refundable and can't be withdrawn.
 - **Lambda** works the other way round: it bills weekly for last week's usage, and makes a $10 pre-authorization when you add a card, refunded in a few days. It accepts only major credit cards; prepaid and debit cards are declined.
 - **SaladCloud**: top-ups from $5 to $10,000, and credit expires 12 months after purchase.
-- **GPUFlow**: top-ups from $10 to $500 by card through Stripe, no fee, and credits don't expire. When you start a rental, the full booked amount is held from your credits, not a small deposit. Book 10 hours at $0.40 and $4.00 is held until the rental ends; what you didn't use comes back at that point. Bought credits can't be cashed out, and card refunds are only for a double or mistaken charge, credits that never arrived, or a legal requirement, within 60 days.
+- **GPUFlow**: top-ups from $10 to $500, by card or with Bitcoin, and credits don't expire. With a card, the processing cost comes out of the top-up: about 2.9% plus 30¢ on a US card, so $10 buys about $9.41 in credits. The form shows the figure before you pay. A Bitcoin top-up arrives in full. When you start a rental, the full booked amount is held from your credits, not a small deposit. Book 10 hours at $0.40 and $4.00 is held until the rental ends; what you didn't use comes back at that point. Bought credits can't be cashed out, and card refunds are only for a double or mistaken charge, credits that never arrived, or a legal requirement, within 60 days.
 
 ![GPUFlow rental form for a $0.35 per hour listing with 2 hours booked, showing $0.70 held from $25.00 of available credits](../_images/screens/en/renter-rent.png)
 
@@ -129,13 +129,13 @@ The hidden cost is repeated work. If your job can't restart from a checkpoint, o
 
 ## Your bank's fees
 
-Almost every GPU platform, GPUFlow included, charges in US dollars. If your card is in another currency, your bank may add its own fee:
+Almost every GPU platform charges in US dollars. If your card is in another currency, your bank may add its own fee:
 
 - Foreign transaction fees are usually 1% to 3%, and some banks charge them on purchases from foreign merchants even when the price is shown in US dollars.
 - Most Canadian credit cards charge about 2.5% on purchases in another currency.
 - In Brazil, IOF tax on international card purchases has been 3.5% since July 2025.
 
-On a $100 top-up that's $1 to $3.50 you won't see on the platform's invoice. A card without a foreign transaction fee removes most of it.
+On a $100 top-up that's $1 to $3.50 you won't see on the platform's invoice. A card without a foreign transaction fee removes most of it. GPUFlow can charge your card in your own currency instead; the exchange cost then comes out of the top-up, and the form shows what you'll get before you pay.
 
 ## A worked example: $0.34 an hour, $42 a month
 

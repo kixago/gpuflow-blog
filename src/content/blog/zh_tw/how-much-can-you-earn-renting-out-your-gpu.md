@@ -3,6 +3,7 @@ title: "出租遊戲顯示卡能賺多少？RTX 3060 到 RTX 5090 扣除手續�
 description: "2026 年出租消費級 GPU 的實際試算：目前的租用價格、平台手續費、美國、加拿大、英國、德國和法國的電費，以及每天出租 4 小時和 12 小時每月能剩下多少。"
 excerpt: "每出租一小時能拿到多少、平台抽多少、電費吃掉多少，每月又剩下多少。附上公式，讓您用自己的數字計算。"
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "zh_tw"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "出租 GPU 的電費要多少？"
     answer: "把耗電量（千瓦）乘以您每度電的價格。RTX 4090 以 450 W 的顯示卡功耗計算，在 2026 年美國平均電價每度 18.2 美分下，每小時約 $0.08；在德國每小時約 €0.17。"
   - question: "哪些國家可以提領 GPUFlow 的收益？"
-    answer: "提領透過 Stripe 進行，目前支援美國、加拿大、英國、瑞士和歐洲經濟區。"
+    answer: "銀行提領透過 Stripe 進行，目前支援美國、加拿大、英國、瑞士和歐洲經濟區。以比特幣提領則不限國家。"
 ---
 
 如果您有一張一天大部分時間都閒置的遊戲顯示卡，可以把它放到市集上出租，按小時收費。值不值得，取決於四個數字：
@@ -49,11 +50,11 @@ faq:
 
 | 平台 | 抽成 | 提領 |
 | --- | --- | --- |
-| GPUFlow | 抽 12%，您拿 88% | 透過 Stripe 匯入您的銀行帳戶。最低 $25，每次提領 $2.50。 |
+| GPUFlow | 抽 12%，您拿 88% | 透過 Stripe 匯入您的銀行帳戶，或以比特幣提領。最低 $25，每次提領 $2.50。 |
 | Vast.ai | Vast 表示刊登價格通常比主機實際收入高約 25% | Wise、PayPal 或 Stripe。最低 $20，每週開立發票。 |
 | Salad | 未公開 | PayPal、禮物卡、遊戲等 |
 
-各平台的架構也不一樣。Vast.ai 的主機執行 Ubuntu，租用者在主機上取得容器，可以透過 SSH 或 Jupyter 存取。Salad 在 Windows 10 或 11 上執行。在 GPUFlow 上，您只要在一台使用 systemd 的 Linux 電腦上執行一行指令；租用者只能透過 API 使用您的 AI 模型，[永遠無法取得您機器上的 shell](/zh_tw/is-it-safe-to-rent-out-your-gpu/)。[租用者能存取什麼、不能存取什麼](https://docs.gpuflow.app/zh-tw/providers/security/)。
+各平台的架構也不一樣。Vast.ai 的主機執行 Ubuntu，租用者在主機上取得容器，可以透過 SSH 或 Jupyter 存取。Salad 在 Windows 10 或 11 上執行。在 GPUFlow 上，您只要在 Linux、Windows 或 macOS 上執行一行指令；租用者只能透過 API 使用您的 AI 模型，[永遠無法取得您機器上的 shell](/zh_tw/is-it-safe-to-rent-out-your-gpu/)。[租用者能存取什麼、不能存取什麼](https://docs.gpuflow.app/zh-tw/providers/security/)。
 
 ## 3. 電費要多少
 
@@ -120,7 +121,7 @@ RTX 4090 以 450 W 執行一小時的電費：
 
 ## GPUFlow 支援提領的地區
 
-GPUFlow 透過 Stripe 撥款到位於**美國、加拿大、英國、瑞士和歐洲經濟區**的銀行帳戶。如果您住在其他地區，仍然可以上架 GPU，並用賺到的收益租用其他 GPU，但目前還無法提領到銀行。收益會先暫扣 7 天（註冊未滿 30 天的帳戶為 14 天）才能提領。[在 GPUFlow 收款](https://docs.gpuflow.app/zh-tw/providers/getting-paid/)。
+GPUFlow 透過 Stripe 撥款到位於**美國、加拿大、英國、瑞士和歐洲經濟區**的銀行帳戶。如果您住在其他地區，可以改用比特幣提領，最低金額同樣是 $25，手續費同樣是 $2.50。收益會先暫扣 7 天（註冊未滿 30 天的帳戶為 14 天）才能提領。[在 GPUFlow 收款](https://docs.gpuflow.app/zh-tw/providers/getting-paid/)。
 
 ## 用您自己的數字算算看
 

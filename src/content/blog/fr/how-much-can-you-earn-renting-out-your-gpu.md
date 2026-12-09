@@ -3,6 +3,7 @@ title: "Combien rapporte la location de votre GPU gaming ? De la RTX 3060 à la
 description: "Le calcul honnête pour mettre en location un GPU grand public en 2026 : prix de location actuels, commissions des plateformes, électricité aux États-Unis, au Canada, au Royaume-Uni, en Allemagne et en France, et ce qui reste chaque mois avec 4 et 12 heures louées par jour."
 excerpt: "Ce que rapporte une heure louée, ce que garde la plateforme, ce que prend votre facture d'électricité et ce qui reste chaque mois. Avec la formule pour faire le calcul avec vos propres chiffres."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "fr"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "Combien coûte l'électricité pour faire tourner un GPU mis en location ?"
     answer: "Multipliez la consommation en kilowatts par votre prix du kWh. Une RTX 4090 à sa puissance totale de 450 W coûte environ 0,08 $ de l'heure au tarif moyen américain de 2026 (18,2 cents le kWh), et environ 0,17 € de l'heure en Allemagne."
   - question: "Dans quels pays peut-on retirer ses gains GPUFlow ?"
-    answer: "Les versements passent par Stripe et fonctionnent actuellement aux États-Unis, au Canada, au Royaume-Uni, en Suisse et dans l'Espace économique européen."
+    answer: "Les versements bancaires passent par Stripe et fonctionnent actuellement aux États-Unis, au Canada, au Royaume-Uni, en Suisse et dans l'Espace économique européen. Vous pouvez retirer en Bitcoin depuis n'importe quel pays."
 ---
 
 Si vous avez un GPU gaming qui reste inactif la plus grande partie de la journée, vous pouvez le mettre en location sur une place de marché et être payé à l'heure. Que cela vaille la peine ou non dépend de quatre chiffres :
@@ -49,11 +50,11 @@ La mémoire compte autant que la vitesse. Une carte de 24 Go comme la 3090 ou l
 
 | Plateforme | Part | Versements |
 | --- | --- | --- |
-| GPUFlow | Garde 12 %, vous touchez 88 % | Sur votre compte bancaire via Stripe. Minimum 25 $, 2,50 $ par retrait. |
+| GPUFlow | Garde 12 %, vous touchez 88 % | Sur votre compte bancaire via Stripe, ou en Bitcoin. Minimum 25 $, 2,50 $ par retrait. |
 | Vast.ai | Selon Vast, les prix affichés sont en général environ 25 % au-dessus de ce que gagnent les hôtes | Wise, PayPal ou Stripe. Minimum 20 $, facturation hebdomadaire. |
 | Salad | Non publiée | PayPal, cartes cadeaux, jeux et autres |
 
-Les configurations diffèrent aussi. Les hôtes Vast.ai tournent sous Ubuntu, et les locataires obtiennent des conteneurs sur la machine de l'hôte avec un accès SSH ou Jupyter. Salad fonctionne sous Windows 10 ou 11. Sur GPUFlow, vous lancez une seule commande sur un ordinateur Linux avec systemd ; les locataires n'accèdent à vos modèles d'IA que par une API, [jamais par un shell sur votre machine](/fr/is-it-safe-to-rent-out-your-gpu/). [Ce à quoi les locataires ont accès, ou pas](https://docs.gpuflow.app/fr/providers/security/).
+Les configurations diffèrent aussi. Les hôtes Vast.ai tournent sous Ubuntu, et les locataires obtiennent des conteneurs sur la machine de l'hôte avec un accès SSH ou Jupyter. Salad fonctionne sous Windows 10 ou 11. Sur GPUFlow, vous lancez une seule commande sous Linux, Windows ou macOS ; les locataires n'accèdent à vos modèles d'IA que par une API, [jamais par un shell sur votre machine](/fr/is-it-safe-to-rent-out-your-gpu/). [Ce à quoi les locataires ont accès, ou pas](https://docs.gpuflow.app/fr/providers/security/).
 
 ## 3. Ce que coûte l'électricité
 
@@ -120,7 +121,7 @@ Sur GPUFlow, le formulaire d'annonce montre où se situe votre prix par rapport 
 
 ## Où fonctionnent les versements GPUFlow
 
-GPUFlow verse les gains via Stripe sur des comptes bancaires **aux États-Unis, au Canada, au Royaume-Uni, en Suisse et dans l'Espace économique européen**. Si vous vivez ailleurs, vous pouvez quand même proposer un GPU et dépenser vos gains en louant d'autres GPU, mais vous ne pouvez pas encore les retirer sur un compte bancaire. Les gains sont retenus 7 jours (14 jours pour les comptes de moins de 30 jours) avant de pouvoir être retirés. [Être payé sur GPUFlow](https://docs.gpuflow.app/fr/providers/getting-paid/).
+GPUFlow verse les gains via Stripe sur des comptes bancaires **aux États-Unis, au Canada, au Royaume-Uni, en Suisse et dans l'Espace économique européen**. Si vous vivez ailleurs, vous pouvez retirer en Bitcoin, avec le même minimum de 25 $ et les mêmes frais de 2,50 $. Les gains sont retenus 7 jours (14 jours pour les comptes de moins de 30 jours) avant de pouvoir être retirés. [Être payé sur GPUFlow](https://docs.gpuflow.app/fr/providers/getting-paid/).
 
 ## Faites le calcul avec vos propres chiffres
 

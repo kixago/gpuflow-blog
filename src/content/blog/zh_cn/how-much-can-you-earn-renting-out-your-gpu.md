@@ -3,6 +3,7 @@ title: "游戏显卡出租能赚多少钱：RTX 3060 到 RTX 5090 扣除手续�
 description: "2026 年出租消费级显卡，算一笔明白账：当前租用价格、平台手续费，美国、加拿大、英国、德国和法国的电费，以及每天出租 4 小时和 12 小时每月能剩下多少。"
 excerpt: "出租一小时能收多少、平台抽走多少、电费花掉多少、每月还剩多少。附上计算公式，你可以代入自己的数字。"
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "zh_cn"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "出租 GPU 的电费怎么算？"
     answer: "用功耗（千瓦）乘以每千瓦时的电价。RTX 4090 按 450 W 整卡功耗计算，以 2026 年美国平均电价每千瓦时 18.2 美分算，每小时约 $0.08；在德国每小时约 €0.17。"
   - question: "哪些国家和地区可以提现 GPUFlow 的收益？"
-    answer: "提现通过 Stripe 进行，目前支持美国、加拿大、英国、瑞士和欧洲经济区。"
+    answer: "银行提现通过 Stripe 进行，目前支持美国、加拿大、英国、瑞士和欧洲经济区。以比特币提现则不限国家。"
 ---
 
 如果你有一块一天大部分时间都闲着的游戏显卡，可以把它挂到租用平台上，按小时收钱。值不值得，取决于四个数字：
@@ -49,11 +50,11 @@ faq:
 
 | 平台 | 分成 | 提现 |
 | --- | --- | --- |
-| GPUFlow | 平台抽 12%，你得 88% | 通过 Stripe 转入你的银行账户。最低 $25，每次提现 $2.50。 |
+| GPUFlow | 平台抽 12%，你得 88% | 通过 Stripe 转入你的银行账户，或以比特币提现。最低 $25，每次提现 $2.50。 |
 | Vast.ai | Vast 表示挂牌价通常比主机方收入高约 25% | Wise、PayPal 或 Stripe。最低 $20，每周结算。 |
 | Salad | 未公开 | PayPal、礼品卡、游戏等 |
 
-各平台的运行方式也不一样。Vast.ai 的主机方运行 Ubuntu，租用者在主机上获得容器，可以通过 SSH 或 Jupyter 访问。Salad 运行在 Windows 10 或 11 上。在 GPUFlow 上，你只需在一台带 systemd 的 Linux 电脑上运行一条命令；租用者只能通过 API 访问你的 AI 模型，[永远拿不到你机器上的 shell](/zh_cn/is-it-safe-to-rent-out-your-gpu/)。[租用者能访问什么、不能访问什么](https://docs.gpuflow.app/zh-cn/providers/security/)。
+各平台的运行方式也不一样。Vast.ai 的主机方运行 Ubuntu，租用者在主机上获得容器，可以通过 SSH 或 Jupyter 访问。Salad 运行在 Windows 10 或 11 上。在 GPUFlow 上，你只需在 Linux、Windows 或 macOS 上运行一条命令；租用者只能通过 API 访问你的 AI 模型，[永远拿不到你机器上的 shell](/zh_cn/is-it-safe-to-rent-out-your-gpu/)。[租用者能访问什么、不能访问什么](https://docs.gpuflow.app/zh-cn/providers/security/)。
 
 ## 3. 电费多少
 
@@ -120,7 +121,7 @@ faq:
 
 ## GPUFlow 支持提现的地区
 
-GPUFlow 通过 Stripe 向**美国、加拿大、英国、瑞士和欧洲经济区**的银行账户付款。如果你在其他地区，仍然可以上架 GPU，并用赚到的钱租用其他 GPU，只是暂时还不能提现到银行。收益需暂扣 7 天（注册不满 30 天的账户暂扣 14 天）后才能提现。[在 GPUFlow 上获得收益](https://docs.gpuflow.app/zh-cn/providers/getting-paid/)。
+GPUFlow 通过 Stripe 向**美国、加拿大、英国、瑞士和欧洲经济区**的银行账户付款。如果你在其他地区，可以改用比特币提现，最低金额同样是 $25，手续费同样是 $2.50。收益需暂扣 7 天（注册不满 30 天的账户暂扣 14 天）后才能提现。[在 GPUFlow 上获得收益](https://docs.gpuflow.app/zh-cn/providers/getting-paid/)。
 
 ## 用你自己的数字算一算
 

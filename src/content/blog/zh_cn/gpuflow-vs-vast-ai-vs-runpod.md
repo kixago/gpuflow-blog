@@ -3,6 +3,7 @@ title: "GPUFlow、Vast.ai、RunPod 和 SaladCloud 对比：哪个适合你的任
 description: "2026 年四个 GPU 租用平台的横向对比：你实际租到的是什么、如何计费、额外费用、支付方式、RTX 4090 和 3090 的价格，以及各自适合哪些任务。"
 excerpt: "这四个平台出租 GPU 的方式截然不同：整台机器、容器，还是 API 密钥。本文告诉你训练、推理、批处理和应用开发分别该选哪个。"
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "zh_cn"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "可以在 GPUFlow 上训练或微调模型吗？"
     answer: "不可以。GPUFlow 通过 API 让你以对话方式使用模型。训练或微调需要能提供整台机器的平台，比如 Vast.ai、RunPod 或 TensorDock。"
   - question: "哪些平台接受加密货币？"
-    answer: "Vast.ai 通过 BitPay 和 Crypto.com 接受加密货币，RunPod 接受加密货币（首次用加密货币付款前需完成 KYC），SaladCloud 接受 Solana 链上的 USDC、USDT 和 RENDER。GPUFlow 通过 Stripe 接受银行卡付款。"
+    answer: "Vast.ai 通过 BitPay 和 Crypto.com 接受加密货币，RunPod 接受加密货币（首次用加密货币付款前需完成 KYC），SaladCloud 接受 Solana 链上的 USDC、USDT 和 RENDER。GPUFlow 接受银行卡和比特币。"
 ---
 
 “租 GPU”在不同平台上的含义各不相同。有的平台给你一个可以登录的完整容器；有的给你一个接口，替你运行你的容器；在 GPUFlow 上，你拿到的是一个调用 AI 模型的 API 密钥。选哪个，与其说看价格，不如说看你要做什么。
@@ -42,8 +43,8 @@ faq:
 | **计费方式** | 按秒，最低 1 分钟 | 按秒，无最低时长 | 按秒 | 按秒 |
 | **存储费** | 无 | 由主机方定价，停机时也收 | $0.10/GB/月；已停止 Pod 的卷为 $0.20 | 未说明（GPU 价格已含 vCPU 和内存） |
 | **数据传输** | 无 | 由主机方定价，每个字节都计费 | 免费 | 未说明 |
-| **起步门槛** | 最低充值 $10，无手续费 | 最低充值 $5 | 至少 1 小时的额度；预付卡 $100 | 充值 $5 起 |
-| **支付方式** | 银行卡（Stripe） | 银行卡、BitPay、Crypto.com | 银行卡、加密货币，$5,000 以上可开票 | 银行卡、Solana 链上加密货币 |
+| **起步门槛** | 最低充值 $10 | 最低充值 $5 | 至少 1 小时的额度；预付卡 $100 | 充值 $5 起 |
+| **支付方式** | 银行卡、比特币 | 银行卡、BitPay、Crypto.com | 银行卡、加密货币，$5,000 以上可开票 | 银行卡、Solana 链上加密货币 |
 | **额度有效期** | 永不过期；未用完的租用时间退回 | — | — | 购买后 12 个月 |
 
 短横线表示我们在该平台的文档中没有找到相关规定。
@@ -92,10 +93,10 @@ GPUFlow 不支持的：嵌入、图像生成、Responses API，以及运行你�
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **操作系统** | 带 systemd 的 64 位 Linux | Ubuntu | Windows 10/11 |
+| **操作系统** | Linux、Windows 10/11 或 macOS（Apple 芯片） | Ubuntu | Windows 10/11 |
 | **租用者能访问什么** | 通过 GPUFlow 中继访问你的 AI 模型。[没有 shell，不开放端口](/zh_cn/is-it-safe-to-rent-out-your-gpu/) | 你机器上的一个容器 | Salad 的工作负载 |
 | **你的分成** | 88% | Vast 表示挂牌价通常比主机方收入高约 25% | 未公开 |
-| **提现** | 通过 Stripe 转入银行，最低 $25，每次提现 $2.50 | Wise、PayPal 或 Stripe，最低 $20 | PayPal、礼品卡等 |
+| **提现** | 转入银行或以比特币提现，最低 $25，每次提现 $2.50 | Wise、PayPal 或 Stripe，最低 $20 | PayPal、礼品卡等 |
 
 每款显卡的完整收益计算，见[游戏显卡出租能赚多少钱](/zh_cn/how-much-can-you-earn-renting-out-your-gpu/)。
 

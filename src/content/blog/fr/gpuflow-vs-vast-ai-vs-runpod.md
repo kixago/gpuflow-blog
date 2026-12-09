@@ -3,6 +3,7 @@ title: "GPUFlow, Vast.ai, RunPod ou SaladCloud : quelle plateforme choisir selo
 description: "Quatre plateformes de location de GPU comparées en 2026 : ce que vous obtenez vraiment, le mode de facturation, les frais annexes, les moyens de paiement, les prix des RTX 4090 et 3090, et les usages auxquels chacune convient."
 excerpt: "Ces quatre plateformes louent des GPU de façons très différentes. Une machine complète, un conteneur ou une clé API : voici laquelle convient à l'entraînement, à l'inférence, aux traitements par lots et au développement d'applications."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "fr"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "Puis-je entraîner ou fine-tuner un modèle sur GPUFlow ?"
     answer: "Non. GPUFlow vous donne un accès en mode chat à des modèles via une API. Pour l'entraînement ou le fine-tuning, il vous faut une plateforme qui vous donne la machine, comme Vast.ai, RunPod ou TensorDock."
   - question: "Quelles plateformes acceptent les cryptomonnaies ?"
-    answer: "Vast.ai accepte les cryptomonnaies via BitPay et Crypto.com, RunPod les accepte (avec une vérification KYC avant le premier paiement en crypto), et SaladCloud accepte l'USDC, l'USDT et le RENDER sur Solana. GPUFlow accepte les cartes via Stripe."
+    answer: "Vast.ai accepte les cryptomonnaies via BitPay et Crypto.com, RunPod les accepte (avec une vérification KYC avant le premier paiement en crypto), et SaladCloud accepte l'USDC, l'USDT et le RENDER sur Solana. GPUFlow accepte les cartes et le Bitcoin."
 ---
 
 « Louer un GPU » ne veut pas dire la même chose d'une plateforme à l'autre. Sur certaines, vous obtenez un conteneur complet sur lequel vous vous connectez. Sur d'autres, un endpoint qui fait tourner votre conteneur pour vous. Sur GPUFlow, vous obtenez une clé API pour un modèle d'IA. Le bon choix dépend moins du prix que de ce que vous cherchez à faire.
@@ -42,8 +43,8 @@ Nous avons comparé quatre plateformes qui louent des GPU grand public comme la 
 | **Facturation** | À la seconde, minimum 1 minute | À la seconde, sans minimum | À la seconde | À la seconde |
 | **Frais de stockage** | Aucun | Fixés par l'hôte, y compris à l'arrêt | 0,10 $/Go/mois ; 0,20 $ pour le volume d'un pod arrêté | Non précisé (le prix du GPU inclut vCPU et RAM) |
 | **Transfert de données** | Aucun | Fixé par l'hôte, chaque octet | Gratuit | Non précisé |
-| **Pour commencer** | Recharge minimum de 10 $, sans frais | Dépôt minimum de 5 $ | Au moins 1 heure de crédit ; 100 $ pour les cartes prépayées | Recharges à partir de 5 $ |
-| **Paiement** | Carte (Stripe) | Carte, BitPay, Crypto.com | Carte, crypto, paiement sur facture au-delà de 5 000 $ | Carte, crypto sur Solana |
+| **Pour commencer** | Recharge minimum de 10 $ | Dépôt minimum de 5 $ | Au moins 1 heure de crédit ; 100 $ pour les cartes prépayées | Recharges à partir de 5 $ |
+| **Paiement** | Carte, Bitcoin | Carte, BitPay, Crypto.com | Carte, crypto, paiement sur facture au-delà de 5 000 $ | Carte, crypto sur Solana |
 | **Expiration du crédit** | Jamais ; le temps de location non utilisé est remboursé | — | — | 12 mois après l'achat |
 
 Un tiret signifie que nous n'avons trouvé aucune règle dans la documentation de la plateforme.
@@ -92,10 +93,10 @@ Ce que GPUFlow ne fait pas : les embeddings, la génération d'images, la Respo
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **Système d'exploitation** | Linux 64 bits avec systemd | Ubuntu | Windows 10/11 |
+| **Système d'exploitation** | Linux, Windows 10/11 ou macOS (Apple Silicon) | Ubuntu | Windows 10/11 |
 | **Ce à quoi les locataires ont accès** | Vos modèles d'IA via le relais de GPUFlow. [Pas de shell, aucun port ouvert](/fr/is-it-safe-to-rent-out-your-gpu/) | Un conteneur sur votre machine | Les charges de travail de Salad |
 | **Votre part** | 88 % | Selon Vast, les prix affichés sont en général environ 25 % au-dessus de ce que gagnent les hôtes | Non publiée |
-| **Versements** | Sur compte bancaire via Stripe, minimum 25 $, 2,50 $ par retrait | Wise, PayPal ou Stripe, minimum 20 $ | PayPal, cartes cadeaux et autres |
+| **Versements** | Sur compte bancaire ou en Bitcoin, minimum 25 $, 2,50 $ par retrait | Wise, PayPal ou Stripe, minimum 20 $ | PayPal, cartes cadeaux et autres |
 
 Le calcul complet carte par carte se trouve dans [combien rapporte la location de votre GPU gaming](/fr/how-much-can-you-earn-renting-out-your-gpu/).
 

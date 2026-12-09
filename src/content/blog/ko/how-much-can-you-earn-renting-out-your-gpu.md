@@ -3,6 +3,7 @@ title: "게이밍 GPU로 얼마나 벌 수 있을까: RTX 3060부터 RTX 5090까
 description: "2026년 소비자용 GPU 대여 수익을 솔직하게 계산했습니다. 현재 대여 가격, 플랫폼 수수료, 미국·캐나다·영국·독일·프랑스의 전기료, 하루 4시간과 12시간 대여 시 월 순수익까지 정리합니다."
 excerpt: "대여 1시간에 받는 금액, 플랫폼이 가져가는 몫, 전기료로 나가는 돈, 매달 남는 금액을 정리했습니다. 내 숫자를 넣어 볼 수 있도록 계산식도 함께 드립니다."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "ko"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "대여용 GPU를 돌리는 전기료는 얼마인가요?"
     answer: "소비 전력(킬로와트)에 kWh당 요금을 곱하면 됩니다. 보드 전력 450W인 RTX 4090은 2026년 미국 평균 요금인 kWh당 18.2센트 기준으로 시간당 약 $0.08, 독일에서는 시간당 약 €0.17입니다."
   - question: "GPUFlow 수익은 어느 나라에서 출금할 수 있나요?"
-    answer: "출금은 Stripe를 통해 이루어지며, 현재 미국, 캐나다, 영국, 스위스, 유럽경제지역(EEA)에서 가능합니다."
+    answer: "은행 출금은 Stripe를 통해 이루어지며, 현재 미국, 캐나다, 영국, 스위스, 유럽경제지역(EEA)에서 가능합니다. 비트코인으로는 어느 나라에서든 출금할 수 있습니다."
 ---
 
 하루 대부분을 놀고 있는 게이밍 GPU가 있다면, 마켓플레이스에 대여로 내놓고 시간 단위로 돈을 받을 수 있습니다. 해볼 만한지는 네 가지 숫자에 달려 있습니다.
@@ -49,11 +50,11 @@ faq:
 
 | 플랫폼 | 몫 | 출금 |
 | --- | --- | --- |
-| GPUFlow | 12%를 가져가고 88%를 제공자가 받음 | Stripe를 통해 은행 계좌로. 최소 $25, 출금 1회당 $2.50. |
+| GPUFlow | 12%를 가져가고 88%를 제공자가 받음 | Stripe를 통해 은행 계좌로, 또는 비트코인으로. 최소 $25, 출금 1회당 $2.50. |
 | Vast.ai | Vast에 따르면 표시 가격은 보통 호스트 수익보다 약 25% 높음 | Wise, PayPal, Stripe. 최소 $20, 매주 정산. |
 | Salad | 공개하지 않음 | PayPal, 기프트 카드, 게임 등 |
 
-운영 방식도 다릅니다. Vast.ai 호스트는 Ubuntu를 쓰고, 대여자는 호스트에 컨테이너를 받아 SSH나 Jupyter로 접속합니다. Salad는 Windows 10이나 11에서 돌아갑니다. GPUFlow에서는 systemd를 쓰는 Linux 컴퓨터에서 명령어 하나를 실행하면 됩니다. 대여자는 API를 통해 내 AI 모델에만 접근할 수 있고, [내 머신의 셸에는 절대 접근할 수 없습니다](/ko/is-it-safe-to-rent-out-your-gpu/). [대여자가 접근할 수 있는 것과 없는 것](https://docs.gpuflow.app/ko/providers/security/).
+운영 방식도 다릅니다. Vast.ai 호스트는 Ubuntu를 쓰고, 대여자는 호스트에 컨테이너를 받아 SSH나 Jupyter로 접속합니다. Salad는 Windows 10이나 11에서 돌아갑니다. GPUFlow에서는 Linux, Windows, macOS 어디서든 명령어 하나를 실행하면 됩니다. 대여자는 API를 통해 내 AI 모델에만 접근할 수 있고, [내 머신의 셸에는 절대 접근할 수 없습니다](/ko/is-it-safe-to-rent-out-your-gpu/). [대여자가 접근할 수 있는 것과 없는 것](https://docs.gpuflow.app/ko/providers/security/).
 
 ## 3. 전기료
 
@@ -120,7 +121,7 @@ GPUFlow의 리스팅 양식은 내 가격이 다른 대여 사이트와 같은 �
 
 ## GPUFlow 출금이 가능한 곳
 
-GPUFlow는 Stripe를 통해 **미국, 캐나다, 영국, 스위스, 유럽경제지역(EEA) 소재** 은행 계좌로 수익을 지급합니다. 다른 지역에 살아도 GPU를 등록하고 번 돈으로 다른 GPU를 대여할 수는 있지만, 아직 은행으로 출금할 수는 없습니다. 수익은 7일 동안(가입 30일 미만 계정은 14일) 보류된 뒤 출금할 수 있습니다. [GPUFlow에서 수익 받기](https://docs.gpuflow.app/ko/providers/getting-paid/).
+GPUFlow는 Stripe를 통해 **미국, 캐나다, 영국, 스위스, 유럽경제지역(EEA) 소재** 은행 계좌로 수익을 지급합니다. 다른 지역에 산다면 비트코인으로 출금할 수 있습니다. 최소 금액은 똑같이 $25이고 수수료도 똑같이 $2.50입니다. 수익은 7일 동안(가입 30일 미만 계정은 14일) 보류된 뒤 출금할 수 있습니다. [GPUFlow에서 수익 받기](https://docs.gpuflow.app/ko/providers/getting-paid/).
 
 ## 내 숫자로 계산해 보기
 

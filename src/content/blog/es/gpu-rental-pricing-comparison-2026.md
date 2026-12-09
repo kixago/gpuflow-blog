@@ -3,7 +3,7 @@ title: "Precios de alquiler de GPU en 2026: AWS, Google Cloud, Azure, RunPod, Va
 description: "Precios por hora para alquilar GPU en septiembre de 2026 en AWS, Google Cloud, Azure, Lambda, RunPod, Vast.ai y GPUFlow: de la RTX 3090 a la H100, bajo demanda y spot, con costes calculados."
 excerpt: "Una H100 cuesta 11,06 $ la hora en Google Cloud y menos de 2 $ en Vast.ai. Aquí tienes los precios de septiembre de 2026 de las GPU habituales, qué incluye cada cifra y lo que cuestan tres trabajos reales."
 pubDate: 2026-02-07
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "es"
 category: "pricing"
 featured: false
@@ -140,7 +140,7 @@ En Vast.ai, las instancias interrumpibles son «a menudo un 50 % o más baratas 
 
 ## Dónde encaja GPUFlow
 
-GPUFlow también es un mercado, pero alquila algo más acotado. Los proveedores ejecutan modelos de IA (normalmente con Ollama) en sus propias máquinas Linux, y tú alquilas una de esas GPU por horas para obtener una clave API compatible con OpenAI (URL base `https://gpuflow.app/v1`, con `/v1/chat/completions` y `/v1/models`). No hay SSH, ni shell, ni acceso a archivos, así que no puedes entrenar, hacer fine-tuning ni ejecutar tu propio código. Para llamar a un modelo abierto desde un script o una aplicación, te ahorras toda la preparación: el modelo ya está instalado en la máquina del proveedor.
+GPUFlow también es un mercado, pero alquila algo más acotado. Los proveedores ejecutan modelos de IA (normalmente con Ollama) en sus propios ordenadores, y tú alquilas una de esas GPU por horas para obtener una clave API compatible con OpenAI (URL base `https://gpuflow.app/v1`, con `/v1/chat/completions` y `/v1/models`). No hay SSH, ni shell, ni acceso a archivos, así que no puedes entrenar, hacer fine-tuning ni ejecutar tu propio código. Para llamar a un modelo abierto desde un script o una aplicación, te ahorras toda la preparación: el modelo ya está instalado en la máquina del proveedor.
 
 GPUFlow no fija precios, así que no hay un precio de GPUFlow que poner en las tablas. Así funcionan los precios:
 
@@ -149,7 +149,7 @@ GPUFlow no fija precios, así que no hay un precio de GPUFlow que poner en las t
 - Pagas por segundo, con un mínimo de 1 minuto, redondeado al céntimo superior ([facturación por segundo o por hora](/es/per-second-vs-hourly-gpu-billing/) hace las cuentas). Cuando terminas antes o se acaba el tiempo, la parte no usada de la reserva vuelve directamente a tus créditos.
 - Si la máquina del proveedor deja de responder durante 10 minutos, el alquiler termina y solo pagas hasta la última señal de vida de la máquina.
 - Los tokens se cuentan, pero no se cobran. En la factura no hay línea de disco ni de transferencia de datos, porque nunca recibes una máquina en la que guardar archivos.
-- Los créditos se compran con tarjeta a través de Stripe, de 10 $ a 500 $ por recarga, sin comisión. 1 crédito equivale a 0,01 $ y los créditos no caducan. Los proveedores se quedan el 88 % de cada cargo y GPUFlow el 12 %.
+- Los créditos se compran con tarjeta o con Bitcoin, de 10 $ a 500 $ por recarga. En una recarga con tarjeta se descuenta el coste del procesamiento de la tarjeta; una recarga con Bitcoin se abona íntegra. 1 crédito equivale a 0,01 $ y los créditos no caducan. Los proveedores se quedan el 88 % de cada cargo y GPUFlow el 12 %.
 
 ![Formulario de anuncio de GPUFlow con una tarifa de 0,35 $ por hora y una barra que la compara con el rango de 0,30 $ a 0,46 $ de una RTX 4090 en otros sitios de alquiler, junto a los 0,31 $ que gana el proveedor tras la comisión del 12 %](../_images/screens/es/provider-price-bar.png)
 

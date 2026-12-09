@@ -3,6 +3,7 @@ title: "É seguro alugar sua GPU? O que os locatários conseguem acessar"
 description: "O que os locatários podem fazer no seu PC no Vast.ai, Salad, RunPod e GPUFlow, o que um provedor enxerga dos prompts dos locatários e um checklist de segurança para os dois lados."
 excerpt: "Alugar uma GPU significa deixar um desconhecido usar o seu computador. Quanto dele ele alcança depende da plataforma, e nas plataformas só de API o risco se inverte: quem vê os prompts é o provedor."
 pubDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "pt_br"
 category: "guides"
 featured: false
@@ -58,7 +59,7 @@ As três isolam o locatário do seu sistema. Nenhuma delas consegue impedir que 
 
 O GPUFlow aluga um modelo de IA atrás de uma API compatível com a OpenAI, não uma máquina. Isso muda o que o locatário consegue alcançar. Veja o que o código faz.
 
-**O agente.** O instalador coloca um único binário Go em `/usr/local/bin/gpuflow-agent` e o roda como serviço do systemd. Não há Docker. A unit do serviço usa `DynamicUser=yes` (um usuário temporário sem privilégios), `NoNewPrivileges=yes` (ele não consegue ganhar permissões), `ProtectSystem=strict` (o sistema fica somente leitura para ele), `ProtectHome=yes` (as pastas pessoais ficam invisíveis) e `PrivateTmp=yes`. O motor de inferência é o Ollama por padrão, instalado pelo próprio instalador do Ollama como um serviço separado (o provedor pode, em vez disso, apontar o agente para o seu próprio servidor compatível com a OpenAI). O endurecimento vale para o agente, não para o Ollama.
+**O agente.** O instalador coloca um único binário Go em `/usr/local/bin/gpuflow-agent` e o roda como serviço do systemd. Não há Docker. A unit do serviço usa `DynamicUser=yes` (um usuário temporário sem privilégios), `NoNewPrivileges=yes` (ele não consegue ganhar permissões), `ProtectSystem=strict` (o sistema fica somente leitura para ele), `ProtectHome=yes` (as pastas pessoais ficam invisíveis) e `PrivateTmp=yes`. O motor de inferência é o Ollama por padrão, instalado pelo próprio instalador do Ollama como um serviço separado (o provedor pode, em vez disso, apontar o agente para o seu próprio servidor compatível com a OpenAI). O endurecimento vale para o agente, não para o Ollama. Tudo isso descreve o Linux. No Windows e no macOS, o mesmo agente roda na sua própria conta de usuário enquanto você está com a sessão iniciada, sem o isolamento do systemd.
 
 **Rede.** O agente só faz conexões de saída: um WebSocket sobre TLS para `wss://ws.gpuflow.app` e HTTPS para `gpuflow.app`, para se registrar e enviar um heartbeat a cada 15 segundos. Ele não abre portas, você não redireciona nada no roteador e os locatários nunca ficam sabendo o seu endereço IP. Ele conversa com o Ollama em `127.0.0.1:11434`, o endereço de loopback padrão do Ollama.
 
@@ -201,12 +202,12 @@ Um modelo só de API reduz a superfície de ataque. Não a elimina, e prefiro li
 
 ## Checklist para provedores
 
-1. **Use uma máquina que você possa emprestar.** O ideal é uma máquina dedicada. No mínimo, não deixe arquivos de trabalho nem gerenciadores de senha no computador que você aluga, qualquer que seja a plataforma. No GPUFlow, o agente já roda como um usuário de sistema temporário e com as pastas pessoais ocultas, mas o Ollama é um serviço separado.
+1. **Use uma máquina que você possa emprestar.** O ideal é uma máquina dedicada. No mínimo, não deixe arquivos de trabalho nem gerenciadores de senha no computador que você aluga, qualquer que seja a plataforma. No Linux, o agente do GPUFlow já roda como um usuário de sistema temporário e com as pastas pessoais ocultas, mas o Ollama é um serviço separado.
 2. **Limite a potência.** `sudo nvidia-smi -pl 280` define o limite de potência da placa em watts (exige root, e o valor precisa ficar entre os limites mínimo e máximo da placa). A Puget Systems relata que RTX 3090 limitadas a 270-280 W mantêm cerca de 95% do desempenho e mostra como reaplicar o limite a cada boot com uma unit do systemd.
 3. **Faça a conta da energia antes.** Veja o consumo em **Minhas máquinas** enquanto a GPU está ocupada e multiplique os quilowatts pelo seu preço por kWh. [Quanto a sua GPU gamer pode render](/pt_br/how-much-can-you-earn-renting-out-your-gpu/) faz essa conta para placas comuns e cinco países.
 4. **Acompanhe a temperatura.** As estatísticas ao vivo mostram as temperaturas da GPU, do hotspot e da memória e a velocidade das ventoinhas. Garanta que o gabinete tenha ventilação.
-5. **Mantenha o sistema atualizado.** Instale as atualizações do Linux, do driver da GPU e do Ollama. O instalador do GPUFlow não gerencia o driver da sua GPU; o systemd reinicia o agente depois de um reboot.
-6. **Saiba como pausar.** Despublique o anúncio em **Minhas GPUs** ou rode `sudo systemctl stop gpuflow-agent` (`start` o traz de volta). Enquanto há um aluguel ativo, o painel não deixa alterar o anúncio nem a máquina, e você não consegue encerrar o aluguel do locatário por ali. Parar o agente no meio de um aluguel faz o aluguel terminar depois de 10 minutos, e você só recebe até o último heartbeat.
+5. **Mantenha o sistema atualizado.** Instale as atualizações do sistema operacional, do driver da GPU e do Ollama. O instalador do GPUFlow não gerencia o driver da sua GPU. O agente volta a rodar depois de um reboot; no Windows e no macOS, quando você inicia a sessão.
+6. **Saiba como pausar.** Despublique o anúncio em **Minhas GPUs** ou, no Linux, rode `sudo systemctl stop gpuflow-agent` (`start` o traz de volta). Enquanto há um aluguel ativo, o painel não deixa alterar o anúncio nem a máquina, e você não consegue encerrar o aluguel do locatário por ali. Parar o agente no meio de um aluguel faz o aluguel terminar depois de 10 minutos, e você só recebe até o último heartbeat.
 7. **Saiba como desinstalar.** Os passos estão na [documentação de solução de problemas](https://docs.gpuflow.app/pt-br/providers/troubleshooting/). O Ollama continua instalado até você removê-lo.
 
 ![A tabela Minhas GPUs do GPUFlow com dois anúncios, cada um com sua máquina, preço e os botões Editar, Desvincular, Publicar, Despublicar e Excluir](../_images/screens/pt_br/provider-my-gpus.png)

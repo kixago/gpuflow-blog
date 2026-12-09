@@ -3,6 +3,7 @@ title: "GPU vermieten: Ist das sicher? Worauf Mieter zugreifen können"
 description: "Was Mieter bei Vast.ai, Salad, RunPod und GPUFlow auf Ihrem PC tun können, was ein Anbieter von den Prompts der Mieter sieht, und eine Sicherheits-Checkliste für beide Seiten."
 excerpt: "Wer seine GPU vermietet, lässt einen Fremden an seinen Computer. Wie weit er kommt, hängt von der Plattform ab. Bei reinen API-Plattformen dreht sich das Risiko um: Der Anbieter sieht die Prompts."
 pubDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "de"
 category: "guides"
 featured: false
@@ -58,7 +59,7 @@ Alle drei isolieren den Mieter von Ihrem System. Keine kann verhindern, dass leg
 
 GPUFlow vermietet ein KI-Modell hinter einer OpenAI-kompatiblen API, keinen Rechner. Das ändert, worauf ein Mieter zugreifen kann. Das macht der Code:
 
-**Der Agent.** Der Installer legt ein einzelnes Go-Binary unter `/usr/local/bin/gpuflow-agent` ab und startet es als systemd-Dienst. Docker gibt es nicht. Die Service-Unit nutzt `DynamicUser=yes` (ein temporärer Benutzer ohne Rechte), `NoNewPrivileges=yes` (er kann keine Rechte hinzugewinnen), `ProtectSystem=strict` (das System ist für ihn schreibgeschützt), `ProtectHome=yes` (Home-Verzeichnisse sind unsichtbar) und `PrivateTmp=yes`. Die Inferenz-Engine ist standardmäßig Ollama, installiert über den eigenen Installer von Ollama als eigener Dienst (ein Anbieter kann den Agenten stattdessen auf einen eigenen OpenAI-kompatiblen Server zeigen lassen). Die Härtung gilt für den Agenten, nicht für Ollama.
+**Der Agent.** Der Installer legt ein einzelnes Go-Binary unter `/usr/local/bin/gpuflow-agent` ab und startet es als systemd-Dienst. Docker gibt es nicht. Die Service-Unit nutzt `DynamicUser=yes` (ein temporärer Benutzer ohne Rechte), `NoNewPrivileges=yes` (er kann keine Rechte hinzugewinnen), `ProtectSystem=strict` (das System ist für ihn schreibgeschützt), `ProtectHome=yes` (Home-Verzeichnisse sind unsichtbar) und `PrivateTmp=yes`. Die Inferenz-Engine ist standardmäßig Ollama, installiert über den eigenen Installer von Ollama als eigener Dienst (ein Anbieter kann den Agenten stattdessen auf einen eigenen OpenAI-kompatiblen Server zeigen lassen). Die Härtung gilt für den Agenten, nicht für Ollama. Das alles beschreibt Linux. Unter Windows und macOS läuft derselbe Agent unter Ihrem eigenen Benutzerkonto, solange Sie angemeldet sind, ohne die systemd-Sandbox.
 
 **Netzwerk.** Der Agent baut nur ausgehende Verbindungen auf: einen WebSocket über TLS zu `wss://ws.gpuflow.app` und HTTPS zu `gpuflow.app`, um sich zu registrieren und alle 15 Sekunden einen Heartbeat zu senden. Er öffnet keine Ports, Sie leiten am Router nichts weiter, und Mieter erfahren Ihre IP-Adresse nie. Mit Ollama spricht er über `127.0.0.1:11434`, die Standard-Loopback-Adresse von Ollama.
 
@@ -201,12 +202,12 @@ Ein reines API-Design verkleinert die Angriffsfläche. Es beseitigt sie nicht, u
 
 ## Checkliste für Anbieter
 
-1. **Nehmen Sie einen Rechner, den Sie entbehren können.** Idealerweise ein eigenes Gerät nur dafür. Mindestens aber: Keine Arbeitsdateien oder Passwort-Tresore auf dem Computer, den Sie vermieten, egal auf welcher Plattform. Bei GPUFlow läuft der Agent zwar schon als temporärer Systembenutzer mit ausgeblendeten Home-Verzeichnissen, aber Ollama ist ein separater Dienst.
+1. **Nehmen Sie einen Rechner, den Sie entbehren können.** Idealerweise ein eigenes Gerät nur dafür. Mindestens aber: Keine Arbeitsdateien oder Passwort-Tresore auf dem Computer, den Sie vermieten, egal auf welcher Plattform. Unter Linux läuft der GPUFlow-Agent zwar schon als temporärer Systembenutzer mit ausgeblendeten Home-Verzeichnissen, aber Ollama ist ein separater Dienst.
 2. **Begrenzen Sie die Leistung.** `sudo nvidia-smi -pl 280` setzt das Leistungslimit der Karte in Watt (dafür braucht es Root, und der Wert muss zwischen dem Mindest- und Höchstlimit der Karte liegen). Puget Systems berichtet, dass RTX 3090 mit einem Limit von 270–280 W etwa 95 % ihrer Leistung behalten, und zeigt, wie man das Limit bei jedem Start per systemd-Unit neu setzt.
 3. **Rechnen Sie zuerst den Strom durch.** Lesen Sie die Leistungsaufnahme unter **Meine Rechner** ab, während die GPU arbeitet, und multiplizieren Sie die Kilowatt mit Ihrem Preis pro kWh. [Was Ihre Gaming-GPU verdienen kann](/de/how-much-can-you-earn-renting-out-your-gpu/) rechnet das für gängige Karten und fünf Länder durch.
 4. **Behalten Sie die Temperatur im Blick.** Die Live-Werte zeigen GPU-, Hotspot- und Speichertemperatur sowie die Lüfterdrehzahl. Sorgen Sie dafür, dass das Gehäuse Luft bekommt.
-5. **Halten Sie das System aktuell.** Installieren Sie Updates für Linux, den GPU-Treiber und Ollama. Den GPU-Treiber verwaltet der GPUFlow-Installer nicht; nach einem Neustart startet systemd den Agenten wieder.
-6. **Wissen Sie, wie Sie pausieren.** Ziehen Sie das Angebot unter **Meine GPUs** zurück, oder führen Sie `sudo systemctl stop gpuflow-agent` aus (`start` bringt ihn zurück). Während eine Miete läuft, lässt das Dashboard keine Änderungen an Angebot oder Rechner zu, und Sie können die Miete eines Mieters dort nicht beenden. Wenn Sie den Agenten während einer Miete stoppen, endet die Miete nach 10 Minuten, und Sie werden nur bis zum letzten Heartbeat bezahlt.
+5. **Halten Sie das System aktuell.** Installieren Sie Updates für das Betriebssystem, den GPU-Treiber und Ollama. Den GPU-Treiber verwaltet der GPUFlow-Installer nicht. Nach einem Neustart startet der Agent wieder; unter Windows und macOS, sobald Sie sich anmelden.
+6. **Wissen Sie, wie Sie pausieren.** Ziehen Sie das Angebot unter **Meine GPUs** zurück, oder führen Sie unter Linux `sudo systemctl stop gpuflow-agent` aus (`start` bringt ihn zurück). Während eine Miete läuft, lässt das Dashboard keine Änderungen an Angebot oder Rechner zu, und Sie können die Miete eines Mieters dort nicht beenden. Wenn Sie den Agenten während einer Miete stoppen, endet die Miete nach 10 Minuten, und Sie werden nur bis zum letzten Heartbeat bezahlt.
 7. **Wissen Sie, wie Sie deinstallieren.** Die Schritte stehen in der [Doku zur Fehlerbehebung](https://docs.gpuflow.app/de/providers/troubleshooting/). Ollama bleibt installiert, bis Sie es entfernen.
 
 ![Die GPUFlow-Tabelle Meine GPUs mit zwei Angeboten, jeweils mit Rechner, Preis und den Schaltflächen Bearbeiten, Trennen, Veröffentlichen, Zurückziehen und Löschen](../_images/screens/de/provider-my-gpus.png)

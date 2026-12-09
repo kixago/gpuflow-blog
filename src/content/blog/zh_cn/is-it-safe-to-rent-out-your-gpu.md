@@ -3,6 +3,7 @@ title: "出租 GPU 安全吗？租用者能碰到你电脑上的什么"
 description: "在 Vast.ai、Salad、RunPod 和 GPUFlow 上出租 GPU 时，租用者能在你的电脑上做什么，提供商能看到租用者的哪些提示词，以及供双方参考的安全检查清单。"
 excerpt: "出租 GPU 就是让陌生人使用你的电脑。对方能碰到多少取决于平台；而在只提供 API 的平台上，风险方向正好相反：提供商能看到提示词。"
 pubDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "zh_cn"
 category: "guides"
 featured: false
@@ -58,7 +59,7 @@ faq:
 
 GPUFlow 出租的是一个通过 OpenAI 兼容 API 提供服务的 AI 模型，而不是一台机器。这改变了租用者能碰到的范围。下面是代码实际做的事。
 
-**代理。** 安装程序把一个 Go 编写的二进制文件放在 `/usr/local/bin/gpuflow-agent`，作为 systemd 服务运行。不用 Docker。服务单元设置了 `DynamicUser=yes`（临时的非特权用户）、`NoNewPrivileges=yes`（无法提升权限）、`ProtectSystem=strict`（系统对它只读）、`ProtectHome=yes`（看不到用户主目录）和 `PrivateTmp=yes`。推理引擎默认是 Ollama，由 Ollama 自己的安装脚本安装为独立服务（提供商也可以让代理指向自己的 OpenAI 兼容服务器）。这些加固措施作用于代理，而不是 Ollama。
+**代理。** 安装程序把一个 Go 编写的二进制文件放在 `/usr/local/bin/gpuflow-agent`，作为 systemd 服务运行。不用 Docker。服务单元设置了 `DynamicUser=yes`（临时的非特权用户）、`NoNewPrivileges=yes`（无法提升权限）、`ProtectSystem=strict`（系统对它只读）、`ProtectHome=yes`（看不到用户主目录）和 `PrivateTmp=yes`。推理引擎默认是 Ollama，由 Ollama 自己的安装脚本安装为独立服务（提供商也可以让代理指向自己的 OpenAI 兼容服务器）。这些加固措施作用于代理，而不是 Ollama。以上说的都是 Linux。在 Windows 和 macOS 上，同一个代理在你登录期间以你自己的用户账户运行，没有 systemd 沙箱。
 
 **网络。** 代理只发起出站连接：一条到 `wss://ws.gpuflow.app` 的 TLS WebSocket，以及到 `gpuflow.app` 的 HTTPS 连接，用于注册机器和每 15 秒发送一次心跳。它不开放任何端口，你不用在路由器上转发任何东西，租用者也永远不会知道你的 IP 地址。它通过 `127.0.0.1:11434` 与 Ollama 通信，这是 Ollama 默认的本地回环地址。
 
@@ -201,12 +202,12 @@ GPUFlow 出租的是一个通过 OpenAI 兼容 API 提供服务的 AI 模型，�
 
 ## 提供商检查清单
 
-1. **用一台借出去也无所谓的机器。** 最好是专用机器。至少不要在出租的电脑上存放工作文件或密码库，无论用哪个平台。在 GPUFlow 上，代理本身已经以临时系统用户运行，看不到主目录，但 Ollama 是单独的服务。
+1. **用一台借出去也无所谓的机器。** 最好是专用机器。至少不要在出租的电脑上存放工作文件或密码库，无论用哪个平台。在 Linux 上，GPUFlow 代理本身已经以临时系统用户运行，看不到主目录，但 Ollama 是单独的服务。
 2. **限制功耗。** `sudo nvidia-smi -pl 280` 以瓦为单位设置显卡功耗上限（需要 root 权限，数值必须在显卡的最小和最大限制之间）。Puget Systems 的测试显示，RTX 3090 限制在 270-280 W 时能保留约 95% 的性能，文中还演示了如何用 systemd 单元在每次开机时重新应用这个限制。
 3. **先算电费。** GPU 忙碌时，在 **我的机器** 中查看功耗，再用千瓦数乘以你的每千瓦时电价。[你的游戏显卡能赚多少](/zh_cn/how-much-can-you-earn-renting-out-your-gpu/)一文针对常见显卡和五个国家算过这笔账。
 4. **注意温度。** 实时统计中会显示 GPU、热点和显存温度以及风扇转速。确保机箱通风。
-5. **保持系统更新。** 及时安装 Linux、GPU 驱动和 Ollama 的更新。GPUFlow 安装程序不管理你的 GPU 驱动；重启后 systemd 会自动重新启动代理。
-6. **知道怎么暂停。** 在 **我的 GPU** 中下架这条上架信息，或运行 `sudo systemctl stop gpuflow-agent`（用 `start` 恢复）。有租用进行中时，仪表板不允许修改上架信息或机器，你也不能从仪表板结束租用者的租用。在租用期间停止代理，租用会在 10 分钟后结束，你的收益只算到最后一次心跳为止。
+5. **保持系统更新。** 及时安装操作系统、GPU 驱动和 Ollama 的更新。GPUFlow 安装程序不管理你的 GPU 驱动。重启后代理会重新启动；在 Windows 和 macOS 上，要等你登录之后。
+6. **知道怎么暂停。** 在 **我的 GPU** 中下架这条上架信息，或在 Linux 上运行 `sudo systemctl stop gpuflow-agent`（用 `start` 恢复）。有租用进行中时，仪表板不允许修改上架信息或机器，你也不能从仪表板结束租用者的租用。在租用期间停止代理，租用会在 10 分钟后结束，你的收益只算到最后一次心跳为止。
 7. **知道怎么卸载。** 步骤见[故障排除文档](https://docs.gpuflow.app/zh-cn/providers/troubleshooting/)。Ollama 会一直保留，直到你自己把它删除。
 
 ![GPUFlow“我的 GPU”表格，其中有两条上架信息，每条都显示所属机器、价格以及编辑、解绑、发布、下架和删除按钮](../_images/screens/zh_cn/provider-my-gpus.png)

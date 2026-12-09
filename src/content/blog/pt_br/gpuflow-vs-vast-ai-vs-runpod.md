@@ -3,6 +3,7 @@ title: "GPUFlow vs Vast.ai vs RunPod vs SaladCloud: qual combina com o seu traba
 description: "Uma comparação lado a lado de quatro plataformas de aluguel de GPU em 2026: o que você realmente recebe, como funciona a cobrança, cobranças extras, formas de pagamento, preços da RTX 4090 e da 3090 e para quais trabalhos cada uma serve."
 excerpt: "Essas quatro plataformas alugam GPUs de jeitos muito diferentes. Uma máquina inteira, um contêiner ou uma chave de API: veja qual serve para treino, inferência, processamento em lote e desenvolvimento de apps."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "pt_br"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "Posso treinar ou fazer fine-tuning de um modelo no GPUFlow?"
     answer: "Não. O GPUFlow dá acesso de chat a modelos por meio de uma API. Para treinar ou fazer fine-tuning, você precisa de uma plataforma que entregue a máquina, como a Vast.ai, a RunPod ou a TensorDock."
   - question: "Quais plataformas aceitam cripto?"
-    answer: "A Vast.ai aceita cripto via BitPay e Crypto.com, a RunPod aceita cripto (com KYC antes do primeiro pagamento em cripto) e a SaladCloud aceita USDC, USDT e RENDER na Solana. O GPUFlow aceita cartões pela Stripe."
+    answer: "A Vast.ai aceita cripto via BitPay e Crypto.com, a RunPod aceita cripto (com KYC antes do primeiro pagamento em cripto) e a SaladCloud aceita USDC, USDT e RENDER na Solana. O GPUFlow aceita cartões e Bitcoin."
 ---
 
 "Alugar uma GPU" quer dizer coisas diferentes em cada plataforma. Em algumas você recebe um contêiner completo em que faz login. Em outras você recebe um endpoint que roda o seu contêiner por você. No GPUFlow você recebe uma chave de API para um modelo de IA. A escolha certa depende menos do preço e mais do que você está tentando fazer.
@@ -42,8 +43,8 @@ Comparamos quatro plataformas que alugam GPUs de consumo como a RTX 3090 e a 409
 | **Cobrança** | Por segundo, mínimo de 1 minuto | Por segundo, sem mínimo | Por segundo | Por segundo |
 | **Armazenamento** | Nenhum | Definido pelo host, também com a máquina parada | US$ 0,10/GB/mês; US$ 0,20 pelo volume de um pod parado | Não informado (o preço da GPU inclui vCPU e RAM) |
 | **Transferência de dados** | Nenhuma | Definida pelo host, cada byte | Grátis | Não informada |
-| **Para começar** | Recarga mínima de US$ 10, sem taxa | Depósito mínimo de US$ 5 | Pelo menos 1 hora de crédito; US$ 100 com cartão pré-pago | Recargas a partir de US$ 5 |
-| **Pagamento** | Cartão (Stripe) | Cartão, BitPay, Crypto.com | Cartão, cripto, faturamento acima de US$ 5.000 | Cartão, cripto na Solana |
+| **Para começar** | Recarga mínima de US$ 10 | Depósito mínimo de US$ 5 | Pelo menos 1 hora de crédito; US$ 100 com cartão pré-pago | Recargas a partir de US$ 5 |
+| **Pagamento** | Cartão, Bitcoin | Cartão, BitPay, Crypto.com | Cartão, cripto, faturamento acima de US$ 5.000 | Cartão, cripto na Solana |
 | **Validade do crédito** | Não expira; o tempo de aluguel não usado é reembolsado | — | — | 12 meses após a compra |
 
 Um traço significa que não encontramos uma regra na documentação da plataforma.
@@ -92,10 +93,10 @@ O que o GPUFlow não faz: embeddings, geração de imagens, a Responses API ou r
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **Sistema operacional** | Linux 64 bits com systemd | Ubuntu | Windows 10/11 |
+| **Sistema operacional** | Linux, Windows 10/11 ou macOS (Apple Silicon) | Ubuntu | Windows 10/11 |
 | **O que os locatários acessam** | Seus modelos de IA pelo relay do GPUFlow. [Sem shell, sem portas abertas](/pt_br/is-it-safe-to-rent-out-your-gpu/) | Um contêiner na sua máquina | As cargas de trabalho do Salad |
 | **Sua parte** | 88% | A Vast diz que os preços anunciados costumam ficar cerca de 25% acima do que os hosts recebem | Não divulgada |
-| **Saques** | Banco pela Stripe, mínimo de US$ 25, US$ 2,50 por saque | Wise, PayPal ou Stripe, mínimo de US$ 20 | PayPal, vale-presentes e mais |
+| **Saques** | Banco ou Bitcoin, mínimo de US$ 25, US$ 2,50 por saque | Wise, PayPal ou Stripe, mínimo de US$ 20 | PayPal, vale-presentes e mais |
 
 As contas completas para cada placa estão em [quanto sua GPU gamer pode render](/pt_br/how-much-can-you-earn-renting-out-your-gpu/).
 

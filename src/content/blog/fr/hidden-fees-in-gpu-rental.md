@@ -3,7 +3,7 @@ title: "Le vrai coût de la location d'un GPU : ce que le prix à l'heure ne dit
 description: "Stockage à l'arrêt, bande passante, dépôts et préautorisations, mise en route et temps d'inactivité, minimums de facturation et frais bancaires chez Vast.ai, RunPod, Lambda, AWS et GPUFlow."
 excerpt: "Le prix à l'heure représente souvent moins de la moitié du coût d'une location de GPU. Voici tous les frais supplémentaires que nous avons pu confirmer sur les principales plateformes en septembre 2026, avec la source de chacun et un exemple chiffré."
 pubDate: 2026-02-15
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "fr"
 category: "pricing"
 featured: false
@@ -17,7 +17,7 @@ faq:
   - question: "Quelles plateformes de location de GPU facturent la bande passante ?"
     answer: "Sur Vast.ai, chaque hôte fixe un prix de bande passante et chaque octet envoyé ou reçu est facturé, quel que soit l'état de l'instance. RunPod et Lambda annoncent ne rien facturer en entrée ni en sortie. AWS offre chaque mois 100 Go de données sortantes vers Internet, puis facture au Go."
   - question: "Faut-il un dépôt minimum pour louer un GPU ?"
-    answer: "Le dépôt minimum de Vast.ai est de 5 $. RunPod exige au moins une heure de crédit pour le pod choisi, et les cartes prépayées doivent déposer au moins 100 $ par transaction. Lambda fait une préautorisation de 10 $ sur votre carte. Sur GPUFlow, les recharges commencent à 10 $ sans frais, et le montant total réservé est bloqué au démarrage d'une location."
+    answer: "Le dépôt minimum de Vast.ai est de 5 $. RunPod exige au moins une heure de crédit pour le pod choisi, et les cartes prépayées doivent déposer au moins 100 $ par transaction. Lambda fait une préautorisation de 10 $ sur votre carte. Sur GPUFlow, les recharges commencent à 10 $, et le montant total réservé est bloqué au démarrage d'une location."
   - question: "Une instance GPU cloud arrêtée coûte-t-elle encore de l'argent ?"
     answer: "Le GPU cesse d'être facturé, le stockage non. Une instance AWS arrêtée paie toujours ses volumes EBS et toute Elastic IP associée. Sur Azure, une VM simplement Stopped reste facturée pour ses cœurs ; elle doit être Stopped (Deallocated) pour que le calcul cesse d'être facturé."
   - question: "Que se passe-t-il si mon solde tombe à zéro pendant une location de GPU ?"
@@ -74,7 +74,7 @@ La plupart des plateformes GPU fonctionnent en prépayé : vous achetez du créd
 - **RunPod** : il vous faut au moins une heure de crédit pour le pod choisi, et les cartes prépayées doivent déposer au moins 100 $ par transaction. Les crédits ne sont ni remboursables ni retirables.
 - **Lambda** fonctionne à l'inverse : elle facture chaque semaine l'usage de la semaine écoulée, et fait une préautorisation de 10 $ quand vous ajoutez une carte, restituée en quelques jours. Elle n'accepte que les grandes cartes de crédit ; les cartes prépayées et de débit sont refusées.
 - **SaladCloud** : recharges de 5 $ à 10 000 $, et le crédit expire 12 mois après l'achat.
-- **GPUFlow** : recharges de 10 $ à 500 $ par carte via Stripe, sans frais, et les crédits n'expirent pas. Au démarrage d'une location, c'est le montant total réservé qui est bloqué sur vos crédits, pas un petit dépôt. Réservez 10 heures à 0,40 $ et 4,00 $ restent bloqués jusqu'à la fin de la location ; ce que vous n'avez pas utilisé revient à ce moment-là. Les crédits achetés ne peuvent pas être encaissés, et les remboursements sur carte ne concernent qu'un débit en double ou erroné, des crédits jamais reçus, ou une obligation légale, dans un délai de 60 jours.
+- **GPUFlow** : recharges de 10 $ à 500 $, par carte ou en Bitcoin, et les crédits n'expirent pas. Pour une recharge par carte, le coût du traitement de la carte est déduit, soit environ 2,9 % plus 30 cents pour une carte américaine : 10 $ donnent environ 9,41 $ de crédits, et le formulaire indique le montant avant de payer. Une recharge en Bitcoin est créditée en totalité. Au démarrage d'une location, c'est le montant total réservé qui est bloqué sur vos crédits, pas un petit dépôt. Réservez 10 heures à 0,40 $ et 4,00 $ restent bloqués jusqu'à la fin de la location ; ce que vous n'avez pas utilisé revient à ce moment-là. Les crédits achetés ne peuvent pas être encaissés, et les remboursements sur carte ne concernent qu'un débit en double ou erroné, des crédits jamais reçus, ou une obligation légale, dans un délai de 60 jours.
 
 ![Formulaire de location GPUFlow pour une offre à 0,35 $ de l'heure avec 2 heures réservées, qui affiche 0,70 $ bloqués sur 25,00 $ de crédits disponibles](../_images/screens/fr/renter-rent.png)
 
@@ -129,13 +129,13 @@ Le coût caché, c'est le travail refait. Si votre tâche ne peut pas reprendre 
 
 ## Les frais de votre banque
 
-Presque toutes les plateformes GPU, GPUFlow compris, facturent en dollars américains. Si votre carte est dans une autre devise, votre banque peut ajouter ses propres frais :
+Presque toutes les plateformes GPU facturent en dollars américains. Si votre carte est dans une autre devise, votre banque peut ajouter ses propres frais :
 
 - Les frais sur les opérations à l'étranger vont généralement de 1 % à 3 %, et certaines banques les appliquent aux achats auprès de commerçants étrangers même quand le prix est affiché en dollars américains.
 - La plupart des cartes de crédit canadiennes prélèvent environ 2,5 % sur les achats dans une autre devise.
 - Au Brésil, la taxe IOF sur les achats internationaux par carte est de 3,5 % depuis juillet 2025.
 
-Sur une recharge de 100 $, cela fait de 1 $ à 3,50 $ que vous ne verrez pas sur la facture de la plateforme. Une carte sans frais à l'étranger en supprime l'essentiel.
+Sur une recharge de 100 $, cela fait de 1 $ à 3,50 $ que vous ne verrez pas sur la facture de la plateforme. Une carte sans frais à l'étranger en supprime l'essentiel. GPUFlow peut débiter votre carte dans votre propre devise ; le coût du change est alors déduit de la recharge, et le formulaire indique ce que vous recevrez avant de payer.
 
 ## Un exemple chiffré : 0,34 $ de l'heure, 42 $ par mois
 

@@ -3,6 +3,7 @@ title: "GPU mieten 2026: Was Sie für Registrierung, Verifizierung und Zahlung a
 description: "Was jede GPU-Vermietungsplattform verlangt, bevor Sie mieten können: E-Mail, Telefon, Karte, Identitätsprüfung, GPU-Kontingente und Mindesteinzahlungen. GPUFlow, Vast.ai, RunPod, SaladCloud, Lambda, TensorDock, AWS und Google Cloud im Vergleich."
 excerpt: "Auf manchen Plattformen mieten Sie in fünf Minuten, mit E-Mail-Adresse und Karte. Auf anderen starten Sie mit einem GPU-Kontingent von null. Hier sehen Sie, was jede Plattform verlangt, von der Registrierung bis zur ersten gemieteten Stunde."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "de"
 category: "guides"
 featured: false
@@ -16,9 +17,9 @@ faq:
   - question: "Warum kann ich auf einem neuen AWS-Konto keine GPU-Instanz starten?"
     answer: "Neue AWS-Konten starten mit einem Kontingent von 0 vCPUs für On-Demand-Instanzen der Typen G und VT, also der Familie mit NVIDIA-GPUs wie L4 und A10G. Sie beantragen eine Erhöhung in der Service-Quotas-Konsole oder warten, bis AWS das Kontingent anhand Ihrer Nutzung anhebt."
   - question: "Wie hoch ist die Mindesteinzahlung, um eine GPU zu mieten?"
-    answer: "Die Mindesteinzahlung bei Vast.ai beträgt 5 $. Aufladungen bei SaladCloud beginnen bei 5 $. Bei GPUFlow beginnen Aufladungen bei 10 $, ohne Gebühr. Lambda reserviert 10 $ auf Ihrer Karte. RunPod verlangt Guthaben für mindestens eine Stunde auf der gewählten Maschine und bei Prepaid-Karten 100 $ pro Transaktion."
+    answer: "Die Mindesteinzahlung bei Vast.ai beträgt 5 $. Aufladungen bei SaladCloud beginnen bei 5 $. Bei GPUFlow beginnen Aufladungen bei 10 $. Lambda reserviert 10 $ auf Ihrer Karte. RunPod verlangt Guthaben für mindestens eine Stunde auf der gewählten Maschine und bei Prepaid-Karten 100 $ pro Transaktion."
   - question: "Kann ich eine GPU ohne Kreditkarte mieten?"
-    answer: "Auf manchen Plattformen schon. Vast.ai akzeptiert Krypto über BitPay und Crypto.com. RunPod akzeptiert Krypto nach einer KYC-Prüfung und Zahlung auf Rechnung bei Beträgen über 5.000 $. SaladCloud akzeptiert USDC, USDT und RENDER auf Solana. Lambda akzeptiert nur gängige Kreditkarten. GPUFlow akzeptiert Karten über Stripe."
+    answer: "Auf manchen Plattformen schon. Vast.ai akzeptiert Krypto über BitPay und Crypto.com. RunPod akzeptiert Krypto nach einer KYC-Prüfung und Zahlung auf Rechnung bei Beträgen über 5.000 $. SaladCloud akzeptiert USDC, USDT und RENDER auf Solana. Lambda akzeptiert nur gängige Kreditkarten. GPUFlow akzeptiert Karten und Bitcoin."
 ---
 
 Bevor Sie Ihre erste GPU mieten, verlangt jede Plattform etwas von Ihnen: eine E-Mail-Adresse, eine Karte, manchmal eine Telefonnummer und bei den großen Clouds einen Kontingentantrag, der Tage dauern kann. Dieser Artikel listet auf, was jede Plattform verlangt, damit Sie eine wählen können, mit der Sie noch heute loslegen.
@@ -29,7 +30,7 @@ Alles wurde im September 2026 in der Doku der jeweiligen Plattform geprüft. Die
 
 | Plattform | Zum Anlegen eines Kontos | Bevor Sie mieten können | Identitätsprüfung für Mieter | Minimum zum Start |
 | --- | --- | --- | --- | --- |
-| **GPUFlow** | E-Mail und Passwort, oder Google bzw. GitHub | E-Mail bestätigen, Credits per Karte aufladen | Keine in den Schritten für Mieter | 10 $ Aufladung, ohne Gebühr |
+| **GPUFlow** | E-Mail und Passwort, oder Google bzw. GitHub | E-Mail bestätigen, Credits per Karte oder Bitcoin aufladen | Keine in den Schritten für Mieter | 10 $ Aufladung |
 | **Vast.ai** | E-Mail | E-Mail bestätigen, Guthaben aufladen | Nicht in der Doku | 5 $ Einzahlung |
 | **RunPod** | E-Mail | Guthaben aufladen | Nur vor einer ersten Krypto-Zahlung | Guthaben für 1 Stunde; 100 $ pro Transaktion mit Prepaid-Karte |
 | **SaladCloud** | Portal-Konto | Eine Zahlungsmethode für Ihre Organisation hinterlegen | Nicht in der Doku | Aufladungen ab 5 $ |
@@ -52,7 +53,7 @@ Worin sie sich unterscheiden:
   - RunPod: Visa, Mastercard, Amex, Krypto und Zahlung auf Rechnung bei Beträgen über 5.000 $.
   - SaladCloud: Karte oder USDC, USDT und RENDER auf Solana.
   - Lambda: nur gängige Kreditkarten und nur in unterstützten Ländern.
-  - GPUFlow: Karten über Stripe.
+  - GPUFlow: Karten, in US-Dollar oder Ihrer eigenen Währung, und Bitcoin.
 - **Was mit ungenutztem Geld passiert.** Guthaben bei SaladCloud verfällt 12 Monate nach dem Kauf. Credits bei GPUFlow verfallen nicht.
 
 ## Die großen Clouds: Planen Sie einen Kontingentantrag ein
@@ -73,7 +74,7 @@ GPUFlow ist für den Fall „Ich brauche in fünf Minuten ein KI-Modell“ gebau
    ![Das Registrierungsformular von GPUFlow mit hervorgehobenen Feldern für Benutzername, E-Mail und Passwort](../_images/screens/de/renter-signup.png)
 
 2. **Bestätigen Sie Ihre E-Mail-Adresse.** Klicken Sie auf den Link in der E-Mail, die GPUFlow Ihnen schickt. Vorher können Sie keine Credits aufladen.
-3. **Laden Sie unter Dashboard → Zahlungen Credits auf**: 10 $ bis 500 $ per Karte über Stripe. 1 Credit = 0,01 $, und es fällt keine Gebühr an.
+3. **Laden Sie unter Dashboard → Zahlungen Credits auf**: 10 $ bis 500 $, per Karte oder mit Bitcoin. 1 Credit = 0,01 $. Bei einer Kartenaufladung werden die Kosten der Kartenabwicklung abgezogen, und das Formular zeigt vor dem Bezahlen, wie viel Sie erhalten. Eine Bitcoin-Aufladung wird in voller Höhe gutgeschrieben.
 
    ![Die Seite Zahlungen bei GPUFlow mit hervorgehobenen Betragsschaltflächen und der Schaltfläche Weiter zur Zahlung](../_images/screens/de/renter-add-credits.png)
 
@@ -85,7 +86,7 @@ Die vollständige Anleitung mit allen Screenshots steht in der Doku: [GPU mieten
 
 Bei Auszahlungen kommen Identitätsprüfungen ins Spiel. Zahlungsdienstleister sind verpflichtet zu wissen, an wen sie Geld überweisen.
 
-- **GPUFlow:** Für Auszahlungen richten Sie ein Auszahlungskonto bei Stripe ein. Stripe prüft Ihre Identität und fragt nach Ihrer Bankverbindung. Auszahlungen funktionieren in den USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum.
+- **GPUFlow:** Für Auszahlungen aufs Bankkonto richten Sie ein Auszahlungskonto bei Stripe ein. Stripe prüft Ihre Identität und fragt nach Ihrer Bankverbindung. Das funktioniert in den USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum. Sie können sich auch aus jedem Land in Bitcoin auszahlen lassen, ohne ein Auszahlungskonto einzurichten.
 - **Vast.ai:** Hosts werden über Wise, PayPal oder Stripe bezahlt, und diese Dienste übernehmen die Identitätsprüfung.
 - **Salad:** Belohnungen werden über PayPal, als Geschenkkarten und auf weiteren Wegen ausgezahlt.
 

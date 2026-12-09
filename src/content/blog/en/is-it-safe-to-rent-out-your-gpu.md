@@ -3,6 +3,7 @@ title: "Is It Safe to Rent Out Your GPU? What Renters Can Reach"
 description: "What renters can do on your PC on Vast.ai, Salad, RunPod and GPUFlow, what a provider can see of renters' prompts, and a safety checklist for both sides."
 excerpt: "Renting out a GPU means letting a stranger use your computer. How much of it they can reach depends on the platform, and on API-only platforms the risk runs the other way: the provider sees the prompts."
 pubDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "en"
 category: "guides"
 featured: false
@@ -58,7 +59,7 @@ All three isolate the renter from your system. None of them can stop a renter's 
 
 GPUFlow rents out an AI model behind an OpenAI-compatible API, not a machine. That changes what a renter can reach. Here is what the code does.
 
-**The agent.** The installer puts a single Go binary at `/usr/local/bin/gpuflow-agent` and runs it as a systemd service. There is no Docker. The service unit uses `DynamicUser=yes` (a temporary unprivileged user), `NoNewPrivileges=yes` (it can't gain rights), `ProtectSystem=strict` (the system is read-only to it), `ProtectHome=yes` (home folders are invisible) and `PrivateTmp=yes`. The inference engine is Ollama by default, installed by Ollama's own installer as its own service (a provider can instead point the agent at their own OpenAI-compatible server). The agent hardening applies to the agent, not to Ollama.
+**The agent.** The installer puts a single Go binary at `/usr/local/bin/gpuflow-agent` and runs it as a systemd service. There is no Docker. The service unit uses `DynamicUser=yes` (a temporary unprivileged user), `NoNewPrivileges=yes` (it can't gain rights), `ProtectSystem=strict` (the system is read-only to it), `ProtectHome=yes` (home folders are invisible) and `PrivateTmp=yes`. The inference engine is Ollama by default, installed by Ollama's own installer as its own service (a provider can instead point the agent at their own OpenAI-compatible server). The agent hardening applies to the agent, not to Ollama. All of that describes Linux. On Windows and macOS the same agent runs under your own user account while you are signed in, without the systemd sandbox.
 
 **Network.** The agent only makes outgoing connections: a WebSocket over TLS to `wss://ws.gpuflow.app`, and HTTPS to `gpuflow.app` to enroll and send a heartbeat every 15 seconds. It opens no ports, you forward nothing on your router, and renters never learn your IP address. It talks to Ollama on `127.0.0.1:11434`, which is Ollama's default loopback address.
 
@@ -201,12 +202,12 @@ API-only shrinks the attack surface. It doesn't remove it, and I'd rather list w
 
 ## Checklist for providers
 
-1. **Use a machine you can afford to lend.** Ideally a dedicated box. At minimum, don't keep work files or password stores on the computer you rent out, whatever the platform. On GPUFlow the agent already runs as a temporary system user with home folders hidden, but Ollama is a separate service.
+1. **Use a machine you can afford to lend.** Ideally a dedicated box. At minimum, don't keep work files or password stores on the computer you rent out, whatever the platform. On Linux the GPUFlow agent already runs as a temporary system user with home folders hidden, but Ollama is a separate service.
 2. **Cap the power.** `sudo nvidia-smi -pl 280` sets the board power limit in watts (it needs root, and the value must be between the card's min and max limits). Puget Systems reports RTX 3090s limited to 270-280 W keeping about 95% of their performance, and shows how to reapply the limit at every boot with a systemd unit.
 3. **Do the electricity math first.** Read the power draw on **My Machines** while the GPU is busy, then multiply kilowatts by your price per kWh. [What your gaming GPU can earn](/en/how-much-can-you-earn-renting-out-your-gpu/) does this for common cards and five countries.
 4. **Watch the temperature.** The live stats show GPU, hotspot and memory temperatures and fan speed. Make sure the case gets air.
-5. **Keep the system updated.** Install Linux, GPU driver and Ollama updates. GPUFlow's installer doesn't manage your GPU driver; systemd restarts the agent after a reboot.
-6. **Know how to pause.** Unpublish the listing on **My GPUs**, or run `sudo systemctl stop gpuflow-agent` (`start` brings it back). While a rental is active, the dashboard won't change the listing or machine, and you can't end a renter's rental from it. Stopping the agent mid-rental ends the rental after 10 minutes, and you are paid only up to the last heartbeat.
+5. **Keep the system updated.** Install operating system, GPU driver and Ollama updates. GPUFlow's installer doesn't manage your GPU driver. The agent starts again after a reboot; on Windows and macOS, once you sign in.
+6. **Know how to pause.** Unpublish the listing on **My GPUs**, or, on Linux, run `sudo systemctl stop gpuflow-agent` (`start` brings it back). While a rental is active, the dashboard won't change the listing or machine, and you can't end a renter's rental from it. Stopping the agent mid-rental ends the rental after 10 minutes, and you are paid only up to the last heartbeat.
 7. **Know how to uninstall.** The steps are in the [troubleshooting docs](https://docs.gpuflow.app/providers/troubleshooting/). Ollama stays installed until you remove it.
 
 ![The GPUFlow My GPUs table with two listings, each showing its machine, rate and Edit, Unlink, Publish, Unpublish and Delete buttons](../_images/screens/en/provider-my-gpus.png)

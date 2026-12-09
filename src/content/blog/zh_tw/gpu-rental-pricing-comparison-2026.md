@@ -3,7 +3,7 @@ title: "2026 GPU 租用價格比較：AWS、Google Cloud、Azure、RunPod、Vast
 description: "2026 年 9 月 AWS、Google Cloud、Azure、Lambda、RunPod、Vast.ai 和 GPUFlow 的 GPU 每小時租用價格：從 RTX 3090 到 H100，隨選與 Spot 價格，附實際成本試算。"
 excerpt: "同一張 H100，在 Google Cloud 每小時 $11.06，在 Vast.ai 不到 $2。以下是 2026 年 9 月常見 GPU 的價格、每個數字包含了什麼，以及三種實際工作的花費。"
 pubDate: 2026-02-07
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "zh_tw"
 category: "pricing"
 featured: false
@@ -140,7 +140,7 @@ Azure 的 Spot 價格取自它的零售價格 API，A100 和 H100 的 Spot 費�
 
 ## GPUFlow 的定位
 
-GPUFlow 也是市集，但租的東西範圍比較窄。提供者在自己的 Linux 機器上執行 AI 模型（通常用 Ollama），您按小時租用其中一張 GPU，取得一組相容 OpenAI 的 API 金鑰（base URL 為 `https://gpuflow.app/v1`，提供 `/v1/chat/completions` 和 `/v1/models`）。沒有 SSH、沒有 shell，也不能存取檔案，所以無法訓練、微調或執行自己的程式碼。如果只是要從腳本或應用程式呼叫開放模型，這樣就完全省掉了準備工作：模型已經裝在提供者的機器上。
+GPUFlow 也是市集，但租的東西範圍比較窄。提供者在自己的電腦上執行 AI 模型（通常用 Ollama），您按小時租用其中一張 GPU，取得一組相容 OpenAI 的 API 金鑰（base URL 為 `https://gpuflow.app/v1`，提供 `/v1/chat/completions` 和 `/v1/models`）。沒有 SSH、沒有 shell，也不能存取檔案，所以無法訓練、微調或執行自己的程式碼。如果只是要從腳本或應用程式呼叫開放模型，這樣就完全省掉了準備工作：模型已經裝在提供者的機器上。
 
 GPUFlow 不訂價，所以表格裡沒有 GPUFlow 的價格可以填。價格的運作方式如下：
 
@@ -149,7 +149,7 @@ GPUFlow 不訂價，所以表格裡沒有 GPUFlow 的價格可以填。價格的
 - 按秒計費，最低 1 分鐘，無條件進位到下一分錢（[GPU 按秒計費 vs 按小時計費](/zh_tw/per-second-vs-hourly-gpu-billing/)有完整試算）。提早結束或時間用完時，預留金額中沒用到的部分會直接退回您的額度。
 - 如果提供者的機器 10 分鐘沒有回應，租用就會結束，您只需付到機器最後一次心跳為止的費用。
 - Token 會計數，但不收費。帳單上沒有磁碟或資料傳輸的項目，因為您根本沒有一台可以存檔案的機器。
-- 額度透過 Stripe 刷卡購買，每次儲值 $10 到 $500，不收手續費。1 額度 = $0.01，額度不會過期。每筆收費由提供者拿 88%，GPUFlow 拿 12%。
+- 額度以信用卡或比特幣購買，每次儲值 $10 到 $500。以信用卡儲值時會扣除刷卡處理費用；以比特幣儲值則全額入帳。1 額度 = $0.01，額度不會過期。每筆收費由提供者拿 88%，GPUFlow 拿 12%。
 
 ![GPUFlow 上架表單，每小時價格 $0.35，旁邊的長條圖將它與其他租用網站 RTX 4090 的 $0.30 到 $0.46 範圍相比，並顯示扣除 12% 手續費後提供者可得 $0.31](../_images/screens/zh_tw/provider-price-bar.png)
 

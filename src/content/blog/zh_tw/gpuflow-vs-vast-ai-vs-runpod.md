@@ -3,6 +3,7 @@ title: "GPUFlow、Vast.ai、RunPod、SaladCloud 比較：哪個 GPU 租用平台
 description: "2026 年四大 GPU 租用平台並列比較：實際租到什麼、如何計費、額外費用、付款方式、RTX 4090 和 3090 的價格，以及各自適合哪些工作。"
 excerpt: "這四個平台出租 GPU 的方式截然不同。一整台機器、一個容器，還是一組 API 金鑰：以下說明訓練、推論、批次工作和應用程式開發各適合哪一個。"
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "zh_tw"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "可以在 GPUFlow 上訓練或微調模型嗎？"
     answer: "不行。GPUFlow 讓您透過 API 以聊天方式使用模型。要訓練或微調，您需要能提供整台機器的平台，例如 Vast.ai、RunPod 或 TensorDock。"
   - question: "哪些平台接受加密貨幣？"
-    answer: "Vast.ai 透過 BitPay 和 Crypto.com 接受加密貨幣，RunPod 接受加密貨幣（第一次用加密貨幣付款前需要完成 KYC），SaladCloud 接受 Solana 上的 USDC、USDT 和 RENDER。GPUFlow 透過 Stripe 接受信用卡付款。"
+    answer: "Vast.ai 透過 BitPay 和 Crypto.com 接受加密貨幣，RunPod 接受加密貨幣（第一次用加密貨幣付款前需要完成 KYC），SaladCloud 接受 Solana 上的 USDC、USDT 和 RENDER。GPUFlow 接受信用卡和比特幣。"
 ---
 
 「租 GPU」在不同平台上意思各不相同。有些平台給您一個可以登入的完整容器。有些給您一個端點，由平台替您執行容器。在 GPUFlow 上，您拿到的是一組用來呼叫 AI 模型的 API 金鑰。怎麼選，與其說看價格，不如說看您要做什麼。
@@ -42,8 +43,8 @@ faq:
 | **計費** | 按秒，最低 1 分鐘 | 按秒，無最低計費 | 按秒 | 按秒 |
 | **儲存費** | 無 | 由主機設定，停止時也收費 | 每 GB 每月 $0.10；已停止 Pod 的 volume 為 $0.20 | 未說明（GPU 價格已含 vCPU 和 RAM） |
 | **資料傳輸** | 無 | 由主機設定，每個位元組都計費 | 免費 | 未說明 |
-| **開始使用** | 最低儲值 $10，不收手續費 | 最低儲值 $5 | 至少 1 小時的額度；預付卡 $100 | 儲值從 $5 起 |
-| **付款方式** | 信用卡（Stripe） | 信用卡、BitPay、Crypto.com | 信用卡、加密貨幣、$5,000 以上可開發票 | 信用卡、Solana 上的加密貨幣 |
+| **開始使用** | 最低儲值 $10 | 最低儲值 $5 | 至少 1 小時的額度；預付卡 $100 | 儲值從 $5 起 |
+| **付款方式** | 信用卡、比特幣 | 信用卡、BitPay、Crypto.com | 信用卡、加密貨幣、$5,000 以上可開發票 | 信用卡、Solana 上的加密貨幣 |
 | **額度期限** | 沒有期限；未使用的租用時間會退回 | — | — | 購買後 12 個月 |
 
 破折號表示我們在該平台的文件中沒有找到相關規定。
@@ -92,10 +93,10 @@ GPUFlow 不提供的功能：嵌入、圖片生成、Responses API，以及執�
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **作業系統** | 使用 systemd 的 64 位元 Linux | Ubuntu | Windows 10/11 |
+| **作業系統** | Linux、Windows 10/11 或 macOS（Apple 晶片） | Ubuntu | Windows 10/11 |
 | **租用者能存取的東西** | 透過 GPUFlow 中繼伺服器存取您的 AI 模型。[沒有 shell，不開放連接埠](/zh_tw/is-it-safe-to-rent-out-your-gpu/) | 您機器上的一個容器 | Salad 的工作負載 |
 | **您的分潤** | 88% | Vast 表示刊登價格通常比主機實際收入高約 25% | 未公開 |
-| **提領** | 透過 Stripe 匯入銀行，最低 $25，每次提領 $2.50 | Wise、PayPal 或 Stripe，最低 $20 | PayPal、禮物卡等 |
+| **提領** | 匯入銀行或以比特幣提領，最低 $25，每次提領 $2.50 | Wise、PayPal 或 Stripe，最低 $20 | PayPal、禮物卡等 |
 
 每張卡的完整試算，請參閱[您的遊戲顯示卡能賺多少](/zh_tw/how-much-can-you-earn-renting-out-your-gpu/)。
 

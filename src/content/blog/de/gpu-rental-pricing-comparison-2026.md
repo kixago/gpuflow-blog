@@ -3,7 +3,7 @@ title: "GPU mieten: Preisvergleich 2026 für AWS, Google Cloud, Azure, RunPod un
 description: "GPU-Mietpreise pro Stunde im September 2026 bei AWS, Google Cloud, Azure, Lambda, RunPod, Vast.ai und GPUFlow: von der RTX 3090 bis zur H100, On-Demand und Spot, mit Rechenbeispielen."
 excerpt: "Eine H100 kostet bei Google Cloud 11,06 $ pro Stunde und bei Vast.ai unter 2 $. Hier sind die Preise der gängigen GPUs im September 2026, was in jeder Zahl steckt und was drei echte Jobs kosten."
 pubDate: 2026-02-07
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "de"
 category: "pricing"
 featured: false
@@ -140,7 +140,7 @@ Auf Vast.ai sind unterbrechbare Instanzen laut Doku „oft 50 %+ günstiger als 
 
 ## Wo GPUFlow einzuordnen ist
 
-GPUFlow ist ebenfalls ein Marktplatz, vermietet aber etwas Engeres. Anbieter betreiben KI-Modelle (meist mit Ollama) auf ihren eigenen Linux-Rechnern, und Sie mieten eine dieser GPUs stundenweise und bekommen dafür einen OpenAI-kompatiblen API-Schlüssel (Basis-URL `https://gpuflow.app/v1`, mit `/v1/chat/completions` und `/v1/models`). Es gibt kein SSH, keine Shell und keinen Dateizugriff. Trainieren, Fine-Tuning oder eigener Code sind also nicht möglich. Wenn Sie ein offenes Modell aus einem Skript oder einer App aufrufen wollen, entfällt die Einrichtung komplett: Das Modell ist auf dem Rechner des Anbieters schon installiert.
+GPUFlow ist ebenfalls ein Marktplatz, vermietet aber etwas Engeres. Anbieter betreiben KI-Modelle (meist mit Ollama) auf ihren eigenen Rechnern, und Sie mieten eine dieser GPUs stundenweise und bekommen dafür einen OpenAI-kompatiblen API-Schlüssel (Basis-URL `https://gpuflow.app/v1`, mit `/v1/chat/completions` und `/v1/models`). Es gibt kein SSH, keine Shell und keinen Dateizugriff. Trainieren, Fine-Tuning oder eigener Code sind also nicht möglich. Wenn Sie ein offenes Modell aus einem Skript oder einer App aufrufen wollen, entfällt die Einrichtung komplett: Das Modell ist auf dem Rechner des Anbieters schon installiert.
 
 GPUFlow legt keine Preise fest, deshalb gibt es keinen GPUFlow-Preis für die Tabellen. So funktioniert die Preisbildung stattdessen:
 
@@ -149,7 +149,7 @@ GPUFlow legt keine Preise fest, deshalb gibt es keinen GPUFlow-Preis für die Ta
 - Sie zahlen sekundengenau mit 1 Minute Mindestdauer, aufgerundet auf den nächsten Cent ([GPU-Abrechnung pro Sekunde oder pro Stunde](/de/per-second-vs-hourly-gpu-billing/) rechnet das durch). Wenn Sie früher beenden oder die Zeit abläuft, geht der ungenutzte Teil der Reservierung direkt zurück an Ihre Credits.
 - Reagiert der Rechner des Anbieters 10 Minuten lang nicht, endet die Miete, und Sie zahlen nur bis zum letzten Heartbeat des Rechners.
 - Tokens werden gezählt, aber nicht berechnet. Auf der Rechnung gibt es keinen Posten für Festplatte oder Datenübertragung, weil Sie nie eine Maschine bekommen, auf der Sie Dateien ablegen könnten.
-- Credits kaufen Sie per Karte über Stripe, 10 $ bis 500 $ pro Aufladung, ohne Gebühr. 1 Credit entspricht 0,01 $, und Credits verfallen nicht. Anbieter behalten 88 % jeder Abbuchung, GPUFlow behält 12 %.
+- Credits kaufen Sie per Karte oder mit Bitcoin, 10 $ bis 500 $ pro Aufladung. Bei einer Kartenaufladung werden die Kosten der Kartenabwicklung abgezogen; eine Bitcoin-Aufladung wird in voller Höhe gutgeschrieben. 1 Credit entspricht 0,01 $, und Credits verfallen nicht. Anbieter behalten 88 % jeder Abbuchung, GPUFlow behält 12 %.
 
 ![GPUFlow-Angebotsformular mit einem Stundenpreis von 0,35 $ und einer Leiste, die ihn mit der Spanne von 0,30 $ bis 0,46 $ für eine RTX 4090 auf anderen Vermietungsseiten vergleicht, dazu die 0,31 $, die der Anbieter nach der Gebühr von 12 % verdient](../_images/screens/de/provider-price-bar.png)
 

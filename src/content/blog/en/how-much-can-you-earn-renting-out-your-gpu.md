@@ -3,6 +3,7 @@ title: "What Your Gaming GPU Can Earn: RTX 3060 to RTX 5090, After Fees and Elec
 description: "Honest math for renting out a consumer GPU in 2026: current rental prices, platform fees, electricity in the US, Canada, UK, Germany and France, and what's left per month at 4 and 12 rented hours a day."
 excerpt: "What a rented hour pays, what the platform keeps, what your power bill takes, and what's left each month. With the formula so you can use your own numbers."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "en"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "How much does electricity cost to run a GPU for rent?"
     answer: "Multiply the power draw in kilowatts by your price per kWh. An RTX 4090 at its 450 W board power costs about $0.08 per hour at the 2026 US average of 18.2 cents per kWh, and about €0.17 per hour in Germany."
   - question: "Which countries can cash out GPUFlow earnings?"
-    answer: "Payouts go through Stripe and currently work in the United States, Canada, the United Kingdom, Switzerland and the European Economic Area."
+    answer: "Bank payouts go through Stripe and currently work in the United States, Canada, the United Kingdom, Switzerland and the European Economic Area. You can cash out in Bitcoin from any country."
 ---
 
 If you have a gaming GPU that sits idle most of the day, you can rent it out on a marketplace and get paid by the hour. Whether it's worth it comes down to four numbers:
@@ -49,11 +50,11 @@ Memory matters as much as speed. A 24 GB card like the 3090 or 4090 can [run big
 
 | Platform | Share | Payouts |
 | --- | --- | --- |
-| GPUFlow | Keeps 12%, you get 88% | To your bank through Stripe. $25 minimum, $2.50 per cash-out. |
+| GPUFlow | Keeps 12%, you get 88% | To your bank through Stripe, or in Bitcoin. $25 minimum, $2.50 per cash-out. |
 | Vast.ai | Vast says listed prices are typically about 25% above what hosts earn | Wise, PayPal or Stripe. $20 minimum, invoiced weekly. |
 | Salad | Not published | PayPal, gift cards, games and more |
 
-The setups differ too. Vast.ai hosts run Ubuntu, and renters get containers on the host with SSH or Jupyter access. Salad runs on Windows 10 or 11. On GPUFlow you run one command on a Linux computer with systemd; renters only reach your AI models through an API, [never a shell on your machine](/en/is-it-safe-to-rent-out-your-gpu/). [What renters can and can't reach](https://docs.gpuflow.app/providers/security/).
+The setups differ too. Vast.ai hosts run Ubuntu, and renters get containers on the host with SSH or Jupyter access. Salad runs on Windows 10 or 11. On GPUFlow you run one command on Linux, Windows or macOS; renters only reach your AI models through an API, [never a shell on your machine](/en/is-it-safe-to-rent-out-your-gpu/). [What renters can and can't reach](https://docs.gpuflow.app/providers/security/).
 
 ## 3. What the electricity costs
 
@@ -120,7 +121,7 @@ On GPUFlow, the listing form shows where your price sits compared with other ren
 
 ## Where GPUFlow payouts work
 
-GPUFlow pays out through Stripe to bank accounts in the **United States, Canada, the United Kingdom, Switzerland and the European Economic Area**. If you live elsewhere, you can still list a GPU and spend what you earn on renting other GPUs, but you can't cash out to a bank yet. Earnings are held for 7 days (14 days for accounts younger than 30 days) before you can cash them out. [Getting paid on GPUFlow](https://docs.gpuflow.app/providers/getting-paid/).
+GPUFlow pays out through Stripe to bank accounts in the **United States, Canada, the United Kingdom, Switzerland and the European Economic Area**. If you live elsewhere, you can cash out in Bitcoin instead, with the same $25 minimum and $2.50 fee. Earnings are held for 7 days (14 days for accounts younger than 30 days) before you can cash them out. [Getting paid on GPUFlow](https://docs.gpuflow.app/providers/getting-paid/).
 
 ## Try the math with your own numbers
 

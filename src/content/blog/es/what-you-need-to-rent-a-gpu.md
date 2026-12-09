@@ -3,6 +3,7 @@ title: "Qué necesitas para alquilar una GPU en 2026: registro, verificación y 
 description: "Lo que te pide cada plataforma de alquiler de GPU antes de dejarte alquilar: email, teléfono, tarjeta, verificación de identidad, cuotas de GPU y depósitos mínimos. Comparamos GPUFlow, Vast.ai, RunPod, SaladCloud, Lambda, TensorDock, AWS y Google Cloud."
 excerpt: "Algunas plataformas te dejan alquilar en cinco minutos con un email y una tarjeta. Otras te dan de entrada una cuota de GPU de cero. Esto es lo que pide cada una, desde el registro hasta tu primera hora de alquiler."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "es"
 category: "guides"
 featured: false
@@ -16,9 +17,9 @@ faq:
   - question: "¿Por qué no puedo iniciar una instancia con GPU en una cuenta nueva de AWS?"
     answer: "Las cuentas nuevas de AWS empiezan con una cuota de 0 vCPU para las instancias On-Demand G y VT, la familia con GPU de NVIDIA como la L4 y la A10G. Puedes solicitar un aumento en la consola de Service Quotas, o esperar a que AWS la suba en función del uso."
   - question: "¿Cuál es el depósito mínimo para alquilar una GPU?"
-    answer: "El depósito mínimo de Vast.ai es de 5 $. En SaladCloud las recargas empiezan en 5 $. En GPUFlow las recargas empiezan en 10 $, sin comisión. Lambda hace una preautorización de 10 $ en tu tarjeta. RunPod exige al menos una hora de crédito para la máquina que elijas, y 100 $ por transacción con tarjetas prepago."
+    answer: "El depósito mínimo de Vast.ai es de 5 $. En SaladCloud las recargas empiezan en 5 $. En GPUFlow las recargas empiezan en 10 $. Lambda hace una preautorización de 10 $ en tu tarjeta. RunPod exige al menos una hora de crédito para la máquina que elijas, y 100 $ por transacción con tarjetas prepago."
   - question: "¿Puedo alquilar una GPU sin tarjeta de crédito?"
-    answer: "En algunas plataformas, sí. Vast.ai acepta criptomonedas a través de BitPay y Crypto.com. RunPod acepta criptomonedas tras la verificación KYC, y facturación para pagos de más de 5.000 $. SaladCloud acepta USDC, USDT y RENDER en Solana. Lambda solo acepta las principales tarjetas de crédito. GPUFlow acepta tarjetas a través de Stripe."
+    answer: "En algunas plataformas, sí. Vast.ai acepta criptomonedas a través de BitPay y Crypto.com. RunPod acepta criptomonedas tras la verificación KYC, y facturación para pagos de más de 5.000 $. SaladCloud acepta USDC, USDT y RENDER en Solana. Lambda solo acepta las principales tarjetas de crédito. GPUFlow acepta tarjetas y Bitcoin."
 ---
 
 Antes de alquilar tu primera GPU, todas las plataformas te piden algo: una dirección de email, una tarjeta, a veces un número de teléfono y, en las grandes nubes, una solicitud de cuota que puede tardar días. En este artículo recogemos lo que pide cada una, para que elijas una con la que puedas empezar hoy mismo.
@@ -29,7 +30,7 @@ Todo se comprobó en septiembre de 2026 en la documentación de las propias plat
 
 | Plataforma | Para crear la cuenta | Antes de poder alquilar | Verificación de identidad para quien alquila | Mínimo para empezar |
 | --- | --- | --- | --- | --- |
-| **GPUFlow** | Email y contraseña, o Google o GitHub | Confirmar tu email, añadir créditos con tarjeta | Ninguna en los pasos para alquilar | Recarga de 10 $, sin comisión |
+| **GPUFlow** | Email y contraseña, o Google o GitHub | Confirmar tu email, añadir créditos con tarjeta o Bitcoin | Ninguna en los pasos para alquilar | Recarga de 10 $ |
 | **Vast.ai** | Email | Verificar tu email, añadir crédito | No figura en la documentación | Depósito de 5 $ |
 | **RunPod** | Email | Añadir crédito | Solo antes del primer pago en criptomonedas | 1 hora de crédito; 100 $ por transacción con tarjeta prepago |
 | **SaladCloud** | Cuenta en el portal | Añadir un método de pago a tu organización | No figura en la documentación | Recargas desde 5 $ |
@@ -52,7 +53,7 @@ En lo que sí se diferencian:
   - RunPod: Visa, Mastercard, Amex, criptomonedas y facturación para pagos de más de 5.000 $.
   - SaladCloud: tarjeta, o USDC, USDT y RENDER en Solana.
   - Lambda: solo las principales tarjetas de crédito, y solo en los países admitidos.
-  - GPUFlow: tarjetas a través de Stripe.
+  - GPUFlow: tarjetas, en dólares o en tu propia moneda, y Bitcoin.
 - **Qué pasa con tu dinero si no lo usas.** El crédito de SaladCloud caduca a los 12 meses de la compra. Los créditos de GPUFlow no caducan.
 
 ## Las grandes nubes: cuenta con una solicitud de cuota
@@ -73,7 +74,7 @@ GPUFlow está pensado para el caso de «necesito un modelo de IA en cinco minuto
    ![El formulario de registro de GPUFlow con los campos de nombre de usuario, email y contraseña resaltados](../_images/screens/es/renter-signup.png)
 
 2. **Confirma tu email.** Haz clic en el enlace del email que te envía GPUFlow. No puedes añadir créditos hasta que lo hagas.
-3. **Añade créditos** en **Panel → Pagos**, de 10 $ a 500 $ con tarjeta a través de Stripe. 1 crédito = 0,01 $, y no hay comisión.
+3. **Añade créditos** en **Panel → Pagos**, de 10 $ a 500 $, con tarjeta o con Bitcoin. 1 crédito = 0,01 $. En una recarga con tarjeta se descuenta el coste del procesamiento de la tarjeta, y el formulario te muestra lo que recibirás antes de pagar. Una recarga con Bitcoin se abona íntegra.
 
    ![La página de Pagos de GPUFlow con los botones de importe y el botón Continuar al pago resaltados](../_images/screens/es/renter-add-credits.png)
 
@@ -85,7 +86,7 @@ La guía completa, con todas las pantallas, está en la documentación: [alquila
 
 Las verificaciones de identidad entran en juego cuando cobras. Las empresas de pagos están obligadas a saber a quién envían el dinero.
 
-- **GPUFlow:** para retirar tus ganancias, configuras una cuenta de cobro con Stripe, que verifica tu identidad y te pide tus datos bancarios. Los cobros funcionan en Estados Unidos, Canadá, Reino Unido, Suiza y el Espacio Económico Europeo.
+- **GPUFlow:** para retirar tus ganancias a un banco, configuras una cuenta de cobro con Stripe, que verifica tu identidad y te pide tus datos bancarios. Eso funciona en Estados Unidos, Canadá, Reino Unido, Suiza y el Espacio Económico Europeo. También puedes retirar en Bitcoin desde cualquier país, sin configurar una cuenta de cobro.
 - **Vast.ai:** los hosts cobran a través de Wise, PayPal o Stripe, y esos servicios se encargan de verificar la identidad.
 - **Salad:** las recompensas se pagan por PayPal, tarjetas regalo y otras opciones.
 

@@ -3,6 +3,7 @@ title: "GPUFlow vs Vast.ai vs RunPod vs SaladCloud: 내 작업에 맞는 GPU 대
 description: "2026년 GPU 대여 플랫폼 네 곳을 나란히 비교했습니다. 실제로 받는 것, 과금 방식, 추가 요금, 결제 수단, RTX 4090·3090 가격, 그리고 각 플랫폼에 맞는 작업까지 정리합니다."
 excerpt: "네 플랫폼은 GPU를 빌려주는 방식이 전혀 다릅니다. 머신 전체, 컨테이너, 또는 API 키. 학습, 추론, 배치 작업, 앱 개발에 각각 어느 쪽이 맞는지 알려 드립니다."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "ko"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "GPUFlow에서 모델을 학습하거나 파인튜닝할 수 있나요?"
     answer: "아니요. GPUFlow는 API를 통한 모델 채팅만 제공합니다. 학습이나 파인튜닝에는 Vast.ai, RunPod, TensorDock처럼 머신 자체를 빌려주는 플랫폼이 필요합니다."
   - question: "암호화폐를 받는 플랫폼은 어디인가요?"
-    answer: "Vast.ai는 BitPay와 Crypto.com을 통해 암호화폐를 받고, RunPod는 암호화폐를 받습니다(첫 암호화폐 결제 전에 KYC 필요). SaladCloud는 Solana 기반 USDC, USDT, RENDER를 받습니다. GPUFlow는 Stripe를 통한 카드 결제를 받습니다."
+    answer: "Vast.ai는 BitPay와 Crypto.com을 통해 암호화폐를 받고, RunPod는 암호화폐를 받습니다(첫 암호화폐 결제 전에 KYC 필요). SaladCloud는 Solana 기반 USDC, USDT, RENDER를 받습니다. GPUFlow는 카드와 비트코인을 받습니다."
 ---
 
 "GPU 대여"는 플랫폼마다 뜻이 다릅니다. 어떤 곳에서는 로그인해서 쓰는 컨테이너 전체를 받습니다. 어떤 곳에서는 내 컨테이너를 대신 돌려 주는 엔드포인트를 받습니다. GPUFlow에서는 AI 모델용 API 키를 받습니다. 어느 쪽이 맞는지는 가격보다 무엇을 하려는지에 달려 있습니다.
@@ -42,8 +43,8 @@ RTX 3090이나 4090 같은 소비자용 GPU를 빌려주는 플랫폼 네 곳을
 | **과금** | 초 단위, 최소 1분 | 초 단위, 최소 시간 없음 | 초 단위 | 초 단위 |
 | **스토리지 요금** | 없음 | 호스트가 결정, 정지 중에도 청구 | 월 GB당 $0.10, 정지된 팟의 볼륨은 $0.20 | 명시되지 않음(GPU 가격에 vCPU와 RAM 포함) |
 | **데이터 전송** | 없음 | 호스트가 결정, 모든 바이트 과금 | 무료 | 명시되지 않음 |
-| **시작 조건** | 최소 $10 충전, 수수료 없음 | 최소 $5 입금 | 최소 1시간 분량 크레딧, 선불카드는 $100 | $5부터 충전 |
-| **결제 수단** | 카드(Stripe) | 카드, BitPay, Crypto.com | 카드, 암호화폐, $5,000 초과 시 청구서 결제 | 카드, Solana 기반 암호화폐 |
+| **시작 조건** | 최소 $10 충전 | 최소 $5 입금 | 최소 1시간 분량 크레딧, 선불카드는 $100 | $5부터 충전 |
+| **결제 수단** | 카드, 비트코인 | 카드, BitPay, Crypto.com | 카드, 암호화폐, $5,000 초과 시 청구서 결제 | 카드, Solana 기반 암호화폐 |
 | **크레딧 만료** | 없음, 쓰지 않은 대여 시간은 환불 | — | — | 구매 후 12개월 |
 
 대시(—)는 해당 플랫폼 문서에서 관련 규정을 찾지 못했다는 뜻입니다.
@@ -92,10 +93,10 @@ GPUFlow가 하지 않는 것: 임베딩, 이미지 생성, Responses API, 내 �
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **운영체제** | systemd를 쓰는 64비트 Linux | Ubuntu | Windows 10/11 |
+| **운영체제** | Linux, Windows 10/11, macOS(Apple Silicon) | Ubuntu | Windows 10/11 |
 | **대여자가 접근하는 것** | GPUFlow 릴레이를 통한 내 AI 모델. [셸도 열린 포트도 없음](/ko/is-it-safe-to-rent-out-your-gpu/) | 내 머신의 컨테이너 | Salad의 워크로드 |
 | **내 몫** | 88% | Vast에 따르면 표시 가격은 보통 호스트 수익보다 약 25% 높음 | 공개하지 않음 |
-| **출금** | Stripe를 통해 은행으로, 최소 $25, 출금 1회당 $2.50 | Wise, PayPal, Stripe, 최소 $20 | PayPal, 기프트 카드 등 |
+| **출금** | 은행 또는 비트코인으로, 최소 $25, 출금 1회당 $2.50 | Wise, PayPal, Stripe, 최소 $20 | PayPal, 기프트 카드 등 |
 
 카드별 상세 계산은 [게이밍 GPU로 얼마나 벌 수 있을까](/ko/how-much-can-you-earn-renting-out-your-gpu/)에 있습니다.
 

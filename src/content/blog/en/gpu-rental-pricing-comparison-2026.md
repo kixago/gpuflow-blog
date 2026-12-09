@@ -3,7 +3,7 @@ title: "GPU Rental Pricing 2026: AWS, Google Cloud, Azure, RunPod, Vast"
 description: "Hourly GPU prices in September 2026 on AWS, Google Cloud, Azure, Lambda, RunPod, Vast.ai and GPUFlow: RTX 3090 to H100, on-demand and spot, with worked costs."
 excerpt: "One H100 costs $11.06 an hour on Google Cloud and under $2 on Vast.ai. Here are the September 2026 prices for the common GPUs, what each number includes, and what three real jobs cost."
 pubDate: 2026-02-07
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "en"
 category: "pricing"
 featured: false
@@ -140,7 +140,7 @@ On Vast.ai, interruptible instances are "often 50%+ cheaper than on-demand" acco
 
 ## Where GPUFlow fits
 
-GPUFlow is a marketplace too, but it rents something narrower. Providers run AI models (usually with Ollama) on their own Linux machines, and you rent one of those GPUs by the hour to get an OpenAI-compatible API key (base URL `https://gpuflow.app/v1`, with `/v1/chat/completions` and `/v1/models`). There's no SSH, no shell and no file access, so you can't train, fine-tune or run your own code. For calling an open model from a script or an app, you skip the setup entirely: the model is already installed on the provider's machine.
+GPUFlow is a marketplace too, but it rents something narrower. Providers run AI models (usually with Ollama) on their own computers, and you rent one of those GPUs by the hour to get an OpenAI-compatible API key (base URL `https://gpuflow.app/v1`, with `/v1/chat/completions` and `/v1/models`). There's no SSH, no shell and no file access, so you can't train, fine-tune or run your own code. For calling an open model from a script or an app, you skip the setup entirely: the model is already installed on the provider's machine.
 
 GPUFlow doesn't set prices, so there is no GPUFlow price to put in the tables. Here is how pricing works instead:
 
@@ -149,7 +149,7 @@ GPUFlow doesn't set prices, so there is no GPUFlow price to put in the tables. H
 - You pay per second, with a 1-minute minimum, rounded up to the next cent ([per-second vs hourly billing](/en/per-second-vs-hourly-gpu-billing/) works through the numbers). When you end early or time runs out, the unused part of the hold goes straight back to your credits.
 - If the provider's machine stops responding for 10 minutes, the rental ends and you pay only up to the machine's last heartbeat.
 - Tokens are counted but not billed. There is no disk or data transfer line on the bill, because you never get a machine to store files on.
-- Credits are bought by card through Stripe, $10 to $500 per top-up, with no fee. 1 credit is $0.01 and credits don't expire. Providers keep 88% of each charge and GPUFlow keeps 12%.
+- Credits are bought by card or with Bitcoin, $10 to $500 per top-up. With a card, the processing cost comes out of the top-up; a Bitcoin top-up arrives in full. 1 credit is $0.01 and credits don't expire. Providers keep 88% of each charge and GPUFlow keeps 12%.
 
 ![GPUFlow listing form with an hourly rate of $0.35 and a bar comparing it with the $0.30 to $0.46 range for an RTX 4090 on other rental sites, plus the provider's $0.31 earnings after the 12% fee](../_images/screens/en/provider-price-bar.png)
 

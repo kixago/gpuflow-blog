@@ -3,6 +3,7 @@ title: "GPUFlow vs Vast.ai vs RunPod vs SaladCloud: Which One Fits Your Job"
 description: "A side-by-side comparison of four GPU rental platforms in 2026: what you actually get, how billing works, extra charges, payment methods, RTX 4090 and 3090 prices, and which jobs each one suits."
 excerpt: "These four platforms rent GPUs in very different ways. A full machine, a container, or an API key: here's which one fits training, inference, batch jobs and app development."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "en"
 category: "comparisons"
 featured: true
@@ -18,7 +19,7 @@ faq:
   - question: "Can I train or fine-tune a model on GPUFlow?"
     answer: "No. GPUFlow gives you chat access to models through an API. For training or fine-tuning you need a platform that gives you the machine, such as Vast.ai, RunPod or TensorDock."
   - question: "Which platforms accept crypto?"
-    answer: "Vast.ai accepts crypto through BitPay and Crypto.com, RunPod accepts crypto (with KYC before the first crypto payment), and SaladCloud accepts USDC, USDT and RENDER on Solana. GPUFlow accepts cards through Stripe."
+    answer: "Vast.ai accepts crypto through BitPay and Crypto.com, RunPod accepts crypto (with KYC before the first crypto payment), and SaladCloud accepts USDC, USDT and RENDER on Solana. GPUFlow accepts cards and Bitcoin."
 ---
 
 "Rent a GPU" means different things on different platforms. On some you get a full container you log into. On others you get an endpoint that runs your container for you. On GPUFlow you get an API key for an AI model. The right choice depends less on price and more on what you're trying to do.
@@ -42,8 +43,8 @@ We compared four platforms that rent consumer GPUs like the RTX 3090 and 4090. E
 | **Billing** | Per second, 1-minute minimum | Per second, no minimum | Per second | Per second |
 | **Storage charges** | None | Set by host, also while stopped | $0.10/GB/month; $0.20 for a stopped pod's volume | Not stated (the GPU price includes vCPU and RAM) |
 | **Data transfer** | None | Set by host, every byte | Free | Not stated |
-| **To get started** | $10 top-up minimum, no fee | $5 minimum deposit | At least 1 hour of credit; $100 for prepaid cards | Top-ups from $5 |
-| **Payment** | Card (Stripe) | Card, BitPay, Crypto.com | Card, crypto, invoicing over $5,000 | Card, crypto on Solana |
+| **To get started** | $10 top-up minimum | $5 minimum deposit | At least 1 hour of credit; $100 for prepaid cards | Top-ups from $5 |
+| **Payment** | Card, Bitcoin | Card, BitPay, Crypto.com | Card, crypto, invoicing over $5,000 | Card, crypto on Solana |
 | **Credit expiry** | Never; unused rental time is refunded | — | — | 12 months after purchase |
 
 A dash means we didn't find a rule in that platform's docs.
@@ -92,10 +93,10 @@ What GPUFlow doesn't do: embeddings, image generation, the Responses API, or run
 
 | | GPUFlow | Vast.ai | Salad |
 | --- | --- | --- | --- |
-| **Operating system** | 64-bit Linux with systemd | Ubuntu | Windows 10/11 |
+| **Operating system** | Linux, Windows 10/11 or macOS (Apple Silicon) | Ubuntu | Windows 10/11 |
 | **What renters can reach** | Your AI models through GPUFlow's relay. [No shell, no open ports](/en/is-it-safe-to-rent-out-your-gpu/) | A container on your machine | Salad's workloads |
 | **Your share** | 88% | Vast says listed prices are typically about 25% above what hosts earn | Not published |
-| **Payouts** | Bank through Stripe, $25 minimum, $2.50 per cash-out | Wise, PayPal or Stripe, $20 minimum | PayPal, gift cards and more |
+| **Payouts** | Bank or Bitcoin, $25 minimum, $2.50 per cash-out | Wise, PayPal or Stripe, $20 minimum | PayPal, gift cards and more |
 
 The full math per card is in [what your gaming GPU can earn](/en/how-much-can-you-earn-renting-out-your-gpu/).
 

@@ -3,7 +3,7 @@ title: "Quanto custa de verdade alugar uma GPU: o que o preço por hora não mos
 description: "Armazenamento com a máquina parada, banda, depósitos e pré-autorizações, tempo de preparação e ocioso, mínimos de cobrança e tarifas do cartão no Vast.ai, RunPod, Lambda, AWS e GPUFlow."
 excerpt: "O preço por hora muitas vezes é menos da metade do que um aluguel de GPU custa. Aqui está cada cobrança extra que conseguimos confirmar nas principais plataformas em setembro de 2026, com a fonte de cada uma e um exemplo com as contas."
 pubDate: 2026-02-15
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "pt_br"
 category: "pricing"
 featured: false
@@ -17,7 +17,7 @@ faq:
   - question: "Quais plataformas de aluguel de GPU cobram pela banda?"
     answer: "No Vast.ai, cada host define um preço de banda e cada byte enviado ou recebido é cobrado, em qualquer estado da instância. O RunPod e a Lambda dizem não cobrar nada por entrada ou saída de dados. A AWS dá 100 GB de saída para a internet grátis por mês e depois cobra por GB."
   - question: "Existe depósito mínimo para alugar uma GPU?"
-    answer: "O depósito mínimo do Vast.ai é de US$ 5. O RunPod exige pelo menos uma hora de crédito para o pod escolhido, e cartões pré-pagos devem depositar no mínimo US$ 100 por transação. A Lambda faz uma pré-autorização de US$ 10 no seu cartão. No GPUFlow as recargas começam em US$ 10, sem taxa, e o valor total reservado fica retido quando o aluguel começa."
+    answer: "O depósito mínimo do Vast.ai é de US$ 5. O RunPod exige pelo menos uma hora de crédito para o pod escolhido, e cartões pré-pagos devem depositar no mínimo US$ 100 por transação. A Lambda faz uma pré-autorização de US$ 10 no seu cartão. No GPUFlow as recargas começam em US$ 10, e o valor total reservado fica retido quando o aluguel começa."
   - question: "Uma instância de GPU parada na nuvem continua custando dinheiro?"
     answer: "A GPU para de ser cobrada, o armazenamento não. Uma instância parada na AWS continua pagando pelos volumes EBS e por qualquer Elastic IP associado. No Azure, uma VM que está apenas Stopped continua pagando pelos núcleos; ela precisa ficar Stopped (Deallocated) para a cobrança de computação parar."
   - question: "O que acontece se o meu saldo acabar durante um aluguel de GPU?"
@@ -74,7 +74,7 @@ A maioria das plataformas de GPU é pré-paga: você compra crédito e depois ga
 - **RunPod**: você precisa ter pelo menos uma hora de crédito para o pod escolhido, e cartões pré-pagos devem depositar no mínimo US$ 100 por transação. Os créditos não são reembolsáveis e não podem ser sacados.
 - **Lambda** funciona ao contrário: cobra toda semana o uso da semana anterior e faz uma pré-autorização de US$ 10 quando você cadastra um cartão, estornada em poucos dias. Só aceita os principais cartões de crédito; pré-pagos e de débito são recusados.
 - **SaladCloud**: recargas de US$ 5 a US$ 10.000, e o crédito expira 12 meses depois da compra.
-- **GPUFlow**: recargas de US$ 10 a US$ 500 com cartão via Stripe, sem taxa, e os créditos não expiram. Quando você inicia um aluguel, o valor total reservado fica retido dos seus créditos, não um pequeno depósito. Reserve 10 horas a US$ 0,40 e US$ 4,00 ficam retidos até o aluguel terminar; o que você não usou volta nesse momento. Créditos comprados não podem ser sacados, e reembolso no cartão só existe para cobrança duplicada ou feita por engano, créditos que nunca chegaram ou exigência legal, dentro de 60 dias.
+- **GPUFlow**: recargas de US$ 10 a US$ 500, com cartão ou com Bitcoin, e os créditos não expiram. Na recarga com cartão, o custo do processamento do cartão é descontado, cerca de 2,9% mais 30 centavos de dólar em um cartão dos EUA, de modo que US$ 10 viram cerca de US$ 9,41 em créditos; o formulário mostra o valor antes de você pagar. A recarga com Bitcoin é creditada por inteiro. Quando você inicia um aluguel, o valor total reservado fica retido dos seus créditos, não um pequeno depósito. Reserve 10 horas a US$ 0,40 e US$ 4,00 ficam retidos até o aluguel terminar; o que você não usou volta nesse momento. Créditos comprados não podem ser sacados, e reembolso no cartão só existe para cobrança duplicada ou feita por engano, créditos que nunca chegaram ou exigência legal, dentro de 60 dias.
 
 ![Formulário de aluguel do GPUFlow para uma oferta de US$ 0,35 por hora com 2 horas reservadas, mostrando US$ 0,70 retidos de US$ 25,00 em créditos disponíveis](../_images/screens/pt_br/renter-rent.png)
 
@@ -129,13 +129,13 @@ O custo escondido é o trabalho repetido. Se o seu trabalho não consegue recome
 
 ## As taxas do seu banco
 
-Quase toda plataforma de GPU, o GPUFlow incluído, cobra em dólar americano. Se o seu cartão é em outra moeda, o banco pode somar uma taxa própria:
+Quase toda plataforma de GPU cobra em dólar americano. Se o seu cartão é em outra moeda, o banco pode somar uma taxa própria:
 
 - As tarifas sobre compras internacionais costumam ficar entre 1% e 3%, e alguns bancos cobram mesmo quando o preço aparece em dólar, só porque o lojista é estrangeiro.
 - A maioria dos cartões de crédito canadenses cobra cerca de 2,5% em compras em outra moeda.
 - No Brasil, o IOF sobre compras internacionais com cartão é de 3,5% desde julho de 2025.
 
-Numa recarga de US$ 100, isso dá de US$ 1 a US$ 3,50 que você não vai ver na fatura da plataforma. Um cartão sem tarifa sobre compras internacionais elimina quase tudo.
+Numa recarga de US$ 100, isso dá de US$ 1 a US$ 3,50 que você não vai ver na fatura da plataforma. Um cartão sem tarifa sobre compras internacionais elimina quase tudo. O GPUFlow pode cobrar o seu cartão na sua própria moeda; nesse caso o custo do câmbio sai da recarga, e o formulário mostra quanto você vai receber antes de pagar.
 
 ## Um exemplo com as contas: US$ 0,34 por hora, US$ 42 por mês
 

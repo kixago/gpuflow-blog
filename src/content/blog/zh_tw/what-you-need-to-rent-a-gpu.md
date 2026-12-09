@@ -3,6 +3,7 @@ title: "2026 年租用 GPU 需要準備什麼：各平台的註冊、驗證與�
 description: "租用 GPU 之前，各平台會要求什麼：電子郵件、電話、信用卡、身分驗證、GPU 配額和最低儲值金額。比較 GPUFlow、Vast.ai、RunPod、SaladCloud、Lambda、TensorDock、AWS 和 Google Cloud。"
 excerpt: "有些平台只要電子郵件和信用卡，五分鐘就能開始租用。有些則讓新帳戶的 GPU 配額從零開始。以下說明從註冊到租用第一個小時，每個平台各要求什麼。"
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "zh_tw"
 category: "guides"
 featured: false
@@ -16,9 +17,9 @@ faq:
   - question: "為什麼我無法在新的 AWS 帳戶上啟動 GPU 執行個體？"
     answer: "新的 AWS 帳戶一開始的「On-Demand G and VT instances」配額是 0 個 vCPU，這是搭載 L4、A10G 等 NVIDIA GPU 的執行個體系列。您可以在 Service Quotas 主控台申請提高，或等 AWS 根據使用量自動調高。"
   - question: "租用 GPU 的最低儲值金額是多少？"
-    answer: "Vast.ai 最低儲值 $5。SaladCloud 儲值從 $5 起。GPUFlow 儲值從 $10 起，不收手續費。Lambda 會在您的信用卡上預先授權 $10。RunPod 要求額度至少夠付所選機器 1 小時的費用，預付卡則每筆至少 $100。"
+    answer: "Vast.ai 最低儲值 $5。SaladCloud 儲值從 $5 起。GPUFlow 儲值從 $10 起。Lambda 會在您的信用卡上預先授權 $10。RunPod 要求額度至少夠付所選機器 1 小時的費用，預付卡則每筆至少 $100。"
   - question: "沒有信用卡可以租用 GPU 嗎？"
-    answer: "有些平台可以。Vast.ai 透過 BitPay 和 Crypto.com 接受加密貨幣。RunPod 在完成 KYC 後接受加密貨幣，$5,000 以上的付款也可以開發票。SaladCloud 接受 Solana 上的 USDC、USDT 和 RENDER。Lambda 只接受主要信用卡。GPUFlow 透過 Stripe 接受信用卡付款。"
+    answer: "有些平台可以。Vast.ai 透過 BitPay 和 Crypto.com 接受加密貨幣。RunPod 在完成 KYC 後接受加密貨幣，$5,000 以上的付款也可以開發票。SaladCloud 接受 Solana 上的 USDC、USDT 和 RENDER。Lambda 只接受主要信用卡。GPUFlow 接受信用卡和比特幣。"
 ---
 
 在租用第一張 GPU 之前，每個平台都會要求一些東西：電子郵件地址、信用卡，有時還要電話號碼，而大型雲端平台還需要申請配額，可能要等上好幾天。本文列出每個平台的要求，讓您挑一個今天就能開始用的。
@@ -29,7 +30,7 @@ faq:
 
 | 平台 | 建立帳戶 | 租用之前 | 租用者身分驗證 | 開始使用的最低金額 |
 | --- | --- | --- | --- | --- |
-| **GPUFlow** | 電子郵件和密碼，或 Google、GitHub | 驗證電子郵件，用信用卡儲值額度 | 租用流程中沒有 | 儲值 $10，不收手續費 |
+| **GPUFlow** | 電子郵件和密碼，或 Google、GitHub | 驗證電子郵件，用信用卡或比特幣儲值額度 | 租用流程中沒有 | 儲值 $10 |
 | **Vast.ai** | 電子郵件 | 驗證電子郵件，儲值額度 | 文件中未提及 | 儲值 $5 |
 | **RunPod** | 電子郵件 | 儲值額度 | 只在第一次用加密貨幣付款前 | 1 小時的額度；預付卡每筆 $100 |
 | **SaladCloud** | 入口網站帳戶 | 為您的組織新增付款方式 | 文件中未提及 | 儲值從 $5 起 |
@@ -52,7 +53,7 @@ Vast.ai、RunPod、SaladCloud、TensorDock 和 GPUFlow 都是預付制。您先�
   - RunPod：Visa、Mastercard、Amex、加密貨幣，$5,000 以上的付款可開發票。
   - SaladCloud：信用卡，或 Solana 上的 USDC、USDT 和 RENDER。
   - Lambda：只接受主要信用卡，且只限支援的國家。
-  - GPUFlow：透過 Stripe 以信用卡付款。
+  - GPUFlow：信用卡（美元或您自己的貨幣）和比特幣。
 - **沒用完的錢會怎樣**。SaladCloud 的額度在購買 12 個月後到期。GPUFlow 的額度沒有使用期限。
 
 ## 大型雲端平台：先準備好申請配額
@@ -73,7 +74,7 @@ GPUFlow 是為「我要在五分鐘內用上 AI 模型」這種情況打造的�
    ![GPUFlow 註冊表單：使用者名稱、電子郵件和密碼欄位已標示出來](../_images/screens/zh_tw/renter-signup.png)
 
 2. **驗證電子郵件**。點擊 GPUFlow 寄給您的郵件中的連結。完成驗證之前，您無法儲值額度。
-3. **儲值額度**：在 **儀表板 → 支付** 儲值，每次 $10 到 $500，透過 Stripe 以信用卡付款。1 額度 = $0.01，不收手續費。
+3. **儲值額度**：在 **儀表板 → 支付** 儲值，每次 $10 到 $500，以信用卡或比特幣付款。1 額度 = $0.01。以信用卡儲值時會扣除刷卡處理費用，付款前表單會顯示您能拿到多少額度。以比特幣儲值則全額入帳。
 
    ![GPUFlow「支付」頁面：金額按鈕和「前往付款」按鈕已標示出來](../_images/screens/zh_tw/renter-add-credits.png)
 
@@ -85,7 +86,7 @@ GPUFlow 是為「我要在五分鐘內用上 AI 模型」這種情況打造的�
 
 需要身分驗證的，是收款這一端。支付公司依法必須知道錢匯給了誰。
 
-- **GPUFlow**：要提領時，您需要在 Stripe 設定收款帳戶，Stripe 會驗證您的身分並詢問您的銀行資料。提領支援美國、加拿大、英國、瑞士和歐洲經濟區。
+- **GPUFlow**：要提領到銀行，您需要在 Stripe 設定收款帳戶，Stripe 會驗證您的身分並詢問您的銀行資料。這種方式支援美國、加拿大、英國、瑞士和歐洲經濟區。您也可以在任何國家以比特幣提領，不必設定收款帳戶。
 - **Vast.ai**：主機透過 Wise、PayPal 或 Stripe 收款，由這些服務處理身分驗證。
 - **Salad**：獎勵透過 PayPal、禮物卡等方式發放。
 

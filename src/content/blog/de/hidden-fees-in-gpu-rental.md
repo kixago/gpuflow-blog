@@ -3,7 +3,7 @@ title: "GPU mieten: Was der Stundenpreis verschweigt und was Sie wirklich zahlen
 description: "Speicher im gestoppten Zustand, Bandbreite, Einzahlungen und Kartenreservierungen, Einrichtung und Leerlauf, Mindestdauern und Kartengebühren bei Vast.ai, RunPod, Lambda, AWS und GPUFlow."
 excerpt: "Der Stundenpreis ist oft weniger als die Hälfte dessen, was eine GPU-Miete kostet. Hier ist jeder Zusatzposten, den wir im September 2026 auf den wichtigsten Plattformen belegen konnten, mit Quelle und Rechenbeispiel."
 pubDate: 2026-02-15
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "de"
 category: "pricing"
 featured: false
@@ -17,7 +17,7 @@ faq:
   - question: "Welche GPU-Mietplattformen berechnen Bandbreite?"
     answer: "Auf Vast.ai legt jeder Host einen Bandbreitenpreis fest, und jedes gesendete oder empfangene Byte wird berechnet, egal in welchem Zustand die Instanz ist. RunPod und Lambda geben an, für eingehenden und ausgehenden Datenverkehr nichts zu berechnen. AWS gibt jeden Monat 100 GB ausgehende Daten ins Internet frei und rechnet danach pro GB ab."
   - question: "Gibt es eine Mindesteinzahlung, um eine GPU zu mieten?"
-    answer: "Die Mindesteinzahlung bei Vast.ai beträgt 5 $. RunPod verlangt mindestens eine Stunde Guthaben für den gewählten Pod, und mit Prepaid-Karten sollten Sie mindestens 100 $ pro Transaktion einzahlen. Lambda reserviert 10 $ auf Ihrer Karte. Bei GPUFlow beginnen Aufladungen bei 10 $ ohne Gebühr, und beim Start einer Miete wird der volle gebuchte Betrag reserviert."
+    answer: "Die Mindesteinzahlung bei Vast.ai beträgt 5 $. RunPod verlangt mindestens eine Stunde Guthaben für den gewählten Pod, und mit Prepaid-Karten sollten Sie mindestens 100 $ pro Transaktion einzahlen. Lambda reserviert 10 $ auf Ihrer Karte. Bei GPUFlow beginnen Aufladungen bei 10 $, und beim Start einer Miete wird der volle gebuchte Betrag reserviert."
   - question: "Kostet eine gestoppte Cloud-GPU-Instanz weiter Geld?"
     answer: "Die GPU wird nicht mehr berechnet, der Speicher schon. Eine gestoppte AWS-Instanz zahlt weiter für ihre EBS-Volumes und jede zugeordnete Elastic IP. Bei Azure werden für eine VM, die nur „Stopped“ ist, weiter die Kerne berechnet; erst im Zustand „Stopped (Deallocated)“ enden die Rechenkosten."
   - question: "Was passiert, wenn mein Guthaben während einer GPU-Miete aufgebraucht ist?"
@@ -74,7 +74,7 @@ Die meisten GPU-Plattformen arbeiten mit Vorkasse: Sie kaufen Guthaben und geben
 - **RunPod**: Sie brauchen mindestens eine Stunde Guthaben für den gewählten Pod, und mit Prepaid-Karten sollten Sie mindestens 100 $ pro Transaktion einzahlen. Guthaben wird nicht erstattet und kann nicht ausgezahlt werden.
 - **Lambda** macht es umgekehrt: Es rechnet wöchentlich die Nutzung der Vorwoche ab und reserviert 10 $ auf der Karte, wenn Sie sie hinzufügen; die Reservierung wird nach ein paar Tagen aufgehoben. Lambda akzeptiert nur gängige Kreditkarten; Prepaid- und Debitkarten werden abgelehnt.
 - **SaladCloud**: Aufladungen von 5 $ bis 10.000 $, und Guthaben verfällt 12 Monate nach dem Kauf.
-- **GPUFlow**: Aufladungen von 10 $ bis 500 $ per Karte über Stripe, ohne Gebühr, und Credits verfallen nicht. Wenn Sie eine Miete starten, wird der volle gebuchte Betrag von Ihren Credits reserviert, keine kleine Anzahlung. Buchen Sie 10 Stunden zu 0,40 $, werden 4,00 $ reserviert, bis die Miete endet; was Sie nicht genutzt haben, kommt dann zurück. Gekaufte Credits können nicht ausgezahlt werden, und Kartenerstattungen gibt es nur bei doppelter oder irrtümlicher Belastung, bei Credits, die nie angekommen sind, oder wenn das Gesetz es verlangt, jeweils innerhalb von 60 Tagen.
+- **GPUFlow**: Aufladungen von 10 $ bis 500 $, per Karte oder mit Bitcoin, und Credits verfallen nicht. Bei einer Kartenaufladung werden die Kosten der Kartenabwicklung abgezogen, bei einer US-Karte etwa 2,9 % plus 30 Cent, sodass aus 10 $ etwa 9,41 $ in Credits werden; das Formular zeigt den Betrag vor dem Bezahlen. Eine Bitcoin-Aufladung wird in voller Höhe gutgeschrieben. Wenn Sie eine Miete starten, wird der volle gebuchte Betrag von Ihren Credits reserviert, keine kleine Anzahlung. Buchen Sie 10 Stunden zu 0,40 $, werden 4,00 $ reserviert, bis die Miete endet; was Sie nicht genutzt haben, kommt dann zurück. Gekaufte Credits können nicht ausgezahlt werden, und Kartenerstattungen gibt es nur bei doppelter oder irrtümlicher Belastung, bei Credits, die nie angekommen sind, oder wenn das Gesetz es verlangt, jeweils innerhalb von 60 Tagen.
 
 ![GPUFlow-Mietformular für ein Angebot zu 0,35 $ pro Stunde mit 2 gebuchten Stunden; von 25,00 $ verfügbaren Credits werden 0,70 $ reserviert](../_images/screens/de/renter-rent.png)
 
@@ -129,13 +129,13 @@ Die versteckten Kosten sind doppelte Arbeit. Wenn Ihr Job nicht von einem Checkp
 
 ## Die Gebühren Ihrer Bank
 
-Fast jede GPU-Plattform, GPUFlow eingeschlossen, rechnet in US-Dollar ab. Ist Ihre Karte in einer anderen Währung, kann Ihre Bank eine eigene Gebühr aufschlagen:
+Fast jede GPU-Plattform rechnet in US-Dollar ab. Ist Ihre Karte in einer anderen Währung, kann Ihre Bank eine eigene Gebühr aufschlagen:
 
 - Auslandseinsatzentgelte liegen meist bei 1 % bis 3 %, und manche Banken berechnen sie bei Käufen von ausländischen Händlern auch dann, wenn der Preis in US-Dollar angezeigt wird.
 - Die meisten kanadischen Kreditkarten verlangen etwa 2,5 % auf Käufe in einer anderen Währung.
 - In Brasilien beträgt die IOF-Steuer auf internationale Kartenzahlungen seit Juli 2025 3,5 %.
 
-Bei einer Aufladung von 100 $ sind das 1 $ bis 3,50 $, die Sie auf der Rechnung der Plattform nicht sehen. Eine Karte ohne Auslandseinsatzentgelt beseitigt den Großteil davon.
+Bei einer Aufladung von 100 $ sind das 1 $ bis 3,50 $, die Sie auf der Rechnung der Plattform nicht sehen. Eine Karte ohne Auslandseinsatzentgelt beseitigt den Großteil davon. GPUFlow kann Ihre Karte stattdessen in Ihrer eigenen Währung belasten; die Umrechnungskosten werden dann von der Aufladung abgezogen, und das Formular zeigt vor dem Bezahlen, wie viel Sie erhalten.
 
 ## Ein Rechenbeispiel: 0,34 $ pro Stunde, 42 $ im Monat
 

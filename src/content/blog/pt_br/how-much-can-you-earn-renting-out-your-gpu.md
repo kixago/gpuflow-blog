@@ -3,6 +3,7 @@ title: "Quanto sua GPU gamer pode render: da RTX 3060 à RTX 5090, descontadas t
 description: "Contas honestas para colocar sua GPU de consumo para alugar em 2026: preços de aluguel atuais, taxas das plataformas, energia elétrica nos EUA, Canadá, Reino Unido, Alemanha e França, e o que sobra por mês com 4 e 12 horas alugadas por dia."
 excerpt: "Quanto rende uma hora alugada, com quanto a plataforma fica, quanto a conta de luz leva e o que sobra no fim do mês. Com a fórmula para você usar os seus próprios números."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "pt_br"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "Quanto custa a energia de uma GPU colocada para alugar?"
     answer: "Multiplique o consumo em quilowatts pelo seu preço por kWh. Uma RTX 4090 no seu board power de 450 W custa cerca de US$ 0,08 por hora na média dos EUA em 2026, de 18,2 centavos de dólar por kWh, e cerca de € 0,17 por hora na Alemanha."
   - question: "Em quais países dá para sacar os ganhos do GPUFlow?"
-    answer: "Os saques passam pela Stripe e hoje funcionam nos Estados Unidos, Canadá, Reino Unido, Suíça e Espaço Econômico Europeu."
+    answer: "Os saques para banco passam pela Stripe e hoje funcionam nos Estados Unidos, Canadá, Reino Unido, Suíça e Espaço Econômico Europeu. Em Bitcoin, você pode sacar de qualquer país."
 ---
 
 Se você tem uma GPU gamer que passa a maior parte do dia parada, pode anunciá-la em um marketplace e receber por hora de aluguel. Se vale a pena ou não depende de quatro números:
@@ -49,11 +50,11 @@ A memória pesa tanto quanto a velocidade. Uma placa de 24 GB, como a 3090 ou a 
 
 | Plataforma | Parte | Saques |
 | --- | --- | --- |
-| GPUFlow | Fica com 12%, você recebe 88% | Para a sua conta bancária pela Stripe. Mínimo de US$ 25, US$ 2,50 por saque. |
+| GPUFlow | Fica com 12%, você recebe 88% | Para a sua conta bancária pela Stripe, ou em Bitcoin. Mínimo de US$ 25, US$ 2,50 por saque. |
 | Vast.ai | A Vast diz que os preços anunciados costumam ficar cerca de 25% acima do que os hosts recebem | Wise, PayPal ou Stripe. Mínimo de US$ 20, faturado semanalmente. |
 | Salad | Não divulgada | PayPal, vale-presentes, jogos e mais |
 
-A configuração também muda. Os hosts da Vast.ai rodam Ubuntu, e os locatários recebem contêineres no host com acesso por SSH ou Jupyter. O Salad roda no Windows 10 ou 11. No GPUFlow você roda um único comando em um computador Linux com systemd; os locatários só acessam seus modelos de IA por meio de uma API, [nunca um shell na sua máquina](/pt_br/is-it-safe-to-rent-out-your-gpu/). [O que os locatários podem e não podem acessar](https://docs.gpuflow.app/pt-br/providers/security/).
+A configuração também muda. Os hosts da Vast.ai rodam Ubuntu, e os locatários recebem contêineres no host com acesso por SSH ou Jupyter. O Salad roda no Windows 10 ou 11. No GPUFlow você roda um único comando no Linux, no Windows ou no macOS; os locatários só acessam seus modelos de IA por meio de uma API, [nunca um shell na sua máquina](/pt_br/is-it-safe-to-rent-out-your-gpu/). [O que os locatários podem e não podem acessar](https://docs.gpuflow.app/pt-br/providers/security/).
 
 ## 3. Quanto custa a energia
 
@@ -120,7 +121,7 @@ No GPUFlow, o formulário do anúncio mostra onde o seu preço fica em comparaç
 
 ## Onde os saques do GPUFlow funcionam
 
-O GPUFlow paga pela Stripe para contas bancárias nos **Estados Unidos, Canadá, Reino Unido, Suíça e Espaço Econômico Europeu**. Se você mora em outro lugar, mesmo assim pode anunciar uma GPU e usar o que ganhar para alugar outras GPUs, mas ainda não pode sacar para um banco. Os ganhos ficam retidos por 7 dias (14 dias para contas com menos de 30 dias) antes de você poder sacá-los. [Como receber no GPUFlow](https://docs.gpuflow.app/pt-br/providers/getting-paid/).
+O GPUFlow paga pela Stripe para contas bancárias nos **Estados Unidos, Canadá, Reino Unido, Suíça e Espaço Econômico Europeu**. Se você mora em outro lugar, pode sacar em Bitcoin, com o mesmo mínimo de US$ 25 e a mesma taxa de US$ 2,50. Os ganhos ficam retidos por 7 dias (14 dias para contas com menos de 30 dias) antes de você poder sacá-los. [Como receber no GPUFlow](https://docs.gpuflow.app/pt-br/providers/getting-paid/).
 
 ## Faça as contas com os seus números
 

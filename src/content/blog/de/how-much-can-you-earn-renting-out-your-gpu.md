@@ -3,6 +3,7 @@ title: "GPU vermieten: Was Ihre Gaming-GPU nach Gebühren und Strom verdient, vo
 description: "Ehrliche Rechnung für die Vermietung einer Consumer-GPU im Jahr 2026: aktuelle Mietpreise, Plattformgebühren, Strompreise in den USA, Kanada, Großbritannien, Deutschland und Frankreich und was pro Monat bei 4 und 12 vermieteten Stunden am Tag übrig bleibt."
 excerpt: "Was eine vermietete Stunde einbringt, was die Plattform behält, was Ihre Stromrechnung frisst und was jeden Monat übrig bleibt. Mit Formel, damit Sie mit Ihren eigenen Zahlen rechnen können."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "de"
 category: "guides"
 featured: false
@@ -18,7 +19,7 @@ faq:
   - question: "Was kostet der Strom, wenn eine GPU zur Vermietung läuft?"
     answer: "Multiplizieren Sie die Leistungsaufnahme in Kilowatt mit Ihrem Preis pro kWh. Eine RTX 4090 mit ihrer Board Power von 450 W kostet beim US-Durchschnitt 2026 von 18,2 Cent pro kWh etwa 0,08 $ pro Stunde, in Deutschland etwa 0,17 € pro Stunde."
   - question: "In welchen Ländern lassen sich Einnahmen von GPUFlow auszahlen?"
-    answer: "Auszahlungen laufen über Stripe und funktionieren derzeit in den USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum."
+    answer: "Auszahlungen aufs Bankkonto laufen über Stripe und funktionieren derzeit in den USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum. In Bitcoin können Sie sich aus jedem Land auszahlen lassen."
 ---
 
 Wenn Sie eine Gaming-GPU haben, die den Großteil des Tages ungenutzt ist, können Sie sie über einen Marktplatz vermieten und werden pro Stunde bezahlt. Ob sich das lohnt, hängt von vier Zahlen ab:
@@ -49,11 +50,11 @@ Der Grafikspeicher zählt genauso viel wie die Geschwindigkeit. Eine Karte mit 2
 
 | Plattform | Anteil | Auszahlungen |
 | --- | --- | --- |
-| GPUFlow | Behält 12 %, Sie bekommen 88 % | Über Stripe auf Ihr Bankkonto. Mindestens 25 $, 2,50 $ pro Auszahlung. |
+| GPUFlow | Behält 12 %, Sie bekommen 88 % | Über Stripe auf Ihr Bankkonto oder in Bitcoin. Mindestens 25 $, 2,50 $ pro Auszahlung. |
 | Vast.ai | Laut Vast liegen die Angebotspreise typischerweise etwa 25 % über dem, was Hosts verdienen | Wise, PayPal oder Stripe. Mindestens 20 $, wöchentliche Abrechnung. |
 | Salad | Nicht veröffentlicht | PayPal, Geschenkkarten, Spiele und mehr |
 
-Auch die Voraussetzungen unterscheiden sich. Hosts bei Vast.ai nutzen Ubuntu, und Mieter bekommen Container auf dem Host mit Zugriff per SSH oder Jupyter. Salad läuft unter Windows 10 oder 11. Bei GPUFlow führen Sie einen einzigen Befehl auf einem Linux-Rechner mit systemd aus; Mieter greifen nur über eine API auf Ihre KI-Modelle zu, [nie auf eine Shell auf Ihrem Rechner](/de/is-it-safe-to-rent-out-your-gpu/). [Worauf Mieter zugreifen können und worauf nicht](https://docs.gpuflow.app/de/providers/security/).
+Auch die Voraussetzungen unterscheiden sich. Hosts bei Vast.ai nutzen Ubuntu, und Mieter bekommen Container auf dem Host mit Zugriff per SSH oder Jupyter. Salad läuft unter Windows 10 oder 11. Bei GPUFlow führen Sie einen einzigen Befehl unter Linux, Windows oder macOS aus; Mieter greifen nur über eine API auf Ihre KI-Modelle zu, [nie auf eine Shell auf Ihrem Rechner](/de/is-it-safe-to-rent-out-your-gpu/). [Worauf Mieter zugreifen können und worauf nicht](https://docs.gpuflow.app/de/providers/security/).
 
 ## 3. Was der Strom kostet
 
@@ -120,7 +121,7 @@ Bei GPUFlow zeigt das Angebotsformular, wo Ihr Preis im Vergleich zu anderen Ver
 
 ## Wo Auszahlungen von GPUFlow funktionieren
 
-GPUFlow zahlt über Stripe auf Bankkonten in den **USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum** aus. Wenn Sie woanders leben, können Sie trotzdem eine GPU anbieten und Ihre Einnahmen für die Miete anderer GPUs ausgeben, aber noch nicht auf ein Bankkonto auszahlen. Einnahmen werden 7 Tage zurückgehalten (14 Tage bei Konten, die jünger als 30 Tage sind), bevor Sie sie auszahlen können. [So werden Sie bei GPUFlow bezahlt](https://docs.gpuflow.app/de/providers/getting-paid/).
+GPUFlow zahlt über Stripe auf Bankkonten in den **USA, in Kanada, im Vereinigten Königreich, in der Schweiz und im Europäischen Wirtschaftsraum** aus. Wenn Sie woanders leben, können Sie sich stattdessen in Bitcoin auszahlen lassen, mit demselben Mindestbetrag von 25 $ und derselben Gebühr von 2,50 $. Einnahmen werden 7 Tage zurückgehalten (14 Tage bei Konten, die jünger als 30 Tage sind), bevor Sie sie auszahlen können. [So werden Sie bei GPUFlow bezahlt](https://docs.gpuflow.app/de/providers/getting-paid/).
 
 ## Rechnen Sie mit Ihren eigenen Zahlen
 

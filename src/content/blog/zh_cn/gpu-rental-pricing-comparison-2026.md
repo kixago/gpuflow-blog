@@ -3,7 +3,7 @@ title: "2026 年 GPU 租用价格：AWS、Google Cloud、Azure、RunPod、Vast �
 description: "2026 年 9 月 AWS、Google Cloud、Azure、Lambda、RunPod、Vast.ai 和 GPUFlow 的 GPU 租用小时价：从 RTX 3090 到 H100，按需与竞价实例，附实际任务的费用算例。"
 excerpt: "同一块 H100，在 Google Cloud 上每小时 $11.06，在 Vast.ai 上不到 $2。本文列出 2026 年 9 月常见 GPU 的价格、每个数字包含什么，以及三个实际任务的花费。"
 pubDate: 2026-02-07
-updatedDate: 2026-09-30
+updatedDate: 2026-12-09
 locale: "zh_cn"
 category: "pricing"
 featured: false
@@ -140,7 +140,7 @@ Vast.ai 的文档称，可中断实例“通常比按需便宜 50% 以上”；g
 
 ## GPUFlow 的定位
 
-GPUFlow 也是一个市场平台，但出租的东西范围更窄。提供商在自己的 Linux 机器上运行 AI 模型（通常用 Ollama），你按小时租用其中一块 GPU，拿到一个 OpenAI 兼容 API 密钥（base URL 为 `https://gpuflow.app/v1`，提供 `/v1/chat/completions` 和 `/v1/models`）。没有 SSH、没有 shell，也不能访问文件，所以不能训练、微调或运行自己的代码。如果只是想在脚本或应用里调用一个开源模型，准备工作可以完全省掉：模型已经装在提供商的机器上了。
+GPUFlow 也是一个市场平台，但出租的东西范围更窄。提供商在自己的电脑上运行 AI 模型（通常用 Ollama），你按小时租用其中一块 GPU，拿到一个 OpenAI 兼容 API 密钥（base URL 为 `https://gpuflow.app/v1`，提供 `/v1/chat/completions` 和 `/v1/models`）。没有 SSH、没有 shell，也不能访问文件，所以不能训练、微调或运行自己的代码。如果只是想在脚本或应用里调用一个开源模型，准备工作可以完全省掉：模型已经装在提供商的机器上了。
 
 GPUFlow 不定价，所以表里没有 GPUFlow 的价格。它的定价方式如下：
 
@@ -149,7 +149,7 @@ GPUFlow 不定价，所以表里没有 GPUFlow 的价格。它的定价方式如
 - 实际按秒计费，最低 1 分钟，向上取整到分（[GPU 按秒计费与按小时计费](/zh_cn/per-second-vs-hourly-gpu-billing/)一文有详细算例）。你提前结束或时间用完时，预留金额中未用完的部分直接退回你的额度。
 - 如果提供商的机器 10 分钟没有响应，租用会结束，你只需支付到机器最后一次心跳为止的费用。
 - token 会计数但不计费。账单上没有磁盘或数据传输费用，因为你根本拿不到一台可以存文件的机器。
-- 额度通过 Stripe 用银行卡购买，每次充值 $10 到 $500，无手续费。1 额度 = $0.01，额度不会过期。每笔扣费中提供商拿 88%，GPUFlow 拿 12%。
+- 额度用银行卡或比特币购买，每次充值 $10 到 $500。用银行卡充值时会扣除银行卡处理费用；用比特币充值则全额到账。1 额度 = $0.01，额度不会过期。每笔扣费中提供商拿 88%，GPUFlow 拿 12%。
 
 ![GPUFlow 上架表单，小时价为 $0.35，旁边的价格条将其与其他租用平台上 RTX 4090 的 $0.30 至 $0.46 区间对比，并显示扣除 12% 手续费后提供商可得 $0.31](../_images/screens/zh_cn/provider-price-bar.png)
 

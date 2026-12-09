@@ -3,6 +3,7 @@ title: "What You Need to Rent a GPU in 2026: Sign-Up, Verification and Payment o
 description: "What each GPU rental platform asks for before you can rent: email, phone, card, ID checks, GPU quotas and minimum deposits. GPUFlow, Vast.ai, RunPod, SaladCloud, Lambda, TensorDock, AWS and Google Cloud compared."
 excerpt: "Some platforms let you rent in five minutes with an email and a card. Others start you with a GPU quota of zero. Here's what each one asks for, from sign-up to your first rented hour."
 pubDate: 2026-09-29
+updatedDate: 2026-12-09
 locale: "en"
 category: "guides"
 featured: false
@@ -16,9 +17,9 @@ faq:
   - question: "Why can't I start a GPU instance on a new AWS account?"
     answer: "New AWS accounts start with a quota of 0 vCPUs for On-Demand G and VT instances, the family with NVIDIA GPUs like the L4 and A10G. You request an increase in the Service Quotas console, or wait for AWS to raise it based on usage."
   - question: "What is the minimum deposit to rent a GPU?"
-    answer: "Vast.ai's minimum deposit is $5. SaladCloud top-ups start at $5. GPUFlow top-ups start at $10 with no fee. Lambda places a $10 pre-authorization on your card. RunPod needs at least one hour of credit for the machine you choose, and $100 per transaction for prepaid cards."
+    answer: "Vast.ai's minimum deposit is $5. SaladCloud top-ups start at $5. GPUFlow top-ups start at $10. Lambda places a $10 pre-authorization on your card. RunPod needs at least one hour of credit for the machine you choose, and $100 per transaction for prepaid cards."
   - question: "Can I rent a GPU without a credit card?"
-    answer: "On some platforms. Vast.ai accepts crypto through BitPay and Crypto.com. RunPod accepts crypto after KYC, and invoicing for payments over $5,000. SaladCloud accepts USDC, USDT and RENDER on Solana. Lambda accepts major credit cards only. GPUFlow accepts cards through Stripe."
+    answer: "On some platforms. Vast.ai accepts crypto through BitPay and Crypto.com. RunPod accepts crypto after KYC, and invoicing for payments over $5,000. SaladCloud accepts USDC, USDT and RENDER on Solana. Lambda accepts major credit cards only. GPUFlow accepts cards and Bitcoin."
 ---
 
 Before you rent your first GPU, every platform asks for something: an email address, a card, sometimes a phone number, and on the big clouds a quota request that can take days. This article lists what each one asks for, so you can pick one that gets you started today.
@@ -29,7 +30,7 @@ Everything was checked in September 2026 on the platforms' own docs. Sources are
 
 | Platform | To create an account | Before you can rent | ID check for renters | Minimum to start |
 | --- | --- | --- | --- | --- |
-| **GPUFlow** | Email and password, or Google or GitHub | Confirm your email, add credits by card | None in the renter steps | $10 top-up, no fee |
+| **GPUFlow** | Email and password, or Google or GitHub | Confirm your email, add credits by card or Bitcoin | None in the renter steps | $10 top-up |
 | **Vast.ai** | Email | Verify your email, add credit | Not in the docs | $5 deposit |
 | **RunPod** | Email | Add credit | Only before a first crypto payment | 1 hour of credit; $100 per transaction with a prepaid card |
 | **SaladCloud** | Portal account | Add a billing method to your organization | Not in the docs | Top-ups from $5 |
@@ -52,7 +53,7 @@ What they do differ on:
   - RunPod: Visa, Mastercard, Amex, crypto, and invoicing for payments over $5,000.
   - SaladCloud: card, or USDC, USDT and RENDER on Solana.
   - Lambda: major credit cards only, and only in supported countries.
-  - GPUFlow: cards through Stripe.
+  - GPUFlow: cards, in US dollars or your own currency, and Bitcoin.
 - **Where your money goes if you don't use it.** SaladCloud credit expires 12 months after purchase. GPUFlow credits don't expire.
 
 ## The big clouds: plan for a quota request
@@ -73,7 +74,7 @@ GPUFlow is built for the "I need an AI model in five minutes" case. What you get
    ![The GPUFlow sign-up form with the username, email and password fields highlighted](../_images/screens/en/renter-signup.png)
 
 2. **Confirm your email.** Click the link in the email GPUFlow sends you. You can't add credits until you do.
-3. **Add credits** on **Dashboard → Payments**, from $10 to $500 by card through Stripe. 1 credit = $0.01, and there's no fee.
+3. **Add credits** on **Dashboard → Payments**, from $10 to $500, by card or with Bitcoin. 1 credit = $0.01. With a card, the processing cost comes out of the top-up, and the form shows what you'll get before you pay. A Bitcoin top-up arrives in full.
 
    ![The GPUFlow Payments page with the amount buttons and the Continue to payment button highlighted](../_images/screens/en/renter-add-credits.png)
 
@@ -85,7 +86,7 @@ The full walkthrough with every screen is in the docs: [rent a GPU, step by step
 
 Being paid is where identity checks come in. Payment companies are required to know who they send money to.
 
-- **GPUFlow:** to cash out, you set up a payout account with Stripe, which checks your identity and asks for your bank details. Payouts work in the United States, Canada, the United Kingdom, Switzerland and the European Economic Area.
+- **GPUFlow:** to cash out to a bank, you set up a payout account with Stripe, which checks your identity and asks for your bank details. That works in the United States, Canada, the United Kingdom, Switzerland and the European Economic Area. You can also cash out in Bitcoin from any country, with no payout account to set up.
 - **Vast.ai:** hosts are paid through Wise, PayPal or Stripe, and those services handle identity checks.
 - **Salad:** rewards go out through PayPal, gift cards and other options.
 
