@@ -4,7 +4,7 @@
   "nav.docs": "文档",
   "footer.copyright": "© {year} GPUFlow. 保留所有权利。",
   "nav.rent": "租用 GPU",
-  "site.description": "关于按小时租用 GPU、通过 OpenAI 兼容 API 运行 AI 模型，以及用自己的 GPU 赚钱的指南、价格对比和教程。",
+  "site.description": "GPUFlow 官方博客：关于按小时租用 GPU、通过 OpenAI 兼容 API 运行 AI 模型，以及用自己的 GPU 赚钱的指南、价格对比和教程。所有文章均提供 13 种语言版本。",
   "home.title": "GPU 租用指南、对比与教程",
   "home.subtitle": "用通俗的语言讲清楚：按小时租 GPU、运行 AI 模型、用自己的 GPU 赚钱。",
   "home.featured": "精选",

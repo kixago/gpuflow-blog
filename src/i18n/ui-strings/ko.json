@@ -4,7 +4,7 @@
   "nav.docs": "문서",
   "footer.copyright": "© {year} GPUFlow. All rights reserved.",
   "nav.rent": "GPU 빌리기",
-  "site.description": "GPU 시간 단위 대여, OpenAI 호환 API로 AI 모델 사용하기, 내 GPU로 수익 내기에 관한 가이드, 가격 비교, 튜토리얼.",
+  "site.description": "GPU 시간 단위 대여, OpenAI 호환 API로 AI 모델 사용하기, 내 GPU로 수익 내기에 관한 가이드, 가격 비교, 튜토리얼을 담은 GPUFlow 공식 블로그입니다. 모든 글을 13개 언어로 제공합니다.",
   "home.title": "GPU 대여 가이드, 비교, 튜토리얼",
   "home.subtitle": "GPU 시간 단위 대여, AI 모델 실행, 내 GPU로 돈 버는 방법을 쉽게 설명합니다.",
   "home.featured": "추천 글",
