@@ -1,0 +1,19 @@
+{
+  "**{0}:** about {1}": "**{0}：**約 {1}",
+  "**{0}:** about {1}, a small loss": "**{0}：**約 {1}，小幅虧損",
+  "**Break-even electricity** is the electricity price at which that rent and the power bill cancel out. Most cards draw less than their rated power under real workloads, so the true break-even is usually higher.": "**損益平衡電價**是租金與電費正好相抵時的電價。大多數顯示卡在實際負載下的耗電低於額定功率，所以真正的損益平衡點通常更高。",
+  "**Cheap end** is the 10th percentile: one offer in ten was cheaper. **Median** is the middle offer.": "**低價端**是第 10 百分位：每十個報價中有一個比它便宜。**中位數**是居中的報價。",
+  "**Owner keeps per month** is what a GPU listed at the cheap-end price earns on GPUFlow when it is rented 8 hours a day for 30 days: the rent, less GPUFlow's {0} fee, less electricity at {1} per kWh at the card's full rated board power. It is a calculation, not a forecast; real earnings depend on demand.": "**擁有者每月所得**是指以低價端價格在 GPUFlow 上架的 GPU，每天出租 8 小時、持續 30 天的所得：租金減去 GPUFlow {0} 的費用，再減去以顯示卡滿額定功率、每度 {1} 計算的電費。這是計算，不是預測；實際收入取決於需求。",
+  "At {0} per kWh and 8 rented hours a day, a GPU listed at the cheap end of the market leaves its owner, each month:": "以每度 {0}、每天出租 8 小時計算，以市場最低價上架的 GPU 每月為擁有者帶來：",
+  "GPUFlow's <a0>earnings calculator</a0> runs the same numbers with your own electricity price, hours and card.": "GPUFlow 的<a0>收益計算器</a0>可以用您自己的電價、時數和顯示卡算出同樣的數字。",
+  "How we measured": "測算方法",
+  "How were these prices measured?": "這些價格是如何測得的？",
+  "Is it worth renting out an old GPU?": "出租舊 GPU 划算嗎？",
+  "Is your GPU worth renting out?": "您的 GPU 值得出租嗎？",
+  "It depends on your electricity price. Renting a {0} at the cheap end of the market only pays while electricity costs less than about {1} per kWh. An {2} pays up to about {3} per kWh and an {4} up to about {5}, measured at full rated board power.": "取決於您的電價。以市場最低價出租 {0}，只有在電價低於約每度 {1} 時才賺錢。{2} 在約每度 {3} 以內都賺錢，{4} 在約 {5} 以內，以顯示卡滿額定功率計算。",
+  "Next month": "下個月",
+  "The table covers the {0} GPUs that had market prices that day. We left out the {1}, whose offers spread too widely to give a useful median. A dash means we don't have the card's rated power on file.": "表格涵蓋當天有市場價格的 {0} 款 GPU。我們排除了 {1}，因為它的報價過於分散，得不出有意義的中位數。表中的「–」表示我們沒有該顯示卡的額定功率資料。",
+  "This is the first monthly GPU price index from GPUFlow. Each month we publish what GPUs rent for and what renting one out earns its owner, so you can see where prices are heading.": "這是 GPUFlow 第一期每月 GPU 價格指數。我們每月公布各款 GPU 的租金，以及出租能為擁有者賺多少錢，方便您掌握價格走向。",
+  "What is the cheapest GPU with 24 GB of VRAM to rent?": "24 GB 顯示記憶體的 GPU 中哪款租起來最便宜？",
+  "What stands out": "值得注意的幾點"
+}

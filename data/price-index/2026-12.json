@@ -1,0 +1,1342 @@
+{
+  "models": [
+    {
+      "name": "A10",
+      "vram_gb": 24,
+      "rated_watts": 150,
+      "gpuflow_typical_usd_per_hour": 0.24,
+      "other_sites_usd_per_hour": {
+        "low": 0.24,
+        "high": 0.25,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 4,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 4% below their median."
+      }
+    },
+    {
+      "name": "A100",
+      "vram_gb": 80,
+      "rated_watts": 400,
+      "gpuflow_typical_usd_per_hour": 0.9,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "A100 40GB",
+      "vram_gb": 40,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "A40",
+      "vram_gb": 48,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": 0.48,
+      "other_sites_usd_per_hour": {
+        "low": 0.48,
+        "high": 0.49,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 2,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 2% below their median."
+      }
+    },
+    {
+      "name": "Arc A380",
+      "vram_gb": 6,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc A580",
+      "vram_gb": 8,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc A750",
+      "vram_gb": 8,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc A770",
+      "vram_gb": 16,
+      "rated_watts": 225,
+      "gpuflow_typical_usd_per_hour": 0.15,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc A770 8GB",
+      "vram_gb": 8,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc B570",
+      "vram_gb": 10,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Arc B580",
+      "vram_gb": 12,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "GTX 1060 6GB",
+      "vram_gb": 6,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "GTX 1070",
+      "vram_gb": 8,
+      "rated_watts": 150,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.05,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 0,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites."
+      }
+    },
+    {
+      "name": "GTX 1070 Ti",
+      "vram_gb": 8,
+      "rated_watts": 180,
+      "gpuflow_typical_usd_per_hour": 0.04,
+      "other_sites_usd_per_hour": {
+        "low": 0.04,
+        "high": 0.04,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 0,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites."
+      }
+    },
+    {
+      "name": "GTX 1080",
+      "vram_gb": 8,
+      "rated_watts": 180,
+      "gpuflow_typical_usd_per_hour": 0.04,
+      "other_sites_usd_per_hour": {
+        "low": 0.04,
+        "high": 0.04,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 0,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites."
+      }
+    },
+    {
+      "name": "GTX 1080 Ti",
+      "vram_gb": 11,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": 0.04,
+      "other_sites_usd_per_hour": {
+        "low": 0.04,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 33,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 33% below their median."
+      }
+    },
+    {
+      "name": "GTX 1650",
+      "vram_gb": 4,
+      "rated_watts": 75,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.47,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 89,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 89% below their median."
+      }
+    },
+    {
+      "name": "GTX 1650 SUPER",
+      "vram_gb": 4,
+      "rated_watts": 100,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "GTX 1660",
+      "vram_gb": 6,
+      "rated_watts": 120,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "GTX 1660 SUPER",
+      "vram_gb": 6,
+      "rated_watts": 125,
+      "gpuflow_typical_usd_per_hour": 0.03,
+      "other_sites_usd_per_hour": {
+        "low": 0.03,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 50,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 50% below their median."
+      }
+    },
+    {
+      "name": "GTX 1660 Ti",
+      "vram_gb": 6,
+      "rated_watts": 120,
+      "gpuflow_typical_usd_per_hour": 0.06,
+      "other_sites_usd_per_hour": {
+        "low": 0.06,
+        "high": 0.08,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 25,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 25% below their median."
+      }
+    },
+    {
+      "name": "H100 NVL",
+      "vram_gb": 94,
+      "rated_watts": 400,
+      "gpuflow_typical_usd_per_hour": 2.39,
+      "other_sites_usd_per_hour": {
+        "low": 2.39,
+        "high": 3.24,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 26,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 26% below their median."
+      }
+    },
+    {
+      "name": "H100 PCIe",
+      "vram_gb": 80,
+      "rated_watts": 350,
+      "gpuflow_typical_usd_per_hour": 1.87,
+      "other_sites_usd_per_hour": {
+        "low": 1.87,
+        "high": 2.6,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 28,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 28% below their median."
+      }
+    },
+    {
+      "name": "L4",
+      "vram_gb": 24,
+      "rated_watts": 72,
+      "gpuflow_typical_usd_per_hour": 0.1,
+      "other_sites_usd_per_hour": {
+        "low": 0.1,
+        "high": 0.32,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 69,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 69% below their median."
+      }
+    },
+    {
+      "name": "L40S",
+      "vram_gb": 48,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.47,
+      "other_sites_usd_per_hour": {
+        "low": 0.47,
+        "high": 0.65,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 28,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 28% below their median."
+      }
+    },
+    {
+      "name": "MI250X",
+      "vram_gb": 128,
+      "rated_watts": 560,
+      "gpuflow_typical_usd_per_hour": 1,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Radeon AI PRO R9700",
+      "vram_gb": 32,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Radeon PRO W6800",
+      "vram_gb": 32,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Radeon PRO W7800",
+      "vram_gb": 32,
+      "rated_watts": 260,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 2000 Ada",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 2060",
+      "vram_gb": 6,
+      "rated_watts": 160,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 17,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 17% below their median."
+      }
+    },
+    {
+      "name": "RTX 2060 12GB",
+      "vram_gb": 12,
+      "rated_watts": 185,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 17,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 17% below their median."
+      }
+    },
+    {
+      "name": "RTX 2060 SUPER",
+      "vram_gb": 8,
+      "rated_watts": 175,
+      "gpuflow_typical_usd_per_hour": 0.06,
+      "other_sites_usd_per_hour": {
+        "low": 0.06,
+        "high": 0.09,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 33,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 33% below their median."
+      }
+    },
+    {
+      "name": "RTX 2070",
+      "vram_gb": 8,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.06,
+      "other_sites_usd_per_hour": {
+        "low": 0.06,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 0,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites."
+      }
+    },
+    {
+      "name": "RTX 2070 SUPER",
+      "vram_gb": 8,
+      "rated_watts": 215,
+      "gpuflow_typical_usd_per_hour": 0.06,
+      "other_sites_usd_per_hour": {
+        "low": 0.06,
+        "high": 0.06,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 0,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites."
+      }
+    },
+    {
+      "name": "RTX 2080",
+      "vram_gb": 8,
+      "rated_watts": 215,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 2080 SUPER",
+      "vram_gb": 8,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 2080 Ti",
+      "vram_gb": 11,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.07,
+      "other_sites_usd_per_hour": {
+        "low": 0.07,
+        "high": 0.09,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 22,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 22% below their median."
+      }
+    },
+    {
+      "name": "RTX 3050",
+      "vram_gb": 8,
+      "rated_watts": 130,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 3050 6GB",
+      "vram_gb": 6,
+      "rated_watts": 70,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 3060",
+      "vram_gb": 12,
+      "rated_watts": 170,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.07,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 29,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 29% below their median."
+      }
+    },
+    {
+      "name": "RTX 3060 8GB",
+      "vram_gb": 8,
+      "rated_watts": 170,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.07,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 29,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 29% below their median."
+      }
+    },
+    {
+      "name": "RTX 3060 Ti",
+      "vram_gb": 8,
+      "rated_watts": 200,
+      "gpuflow_typical_usd_per_hour": 0.03,
+      "other_sites_usd_per_hour": {
+        "low": 0.03,
+        "high": 0.07,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 57,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 57% below their median."
+      }
+    },
+    {
+      "name": "RTX 3070",
+      "vram_gb": 8,
+      "rated_watts": 220,
+      "gpuflow_typical_usd_per_hour": 0.06,
+      "other_sites_usd_per_hour": {
+        "low": 0.06,
+        "high": 0.1,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 40,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 40% below their median."
+      }
+    },
+    {
+      "name": "RTX 3070 Ti",
+      "vram_gb": 8,
+      "rated_watts": 290,
+      "gpuflow_typical_usd_per_hour": 0.08,
+      "other_sites_usd_per_hour": {
+        "low": 0.08,
+        "high": 0.14,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 43,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 43% below their median."
+      }
+    },
+    {
+      "name": "RTX 3080",
+      "vram_gb": 10,
+      "rated_watts": 320,
+      "gpuflow_typical_usd_per_hour": 0.12,
+      "other_sites_usd_per_hour": {
+        "low": 0.12,
+        "high": 0.14,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 14,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 14% below their median."
+      }
+    },
+    {
+      "name": "RTX 3080 12GB",
+      "vram_gb": 12,
+      "rated_watts": 350,
+      "gpuflow_typical_usd_per_hour": 0.12,
+      "other_sites_usd_per_hour": {
+        "low": 0.12,
+        "high": 0.14,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 14,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 14% below their median."
+      }
+    },
+    {
+      "name": "RTX 3080 Ti",
+      "vram_gb": 12,
+      "rated_watts": 350,
+      "gpuflow_typical_usd_per_hour": 0.11,
+      "other_sites_usd_per_hour": {
+        "low": 0.11,
+        "high": 0.14,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 21,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 21% below their median."
+      }
+    },
+    {
+      "name": "RTX 3090",
+      "vram_gb": 24,
+      "rated_watts": 350,
+      "gpuflow_typical_usd_per_hour": 0.16,
+      "other_sites_usd_per_hour": {
+        "low": 0.16,
+        "high": 0.21,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 24,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 24% below their median."
+      }
+    },
+    {
+      "name": "RTX 3090 Ti",
+      "vram_gb": 24,
+      "rated_watts": 450,
+      "gpuflow_typical_usd_per_hour": 0.22,
+      "other_sites_usd_per_hour": {
+        "low": 0.22,
+        "high": 0.27,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 19,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 19% below their median."
+      }
+    },
+    {
+      "name": "RTX 4000 Ada",
+      "vram_gb": 20,
+      "rated_watts": 130,
+      "gpuflow_typical_usd_per_hour": 0.19,
+      "other_sites_usd_per_hour": {
+        "low": 0.19,
+        "high": 0.23,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 17,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 17% below their median."
+      }
+    },
+    {
+      "name": "RTX 4000 SFF Ada",
+      "vram_gb": 20,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 4060",
+      "vram_gb": 8,
+      "rated_watts": 115,
+      "gpuflow_typical_usd_per_hour": 0.05,
+      "other_sites_usd_per_hour": {
+        "low": 0.05,
+        "high": 0.08,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 38,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 38% below their median."
+      }
+    },
+    {
+      "name": "RTX 4060 Ti",
+      "vram_gb": 8,
+      "rated_watts": 160,
+      "gpuflow_typical_usd_per_hour": 0.08,
+      "other_sites_usd_per_hour": {
+        "low": 0.08,
+        "high": 0.11,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 27,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 27% below their median."
+      }
+    },
+    {
+      "name": "RTX 4060 Ti 16GB",
+      "vram_gb": 16,
+      "rated_watts": 165,
+      "gpuflow_typical_usd_per_hour": 0.08,
+      "other_sites_usd_per_hour": {
+        "low": 0.08,
+        "high": 0.11,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 27,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 27% below their median."
+      }
+    },
+    {
+      "name": "RTX 4070",
+      "vram_gb": 12,
+      "rated_watts": 200,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.22,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 59,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 59% below their median."
+      }
+    },
+    {
+      "name": "RTX 4070 SUPER",
+      "vram_gb": 12,
+      "rated_watts": 220,
+      "gpuflow_typical_usd_per_hour": 0.08,
+      "other_sites_usd_per_hour": {
+        "low": 0.08,
+        "high": 0.1,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 20,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 20% below their median."
+      }
+    },
+    {
+      "name": "RTX 4070 Ti",
+      "vram_gb": 12,
+      "rated_watts": 285,
+      "gpuflow_typical_usd_per_hour": 0.12,
+      "other_sites_usd_per_hour": {
+        "low": 0.12,
+        "high": 0.14,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 14,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 14% below their median."
+      }
+    },
+    {
+      "name": "RTX 4070 Ti SUPER",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.17,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 47,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 47% below their median."
+      }
+    },
+    {
+      "name": "RTX 4080",
+      "vram_gb": 16,
+      "rated_watts": 320,
+      "gpuflow_typical_usd_per_hour": 0.2,
+      "other_sites_usd_per_hour": {
+        "low": 0.2,
+        "high": 0.24,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 17,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 17% below their median."
+      }
+    },
+    {
+      "name": "RTX 4080 SUPER",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.18,
+      "other_sites_usd_per_hour": {
+        "low": 0.18,
+        "high": 0.23,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 22,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 22% below their median."
+      }
+    },
+    {
+      "name": "RTX 4090",
+      "vram_gb": 24,
+      "rated_watts": 450,
+      "gpuflow_typical_usd_per_hour": 0.37,
+      "other_sites_usd_per_hour": {
+        "low": 0.37,
+        "high": 0.47,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 21,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 21% below their median."
+      }
+    },
+    {
+      "name": "RTX 4500 Ada",
+      "vram_gb": 24,
+      "rated_watts": 210,
+      "gpuflow_typical_usd_per_hour": 0.34,
+      "other_sites_usd_per_hour": {
+        "low": 0.34,
+        "high": 0.4,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 15,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 15% below their median."
+      }
+    },
+    {
+      "name": "RTX 5000 Ada",
+      "vram_gb": 32,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": 0.37,
+      "other_sites_usd_per_hour": {
+        "low": 0.37,
+        "high": 0.41,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 10,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 10% below their median."
+      }
+    },
+    {
+      "name": "RTX 5050",
+      "vram_gb": 8,
+      "rated_watts": 130,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX 5060",
+      "vram_gb": 8,
+      "rated_watts": 145,
+      "gpuflow_typical_usd_per_hour": 0.07,
+      "other_sites_usd_per_hour": {
+        "low": 0.07,
+        "high": 0.09,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 22,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 22% below their median."
+      }
+    },
+    {
+      "name": "RTX 5060 Ti 16GB",
+      "vram_gb": 16,
+      "rated_watts": 180,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.13,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 31,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 31% below their median."
+      }
+    },
+    {
+      "name": "RTX 5060 Ti 8GB",
+      "vram_gb": 8,
+      "rated_watts": 180,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.13,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 31,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 31% below their median."
+      }
+    },
+    {
+      "name": "RTX 5070",
+      "vram_gb": 12,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": 0.12,
+      "other_sites_usd_per_hour": {
+        "low": 0.12,
+        "high": 0.15,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 20,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 20% below their median."
+      }
+    },
+    {
+      "name": "RTX 5070 Ti",
+      "vram_gb": 16,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": 0.15,
+      "other_sites_usd_per_hour": {
+        "low": 0.15,
+        "high": 0.2,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 25,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 25% below their median."
+      }
+    },
+    {
+      "name": "RTX 5080",
+      "vram_gb": 16,
+      "rated_watts": 360,
+      "gpuflow_typical_usd_per_hour": 0.19,
+      "other_sites_usd_per_hour": {
+        "low": 0.19,
+        "high": 0.22,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 14,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 14% below their median."
+      }
+    },
+    {
+      "name": "RTX 5090",
+      "vram_gb": 32,
+      "rated_watts": 575,
+      "gpuflow_typical_usd_per_hour": 0.48,
+      "other_sites_usd_per_hour": {
+        "low": 0.48,
+        "high": 0.69,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 30,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 30% below their median."
+      }
+    },
+    {
+      "name": "RTX 6000 Ada",
+      "vram_gb": 48,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": 0.54,
+      "other_sites_usd_per_hour": {
+        "low": 0.54,
+        "high": 0.67,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 19,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 19% below their median."
+      }
+    },
+    {
+      "name": "RTX A2000 12GB",
+      "vram_gb": 12,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.03,
+      "other_sites_usd_per_hour": {
+        "low": 0.03,
+        "high": 0.12,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 75,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 75% below their median."
+      }
+    },
+    {
+      "name": "RTX A4000",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.11,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 18,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 18% below their median."
+      }
+    },
+    {
+      "name": "RTX A4500",
+      "vram_gb": 20,
+      "rated_watts": 200,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX A5000",
+      "vram_gb": 24,
+      "rated_watts": 230,
+      "gpuflow_typical_usd_per_hour": 0.2,
+      "other_sites_usd_per_hour": {
+        "low": 0.2,
+        "high": 0.23,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 13,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 13% below their median."
+      }
+    },
+    {
+      "name": "RTX A5500",
+      "vram_gb": 24,
+      "rated_watts": 230,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX A6000",
+      "vram_gb": 48,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.37,
+      "other_sites_usd_per_hour": {
+        "low": 0.37,
+        "high": 0.48,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 23,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 23% below their median."
+      }
+    },
+    {
+      "name": "RTX PRO 4000 Blackwell",
+      "vram_gb": 24,
+      "rated_watts": 140,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX PRO 4500 Blackwell",
+      "vram_gb": 32,
+      "rated_watts": 200,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX PRO 5000 Blackwell",
+      "vram_gb": 48,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX PRO 6000 Blackwell",
+      "vram_gb": 96,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RTX PRO 6000 Blackwell Max-Q",
+      "vram_gb": 96,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6400",
+      "vram_gb": 4,
+      "rated_watts": 53,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6500 XT",
+      "vram_gb": 4,
+      "rated_watts": 107,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6600",
+      "vram_gb": 8,
+      "rated_watts": 132,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6600 XT",
+      "vram_gb": 8,
+      "rated_watts": 160,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6650 XT",
+      "vram_gb": 8,
+      "rated_watts": 180,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6700",
+      "vram_gb": 10,
+      "rated_watts": 175,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6700 XT",
+      "vram_gb": 12,
+      "rated_watts": 230,
+      "gpuflow_typical_usd_per_hour": 0.13,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6750 XT",
+      "vram_gb": 12,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6800",
+      "vram_gb": 16,
+      "rated_watts": 250,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6800 XT",
+      "vram_gb": 16,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6900 XT",
+      "vram_gb": 16,
+      "rated_watts": 300,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 6950 XT",
+      "vram_gb": 16,
+      "rated_watts": 335,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7600",
+      "vram_gb": 8,
+      "rated_watts": 165,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7600 XT",
+      "vram_gb": 16,
+      "rated_watts": 190,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7700 XT",
+      "vram_gb": 12,
+      "rated_watts": 245,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7800 XT",
+      "vram_gb": 16,
+      "rated_watts": 263,
+      "gpuflow_typical_usd_per_hour": 0.2,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7900 GRE",
+      "vram_gb": 16,
+      "rated_watts": 260,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7900 XT",
+      "vram_gb": 20,
+      "rated_watts": 315,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 7900 XTX",
+      "vram_gb": 24,
+      "rated_watts": 355,
+      "gpuflow_typical_usd_per_hour": 0.35,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 9060 XT 16GB",
+      "vram_gb": 16,
+      "rated_watts": 160,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 9060 XT 8GB",
+      "vram_gb": 8,
+      "rated_watts": 150,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 9070",
+      "vram_gb": 16,
+      "rated_watts": 220,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 9070 GRE",
+      "vram_gb": 12,
+      "rated_watts": 220,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "RX 9070 XT",
+      "vram_gb": 16,
+      "rated_watts": 304,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "T4",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "Tesla V100 16GB",
+      "vram_gb": 16,
+      "rated_watts": null,
+      "gpuflow_typical_usd_per_hour": 0.09,
+      "other_sites_usd_per_hour": {
+        "low": 0.09,
+        "high": 0.13,
+        "as_of": "2026-12-16"
+      },
+      "gpuflow_vs_other_sites": {
+        "position": "cheapest_tenth",
+        "percent_below_other_sites_median": 31,
+        "summary": "Priced with the cheapest 10% of offers on other GPU rental sites: 31% below their median."
+      }
+    },
+    {
+      "name": "TITAN RTX",
+      "vram_gb": 24,
+      "rated_watts": 280,
+      "gpuflow_typical_usd_per_hour": null,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    },
+    {
+      "name": "W7900",
+      "vram_gb": 48,
+      "rated_watts": 295,
+      "gpuflow_typical_usd_per_hour": 0.45,
+      "other_sites_usd_per_hour": null,
+      "gpuflow_vs_other_sites": null
+    }
+  ],
+  "rent_out_your_gpu": "https://gpuflow.app/en/rent-out-your-gpu?utm_source=mcp&utm_medium=claude-user",
+  "marketplace": "https://gpuflow.app/en/marketplace?utm_source=mcp&utm_medium=claude-user"
+}

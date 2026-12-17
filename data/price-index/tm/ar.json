@@ -1,0 +1,19 @@
+{
+  "{0} prices": "أسعار {0}",
+  "**Break-even electricity** is the electricity price at which that rent and the power bill cancel out. Most cards draw less than their rated power under real workloads, so the true break-even is usually higher.": "**سعر الكهرباء عند التعادل** هو سعر الكهرباء الذي يتساوى عنده الإيجار وفاتورة الكهرباء. تستهلك معظم البطاقات أقل من قدرتها الاسمية في الأحمال الحقيقية، لذا تكون نقطة التعادل الفعلية عادةً أعلى.",
+  "**Cheap end** is the 10th percentile: one offer in ten was cheaper. **Median** is the middle offer.": "**الطرف الأرخص** هو المئين العاشر: عرض واحد من كل عشرة كان أرخص. **الوسيط** هو العرض الأوسط.",
+  "**Prices** are on-demand asking prices for one GPU per hour, seen on a major GPU rental marketplace on {0}. They are what renters were offered, not what they paid.": "**الأسعار** هي أسعار معروضة لوحدة GPU واحدة في الساعة عند الطلب، رُصدت في سوق كبير لاستئجار وحدات GPU في {0}. إنها ما عُرض على المستأجرين، لا ما دفعوه فعلًا.",
+  "GPU Rental Prices, {0}: What {1} GPUs Rent For Per Hour": "أسعار استئجار وحدات GPU في {0}: {1} وحدة بالساعة",
+  "GPUFlow's <a0>earnings calculator</a0> runs the same numbers with your own electricity price, hours and card.": "تحسب <a0>حاسبة الأرباح</a0> في GPUFlow الأرقام نفسها بسعر الكهرباء وعدد الساعات والبطاقة الخاصة بك.",
+  "How much does it cost to rent an RTX 4090 per hour in {0}?": "كم يكلف استئجار RTX 4090 في الساعة في {0}؟",
+  "How we measured": "كيف قسنا",
+  "How were these prices measured?": "كيف قيست هذه الأسعار؟",
+  "Is it worth renting out an old GPU?": "هل يستحق تأجير وحدة GPU قديمة؟",
+  "Is your GPU worth renting out?": "هل يستحق تأجير وحدة GPU لديك؟",
+  "Next month": "الشهر المقبل",
+  "The table covers the {0} GPUs that had market prices that day. We left out the {1}, whose offers spread too widely to give a useful median. A dash means we don't have the card's rated power on file.": "يشمل الجدول {0} وحدة GPU كانت لها أسعار في السوق ذلك اليوم. استبعدنا {1} لأن عروضها كانت متباعدة جدًا ولا تعطي وسيطًا مفيدًا. وتعني الشرطة أننا لا نملك القدرة الاسمية للبطاقة.",
+  "They are on-demand asking prices per GPU-hour seen on a major GPU rental marketplace on {0}. The cheap end is the 10th percentile of offers for each model and the median is the middle offer.": "هي أسعار معروضة لكل ساعة GPU في الاستئجار عند الطلب، رُصدت في سوق كبير لاستئجار وحدات GPU في {0}. الطرف الأرخص هو المئين العاشر لعروض كل طراز، والوسيط هو العرض الأوسط.",
+  "This is the first monthly GPU price index from GPUFlow. Each month we publish what GPUs rent for and what renting one out earns its owner, so you can see where prices are heading.": "هذا أول مؤشر شهري لأسعار وحدات GPU من GPUFlow. ننشر كل شهر كم يكلّف استئجار وحدات GPU وكم يكسب مالكوها من تأجيرها، لتتمكن من متابعة اتجاه الأسعار.",
+  "What is the cheapest GPU with 24 GB of VRAM to rent?": "ما أرخص وحدة GPU بذاكرة 24 GB للاستئجار؟",
+  "What stands out": "ما يلفت النظر"
+}

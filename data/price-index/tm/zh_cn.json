@@ -1,0 +1,19 @@
+{
+  "**{0}:** about {1}": "**{0}：**约 {1}",
+  "**{0}:** about {1}, a small loss": "**{0}：**约 {1}，小幅亏损",
+  "**Break-even electricity** is the electricity price at which that rent and the power bill cancel out. Most cards draw less than their rated power under real workloads, so the true break-even is usually higher.": "**盈亏平衡电价**是租金与电费正好相抵时的电价。大多数显卡在实际负载下功耗低于额定功率，所以真实的盈亏平衡点通常更高。",
+  "**Cheap end** is the 10th percentile: one offer in ten was cheaper. **Median** is the middle offer.": "**低价端**是第 10 百分位：每十个报价中有一个比它更便宜。**中位数**是居中的报价。",
+  "**Owner keeps per month** is what a GPU listed at the cheap-end price earns on GPUFlow when it is rented 8 hours a day for 30 days: the rent, less GPUFlow's {0} fee, less electricity at {1} per kWh at the card's full rated board power. It is a calculation, not a forecast; real earnings depend on demand.": "**拥有者每月所得**是指按低价端价格在 GPUFlow 上架的 GPU，每天出租 8 小时、持续 30 天的所得：租金减去 GPUFlow {0} 的费用，再减去按显卡满额定功率、每千瓦时 {1} 计算的电费。这是计算，不是预测；实际收入取决于需求。",
+  "At {0} per kWh and 8 rented hours a day, a GPU listed at the cheap end of the market leaves its owner, each month:": "按每千瓦时 {0}、每天出租 8 小时计算，以市场最低价上架的 GPU 每月为拥有者带来：",
+  "GPUFlow's <a0>earnings calculator</a0> runs the same numbers with your own electricity price, hours and card.": "GPUFlow 的<a0>收益计算器</a0>可以用你自己的电价、时长和显卡算出同样的数字。",
+  "How we measured": "测算方法",
+  "How were these prices measured?": "这些价格是如何测得的？",
+  "Is it worth renting out an old GPU?": "出租旧 GPU 划算吗？",
+  "Is your GPU worth renting out?": "你的 GPU 值得出租吗？",
+  "It depends on your electricity price. Renting a {0} at the cheap end of the market only pays while electricity costs less than about {1} per kWh. An {2} pays up to about {3} per kWh and an {4} up to about {5}, measured at full rated board power.": "取决于你的电价。以市场最低价出租 {0}，只有在电价低于约每千瓦时 {1} 时才赚钱。{2} 在约每千瓦时 {3} 以内都赚钱，{4} 在约 {5} 以内，按显卡满额定功率计算。",
+  "Next month": "下个月",
+  "The table covers the {0} GPUs that had market prices that day. We left out the {1}, whose offers spread too widely to give a useful median. A dash means we don't have the card's rated power on file.": "表格涵盖当天有市场价格的 {0} 款 GPU。我们排除了 {1}，因为它的报价过于分散，得不出有意义的中位数。表中的“–”表示我们没有该显卡的额定功率数据。",
+  "This is the first monthly GPU price index from GPUFlow. Each month we publish what GPUs rent for and what renting one out earns its owner, so you can see where prices are heading.": "这是 GPUFlow 的第一期月度 GPU 价格指数。我们每月公布各款 GPU 的租金，以及出租能为拥有者赚多少钱，方便你了解价格走向。",
+  "What is the cheapest GPU with 24 GB of VRAM to rent?": "24 GB 显存的 GPU 中哪款租起来最便宜？",
+  "What stands out": "值得注意的几点"
+}
