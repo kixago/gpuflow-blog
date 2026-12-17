@@ -74,7 +74,14 @@ export function english(d) {
 
   // ---- front matter
   const title = seg`GPU Rental Prices, ${month(d.asOf)}: What ${int(N)} GPUs Rent For Per Hour`;
-  const description = seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity.`;
+  // Three lengths: translations run longer (German, Spanish) or much shorter
+  // (CJK) than English, and the description has a length gate. The renderer
+  // takes the first that fits, in this order.
+  const descriptions = [
+    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity.`,
+    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, and what each one earns its owner after fees and electricity.`,
+    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity. Each card gets its cheap-end and median price, and the electricity price at which renting it out stops paying.`,
+  ];
 
   const exSegs = [];
   if (sameAs4090) exSegs.push(seg`A 48 GB ${gpu(c48)} rents for about the same as a 24 GB ${gpu(r4090)}.`);
@@ -232,7 +239,7 @@ export function english(d) {
   H(seg`Next month`);
   P(seg`The ${month(nextMonth(d.ym))} index will compare against these numbers, so you can see which cards got cheaper and which held their price. For how per-second billing changes what a short job costs, see ${link(BILLING_GUIDE, "per-second vs hourly GPU billing")}.`);
 
-  return { title, description, excerpt, faq, body };
+  return { title, descriptions, excerpt, faq, body };
 }
 
 const sentences = (segs) => concat(segs.flatMap((s, i) => (i ? [{ text: " ", vals: [], links: [] }, s] : [s])));

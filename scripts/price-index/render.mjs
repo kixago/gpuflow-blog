@@ -1,6 +1,12 @@
 // A post (English or translated segments) written out as Markdown for one
 // locale: values in the locale's formats, links into the locale's pages.
-import { TABLE_HEAD, appLocale, kwhUnit, money, gb, value } from "./format.mjs";
+import { CJK, TABLE_HEAD, appLocale, kwhUnit, money, gb, value } from "./format.mjs";
+
+// The description's length gate (validate.mjs checks the same).
+export const descriptionFits = (s, loc) => {
+  const n = [...s].length;
+  return n >= (CJK.has(loc) ? 92 : 120) && n <= 175;
+};
 
 const HEBREW = /[א-ת]$/;
 
@@ -40,6 +46,11 @@ function table(rows, loc) {
 
 const q = (s) => JSON.stringify(s);
 
+function pickDescription(doc, tr, loc) {
+  const all = doc.descriptions.map((d, i) => fill(d, tr ? tr.descriptions[i].text : d.text, loc));
+  return all.find((s) => descriptionFits(s, loc)) ?? all[0];
+}
+
 // doc: english() output; tr: same shape with translated texts (or null for
 // English); rows: table rows.
 export function render(doc, tr, loc, { rows, pubDate }) {
@@ -47,7 +58,7 @@ export function render(doc, tr, loc, { rows, pubDate }) {
   const fm = [
     "---",
     `title: ${q(t(doc.title, (x) => x.title))}`,
-    `description: ${q(t(doc.description, (x) => x.description))}`,
+    `description: ${q(pickDescription(doc, tr, loc))}`,
     `excerpt: ${q(t(doc.excerpt, (x) => x.excerpt))}`,
     `pubDate: ${pubDate}`,
     `locale: ${q(loc)}`,

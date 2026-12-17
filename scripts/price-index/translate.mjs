@@ -81,7 +81,7 @@ export function saveTm(dir, loc, tm) {
 export function segments(doc) {
   const out = [
     [doc.title, (t, s) => (t.title = s)],
-    [doc.description, (t, s) => (t.description = s)],
+    ...doc.descriptions.map((d, i) => [d, (t, s) => (t.descriptions[i] = s)]),
     [doc.excerpt, (t, s) => (t.excerpt = s)],
   ];
   doc.faq.forEach((f, i) => {
@@ -96,6 +96,7 @@ export function segments(doc) {
 }
 
 const skeleton = (doc) => ({
+  descriptions: [],
   faq: doc.faq.map(() => ({})),
   body: doc.body.map((b) => (b.ul ? { ul: [] } : {})),
 });

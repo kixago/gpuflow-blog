@@ -102,14 +102,17 @@ const posts = { en: enMd };
 const wanted = opt.locales ? opt.locales.split(",") : LOCALES;
 const used = {};
 for (const loc of LOCALES.filter((l) => l !== "en" && wanted.includes(l))) {
+  // Segments this run already got right are kept between attempts.
   const tm = loadTm(DATA, loc);
   const fresh = new Set();
   let last = null;
   for (let attempt = 0; attempt < 3; attempt++) {
     log(`${loc}: attempt ${attempt + 1}`);
     const t = await translateDoc(doc, loc, { tm, fresh, mode: opt.translator, attempt, log });
+    for (const [src, out] of Object.entries(t.used)) tm[src] = out;
     if (t.missing.length) {
       last = { errs: [`untranslated ${t.missing.length}: ${t.missing[0]}`] };
+      log(`${loc}: attempt ${attempt + 1} failed: ${last.errs[0]}`);
       if (opt.translator === "none") break;
       continue;
     }
@@ -125,8 +128,9 @@ for (const loc of LOCALES.filter((l) => l !== "en" && wanted.includes(l))) {
       used[loc] = t.used;
       break;
     }
+    log(`${loc}: attempt ${attempt + 1} failed: ${last.errs.join("; ")}`);
     if (last.errs.some((e) => e.startsWith("title"))) fresh.add(doc.title.text);
-    if (last.errs.some((e) => e.startsWith("description"))) fresh.add(doc.description.text);
+    if (last.errs.some((e) => e.startsWith("description"))) for (const d of doc.descriptions) fresh.add(d.text);
     const general = last.errs.filter((e) => !/^(title|description) /.test(e));
     if (general.length) for (const s of attempt ? Object.keys(t.used) : t.machine) fresh.add(s);
     if (opt.out) posts[`_failed/${loc}`] = md;
