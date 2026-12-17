@@ -47,7 +47,9 @@ function table(rows, loc) {
 const q = (s) => JSON.stringify(s);
 
 function pickDescription(doc, tr, loc) {
-  const all = doc.descriptions.map((d, i) => fill(d, tr ? tr.descriptions[i].text : d.text, loc));
+  const all = doc.descriptions
+    .map((d, i) => (tr ? tr.descriptions[i] && fill(d, tr.descriptions[i].text, loc) : fill(d, d.text, loc)))
+    .filter(Boolean);
   return all.find((s) => descriptionFits(s, loc)) ?? all[0];
 }
 

@@ -17,9 +17,23 @@ const MODEL = process.env.PRICE_INDEX_MODEL || "translategemma:12b";
 const THREADS = Number(process.env.PRICE_INDEX_THREADS) || 16;
 const TEMPERATURES = [0, 0.3, 0.6];
 
+const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+
+// Names only the markers this text has: a general mention of tags made the
+// model add link tags to sentences that had none.
+function keep(text) {
+  const out = [];
+  const vals = text.match(/\{\d+\}/g) ?? [];
+  if (vals.length) out.push(`The text contains the placeholder${vals.length > 1 ? "s" : ""} ${list(vals)}: copy each one exactly once into the translation, unchanged.`);
+  const tags = [...text.matchAll(/<a(\d+)>/g)].map(([, i]) => `<a${i}> and </a${i}>`);
+  if (tags.length) out.push(`Keep the tag pair${tags.length > 1 ? "s" : ""} ${list(tags)} around the words they enclose.`);
+  if (text.includes("**")) out.push("Keep the ** markers.");
+  return out.length ? ` ${out.join(" ")}` : "";
+}
+
 export function prompt(text, loc) {
   const [t, code] = LANG[loc];
-  return `You are a professional English (en) to ${t} (${code}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to ${t} grammar, vocabulary, and cultural sensitivities. Keep every placeholder such as {0}, every tag such as <a0> and </a0>, and every ** exactly as written. Produce only the ${t} translation, without any additional explanations or commentary. Please translate the following English text into ${t}:\n\n\n${text}`;
+  return `You are a professional English (en) to ${t} (${code}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to ${t} grammar, vocabulary, and cultural sensitivities.${keep(text)} Produce only the ${t} translation, without any additional explanations or commentary. Please translate the following English text into ${t}:\n\n\n${text}`;
 }
 
 async function ollama(text, loc, temperature) {
@@ -55,12 +69,50 @@ export function problem(src, out) {
   return null;
 }
 
-// Strips what the model sometimes wraps an answer in.
+// Strips what the model sometimes wraps an answer in, and link tags the
+// source never had.
 function tidy(src, out) {
   let s = out.replace(/^```\w*\n?|\n?```$/g, "").trim();
   if (/^["“«]/.test(s) && /["”»]$/.test(s) && !/^["“«]/.test(src)) s = s.slice(1, -1).trim();
-  // Lists: some answers repeat the bullet or join lines.
-  return s.replace(/\s*\n+\s*/g, " ");
+  s = s.replace(/<\/?a(\d+)>/g, (m, i) => (src.includes(`<a${i}>`) ? m : ""));
+  return s.replace(/\s*\n+\s*/g, " ").replace(/ {2,}/g, " ");
+}
+
+// Sentences of a segment, for a second try in smaller pieces. Splits only
+// outside link tags.
+function sentences(text) {
+  const out = [];
+  let cur = "";
+  let depth = 0;
+  for (const part of text.split(/(<\/?a\d+>)/)) {
+    if (/^<a\d+>$/.test(part)) depth++;
+    if (/^<\/a\d+>$/.test(part)) depth--;
+    if (depth || part.startsWith("<")) {
+      cur += part;
+      continue;
+    }
+    const bits = part.split(/(?<=[.:;?!])\s+(?=[A-Z*{])/);
+    cur += bits[0];
+    for (const b of bits.slice(1)) {
+      out.push(cur);
+      cur = b;
+    }
+  }
+  out.push(cur);
+  return out.filter((s) => s.trim());
+}
+
+const JOIN = { ja: "", zh_cn: "", zh_tw: "" };
+
+async function tryTranslate(src, loc, temperatures, log) {
+  let why = "";
+  for (const temperature of temperatures) {
+    const got = tidy(src, await ollama(src, loc, temperature));
+    why = problem(src, got);
+    if (!why) return { out: got };
+    log(`  ${loc}: retry (${why}): ${src.slice(0, 60)}`);
+  }
+  return { why };
 }
 
 export const tmPath = (dir, loc) => `${dir}/tm/${loc}.json`;
@@ -101,7 +153,8 @@ const skeleton = (doc) => ({
   body: doc.body.map((b) => (b.ul ? { ul: [] } : {})),
 });
 
-// Translates a post into one locale. `fresh` lists English texts the memory
+// Translates a post into one locale. The description comes in three
+// lengths; a language needs only one of them. `fresh` lists English texts the memory
 // must not answer (they failed a gate last time); `mode` "none" uses the
 // memory only. Returns { tr, used, missing, machine }: `used` maps every
 // English text to the translation taken, `machine` the ones Ollama wrote.
@@ -110,29 +163,40 @@ export async function translateDoc(doc, loc, { tm, fresh = new Set(), mode = "ol
   const used = {};
   const machine = new Set();
   const missing = [];
+  const descriptions = new Set(doc.descriptions.map((d) => d.text));
+  const descMissing = [];
   for (const [seg, put] of segments(doc)) {
     const src = seg.text;
     let out = !fresh.has(src) ? tm[src] : undefined;
+    let why = out === undefined ? "not in memory" : "";
     if (out === undefined && mode === "ollama") {
-      let why = "";
-      for (const temperature of TEMPERATURES.slice(Math.min(attempt, 1))) {
-        const got = tidy(src, await ollama(src, loc, temperature));
-        why = problem(src, got);
-        if (!why) {
-          out = got;
-          machine.add(src);
-          break;
+      let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log);
+      // Whole segment kept losing markers: try it a sentence at a time.
+      const parts = r.out === undefined ? sentences(src) : [];
+      if (parts.length > 1) {
+        log(`  ${loc}: sentence by sentence: ${src.slice(0, 60)}`);
+        const done = [];
+        for (const p of parts) {
+          const s = await tryTranslate(p, loc, TEMPERATURES.slice(0, 2), log);
+          if (s.out === undefined) break;
+          done.push(s.out);
         }
-        log(`  ${loc}: retry (${why}): ${src.slice(0, 60)}`);
+        const joined = done.join(JOIN[loc] ?? " ");
+        if (done.length === parts.length && !problem(src, joined)) r = { out: joined };
       }
-      if (out === undefined) missing.push(`${why}: ${src.slice(0, 80)}`);
-    } else if (out === undefined) {
-      missing.push(`not in memory: ${src.slice(0, 80)}`);
+      if (r.out !== undefined) {
+        out = r.out;
+        machine.add(src);
+      } else why = r.why;
+    }
+    if (out === undefined) {
+      (descriptions.has(src) ? descMissing : missing).push(`${why}: ${src.slice(0, 80)}`);
     }
     if (out !== undefined) {
       put(tr, { text: out });
       used[src] = out;
     }
   }
+  if (descMissing.length === descriptions.size) missing.push(...descMissing);
   return { tr, used, missing, machine };
 }
