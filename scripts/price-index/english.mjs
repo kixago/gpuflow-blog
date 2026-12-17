@@ -78,9 +78,9 @@ export function english(d) {
   // (CJK) than English, and the description has a length gate. The renderer
   // takes the first that fits, in this order.
   const descriptions = [
-    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity.`,
-    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, and what each one earns its owner after fees and electricity.`,
-    seg`What ${int(N)} GPUs rented for per hour on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity. Each card gets its cheap-end and median price, and the electricity price at which renting it out stops paying.`,
+    seg`Hourly rental prices for ${int(N)} GPUs on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity.`,
+    seg`Hourly rental prices for ${int(N)} GPUs on ${day(d.asOf)}, and what each one earns its owner after fees and electricity.`,
+    seg`Hourly rental prices for ${int(N)} GPUs on ${day(d.asOf)}, from the ${gpu(byMe[0])} to the ${gpu(byMe.at(-1))}, and what each one earns its owner after fees and electricity. Each card gets its cheap-end and median price, and the electricity price at which renting it out stops paying.`,
   ];
 
   const exSegs = [];

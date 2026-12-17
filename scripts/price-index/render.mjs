@@ -50,7 +50,24 @@ function pickDescription(doc, tr, loc) {
   const all = doc.descriptions
     .map((d, i) => (tr ? tr.descriptions[i] && fill(d, tr.descriptions[i].text, loc) : fill(d, d.text, loc)))
     .filter(Boolean);
-  return all.find((s) => descriptionFits(s, loc)) ?? all[0];
+  const fits = all.find((s) => descriptionFits(s, loc));
+  if (fits) return fits;
+  // All too long: cut the shortest that is still long enough, at a word or
+  // clause break, the way the app cuts its meta descriptions.
+  const long = all.filter((s) => [...s].length > 175).sort((a, b) => a.length - b.length)[0];
+  return long ? clip(long, 174) : all[0];
+}
+
+function clip(s, max) {
+  const chars = [...s].slice(0, max - 1);
+  let cut = chars.length;
+  for (let i = chars.length - 1; i > max * 0.7; i--) {
+    if (/[\s,，、;；]/.test(chars[i])) {
+      cut = i;
+      break;
+    }
+  }
+  return `${chars.slice(0, cut).join("").replace(/[\s,，、;；:：.。-]+$/, "")}…`;
 }
 
 // doc: english() output; tr: same shape with translated texts (or null for
