@@ -38,6 +38,7 @@ add(head, `<b>${esc(head)}</b>`);
 if (detail && outcome !== "failed") add(`Note: ${detail}`);
 if (r.status && outcome === "failed") add(`Run status: ${r.status}`);
 for (const e of r.errors ?? []) add(`- ${e}`);
+for (const n of r.notes ?? []) add(`Note: ${n}`);
 if (r.url && outcome !== "failed") add(`English: ${r.url}`, `English: <a href="${esc(r.url)}">${esc(r.url)}</a>`);
 const skipped = Object.entries(r.skipped ?? {});
 if (skipped.length) {

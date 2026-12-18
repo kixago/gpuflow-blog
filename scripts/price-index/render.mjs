@@ -1,6 +1,6 @@
 // A post (English or translated segments) written out as Markdown for one
 // locale: values in the locale's formats, links into the locale's pages.
-import { CJK, TABLE_HEAD, appLocale, kwhUnit, money, gb, value } from "./format.mjs";
+import { CJK, TABLE_HEAD, appLocale, currencyOf, kwhUnit, money, gb, value } from "./format.mjs";
 
 // The description's length gate (validate.mjs checks the same).
 export const descriptionFits = (s, loc) => {
@@ -92,7 +92,8 @@ export function render(doc, tr, loc, { rows, pubDate }) {
     ]),
     "---",
   ];
-  const blocks = doc.body.map((b, i) => {
+  const blocks = doc.body.flatMap((b, i) => {
+    if (b.fx && currencyOf(loc) === "USD") return [];
     if (b.table) return table(rows, loc);
     if (b.h2) return `## ${t(b.h2, (x) => x.body[i].h2)}`;
     if (b.p) return t(b.p, (x) => x.body[i].p);

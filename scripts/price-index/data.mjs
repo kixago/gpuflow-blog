@@ -17,6 +17,33 @@ const MIN_MODELS = 40;
 const MAX_AGE_DAYS = 7;
 const PRICE_BOUNDS = [0.01, 50];
 
+// The day's exchange rates for the posts' currencies, per US dollar, from
+// Frankfurter (as the app uses). Rows that look wrong are dropped; a
+// currency without a rate stays in dollars (format.mjs).
+const FX_URL = process.env.PRICE_INDEX_FX_URL || "https://api.frankfurter.dev/v2/rates";
+
+export async function fetchRates(codes) {
+  const url = new URL(FX_URL);
+  url.searchParams.set("base", "usd");
+  url.searchParams.set("quotes", codes.join(",").toLowerCase());
+  const res = await fetch(url, {
+    headers: { "User-Agent": "gpuflow-price-index/1.0 (+https://gpuflow.app)" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`Frankfurter answered ${res.status}`);
+  const rows = await res.json();
+  const rates = {};
+  let date = null;
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (r?.base !== "USD" || !codes.includes(r.quote)) continue;
+    if (!(Number.isFinite(r.rate) && r.rate > 0 && r.rate < 1_000_000)) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) continue;
+    rates[r.quote] = r.rate;
+    if (!date || r.date > date) date = r.date;
+  }
+  return { rates, date };
+}
+
 export async function fetchModels() {
   const res = await fetch(MCP_URL, {
     method: "POST",

@@ -104,19 +104,21 @@ function sentences(text) {
 
 const JOIN = { ja: "", zh_cn: "", zh_tw: "" };
 
-// Names and numbers go to the model as themselves: it keeps "RTX 3090" and
-// "$0.21" far more reliably than "{1}". Each comes back as its placeholder,
-// written either the English way or the target language's way ("0,21 $").
-// Only a value that is unique in the text, and not part of another, is sent
-// this way; dates and months stay placeholders (the model translates them).
-const LITERAL = new Set(["name", "usd", "usd0", "pct", "num", "int", "gb"]);
+// GPU names and memory sizes go to the model as themselves: it keeps
+// "RTX 3090" and "24 GB" far more reliably than "{1}". Each comes back as
+// its placeholder, written either the English way or the target language's
+// way ("24 Go"). Prices and percentages stay placeholders: languages write
+// them too many ways ("0,63 US-Dollar", "40 Prozent") to map back. A value
+// that is not unique in the text stays a placeholder too.
+const AS_IS = new Set(["name", "gb"]);
+const NONE = new Set();
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-function literalValues(text, seg, loc) {
+function literalValues(text, seg, loc, kinds) {
   const found = [];
   for (const [tok, i] of text.matchAll(/\{(\d+)\}/g)) {
     const v = seg?.vals[Number(i)];
-    if (!v || !LITERAL.has(v.t)) continue;
+    if (!v || !kinds.has(v.t)) continue;
     const forms = [...new Set([value(v, "en"), value(v, loc)])];
     found.push({ tok, en: forms[0], forms });
   }
@@ -140,9 +142,9 @@ function literalValues(text, seg, loc) {
   return { send, back };
 }
 
-async function tryTranslate(src, loc, temperatures, log, seg) {
+async function tryTranslate(src, loc, temperatures, log, seg, kinds = AS_IS) {
   let why = "";
-  const { send, back } = literalValues(src, seg, loc);
+  const { send, back } = literalValues(src, seg, loc, kinds);
   for (const temperature of temperatures) {
     const raw = tidy(send, await ollama(send, loc, temperature));
     const got = back(raw);
@@ -209,13 +211,16 @@ export async function translateDoc(doc, loc, { tm, fresh = new Set(), mode = "ol
     let why = out === undefined ? "not in memory" : "";
     if (out === undefined && mode === "ollama") {
       let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log, seg);
+      // Names as names didn't take: once more with every value a placeholder.
+      if (r.out === undefined) r = await tryTranslate(src, loc, [0.3], log, seg, NONE);
       // Whole segment kept losing markers: try it a sentence at a time.
       const parts = r.out === undefined ? sentences(src) : [];
       if (parts.length > 1) {
         log(`  ${loc}: sentence by sentence: ${src.slice(0, 60)}`);
         const done = [];
         for (const p of parts) {
-          const s = await tryTranslate(p, loc, TEMPERATURES.slice(0, 2), log, seg);
+          let s = await tryTranslate(p, loc, TEMPERATURES.slice(0, 2), log, seg);
+          if (s.out === undefined) s = await tryTranslate(p, loc, [0.3], log, seg, NONE);
           if (s.out === undefined) break;
           done.push(s.out);
         }

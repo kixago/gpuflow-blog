@@ -161,6 +161,11 @@ export function english(d) {
     seg`**Break-even electricity** is the electricity price at which that rent and the power bill cancel out. Most cards draw less than their rated power under real workloads, so the true break-even is usually higher.`,
     concat(tableNote),
   ]);
+  // Shown only in languages priced in another currency (render.mjs).
+  body.push({
+    fx: true,
+    p: seg`Prices on this page are converted from US dollars at the exchange rate of ${day(d.fxDate ?? d.asOf)}.`,
+  });
 
   H(seg`${month(d.asOf)} prices`);
   body.push({ table: true });

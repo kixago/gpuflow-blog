@@ -48,6 +48,24 @@ const INTL = {
   ar: "ar-SA-u-ca-gregory-nu-latn", hi: "hi-IN",
 };
 
+// The currency each language's post is priced in. Market prices are in US
+// dollars; other currencies are converted at the day's rate (run.mjs fetches
+// them from Frankfurter, as the app does). A language whose currency has no
+// rate that day, or whose readers span many currencies, stays in dollars.
+// RUB stays out, as in the app.
+export const CURRENCY = {
+  en: "USD", de: "EUR", es: "EUR", fr: "EUR", he: "ILS", hi: "INR",
+  ja: "JPY", ko: "KRW", pt_br: "BRL", ru: "USD", zh_cn: "CNY", zh_tw: "TWD",
+  ar: "USD",
+};
+
+let RATES = {};
+export const setRates = (r) => (RATES = r ?? {});
+export const currencyOf = (loc) => {
+  const c = CURRENCY[loc] ?? "USD";
+  return c !== "USD" && RATES[c] > 0 ? c : "USD";
+};
+
 const COMMA = new Set(["de", "es", "fr", "pt_br", "ru"]);
 const SPACED_PCT = new Set(["de", "es", "fr", "ru"]);
 
@@ -56,7 +74,27 @@ const dec = (x, dp, loc) => {
   return COMMA.has(loc) ? s.replace(".", ",") : s;
 };
 
+// Hourly prices keep two decimals (one for yen-like currencies, whose
+// amounts are larger); monthly amounts are whole units.
+function local(x, loc, dp, code) {
+  const v = x * RATES[code];
+  const whole = new Intl.NumberFormat("en", { style: "currency", currency: code }).resolvedOptions().maximumFractionDigits === 0;
+  const d = dp === 0 ? 0 : whole ? (Math.abs(v) < 10 ? 1 : 0) : Math.abs(v) >= 100 ? 0 : 2;
+  const s = new Intl.NumberFormat(INTL[loc], {
+    style: "currency",
+    currency: code,
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  })
+    .format(v)
+    .replace(/[\u200e\u200f]/g, "")
+    .replace(/^-/, "−");
+  return code === "TWD" ? s.replace("$", "NT$") : s;
+}
+
 export function money(x, loc, dp = 2) {
+  const code = currencyOf(loc);
+  if (code !== "USD") return local(x, loc, dp, code);
   const neg = x < 0 && Number(Math.abs(x).toFixed(dp)) !== 0;
   const s = dec(Math.abs(x), dp, loc);
   const out = ["de", "es", "fr"].includes(loc)

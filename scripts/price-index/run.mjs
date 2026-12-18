@@ -6,6 +6,7 @@
 //   node scripts/price-index/run.mjs [options]       (from the repo root)
 //
 //   --data FILE        use a saved list_gpu_models result instead of the MCP
+//   --fx FILE          use saved exchange rates instead of Frankfurter
 //   --today YYYY-MM-DD the run date (pubDate, data age check); default today, UTC
 //   --translator X     ollama (default) or none (translation memory only)
 //   --locales a,b      only these locales besides en
@@ -20,9 +21,9 @@
 // published), 2 data failed its sanity checks, 3 English failed its gates.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { fetchModels, rows as toRows, sanity } from "./data.mjs";
+import { fetchModels, fetchRates, rows as toRows, sanity } from "./data.mjs";
 import { english } from "./english.mjs";
-import { LOCALES, money, pct, slugMonth } from "./format.mjs";
+import { CURRENCY, LOCALES, currencyOf, money, pct, setRates, slugMonth } from "./format.mjs";
 import { render } from "./render.mjs";
 import { loadTm, saveTm, tmPath, translateDoc } from "./translate.mjs";
 import { check, line } from "./validate.mjs";
@@ -30,6 +31,7 @@ import { check, line } from "./validate.mjs";
 const { values: opt } = parseArgs({
   options: {
     data: { type: "string" },
+    fx: { type: "string" },
     today: { type: "string" },
     translator: { type: "string", default: "ollama" },
     locales: { type: "string" },
@@ -89,8 +91,24 @@ if (prevYm && existsSync(postPath("en", slugFor(prevYm)))) {
 }
 log(`${asOf}: ${rows.length} GPUs, excluded ${excluded.join(", ") || "none"}, previous ${prev?.slug ?? "none"}`);
 
+// ---- exchange rates (a failure leaves every post in dollars)
+const codes = [...new Set(Object.values(CURRENCY))].filter((c) => c !== "USD");
+let fx = { rates: {}, date: null };
+try {
+  fx = opt.fx ? JSON.parse(readFileSync(opt.fx, "utf8")) : await fetchRates(codes);
+} catch (e) {
+  log(`exchange rates unavailable, all posts in US dollars: ${e.message}`);
+  report.notes = [...(report.notes ?? []), `No exchange rates (${e.message}): every language priced in US dollars.`];
+}
+setRates(fx.rates);
+report.fx = fx;
+const missingFx = codes.filter((c) => !(fx.rates?.[c] > 0));
+if (missingFx.length && Object.keys(fx.rates ?? {}).length)
+  report.notes = [...(report.notes ?? []), `No rate for ${missingFx.join(", ")}: those languages priced in US dollars.`];
+log(`currencies: ${LOCALES.map((l) => `${l} ${currencyOf(l)}`).join(", ")} (rates of ${fx.date ?? "none"})`);
+
 // ---- English
-const doc = english({ ym, asOf, today, rows, excluded, prev });
+const doc = english({ ym, asOf, today, rows, excluded, prev, fxDate: fx.date });
 const ctx = { rows, pubDate: today };
 const enMd = render(doc, null, "en", ctx);
 const enCheck = check(enMd, enMd, "en");
@@ -155,6 +173,7 @@ if (opt.out) {
 }
 for (const loc of report.published) write(postPath(loc, slug), posts[loc]);
 write(`${DATA}/${ym}.json`, `${JSON.stringify(raw, null, 2)}\n`);
+write(`${DATA}/${ym}.fx.json`, `${JSON.stringify(fx, null, 2)}\n`);
 for (const [loc, entries] of Object.entries(used)) {
   saveTm(DATA, loc, { ...loadTm(DATA, loc), ...entries });
   report.files.push(tmPath(DATA, loc));
