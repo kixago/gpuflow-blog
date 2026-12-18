@@ -195,13 +195,13 @@ export function english(d) {
   else if (c48 && r4090)
     P(seg`**The cheapest 48 GB card is the ${gpu(c48)}.** Its median offer was ${usd(c48.me)} an hour against ${usd(r4090.me)} for an ${gpu(r4090)}. If your model needs more than 24 GB of VRAM, it runs it without splitting it across two cards. Our guide to ${vramLink} shows where that line falls.`);
   if (c24 && r4090 && c24 !== r4090)
-    P(seg`**The ${gpu(c24)} is the cheapest 24 GB card.** At ${usd(c24.me)} at the median it costs ${pct((c24.me / r4090.me) * 100)} of an ${gpu(r4090)}. For inference on models that fit in 24 GB, that is often the better buy per hour.`);
+    P(seg`**The ${gpu(c24)} is the cheapest 24 GB card.** Its median price of ${usd(c24.me)} is ${pct((c24.me / r4090.me) * 100)} of what an ${gpu(r4090)} costs. For inference on models that fit in 24 GB, that is often the better buy per hour.`);
   const r5090 = get("RTX 5090");
   if (r5090 && r4090 && r5090.me > r4090.me)
     P(seg`**The ${gpu(r5090)} costs ${pct((r5090.me / r4090.me - 1) * 100)} more than an ${gpu(r4090)} for ${pct((r5090.vram / r4090.vram - 1) * 100)} more VRAM.** Its median was ${usd(r5090.me)} against ${usd(r4090.me)}. You pay for the speed and the ${gbv(r5090.vram)}, so it makes sense when one of them is what limits you.`);
   const h100 = get("H100 PCIe");
   if (h100 && r4090)
-    P(seg`**An ${gpu(h100)} costs about ${num(h100.me / r4090.me)} times an ${gpu(r4090)}.** ${usd(h100.me)} against ${usd(r4090.me)} at the median. For jobs that fit on a consumer card, the consumer card is far cheaper per hour; the ${gpu(h100)} earns its price on work that needs its ${gbv(h100.vram)} or its memory bandwidth.`);
+    P(seg`**An ${gpu(h100)} costs about ${num(h100.me / r4090.me)} times as much as an ${gpu(r4090)}.** Their median prices were ${usd(h100.me)} and ${usd(r4090.me)}. For jobs that fit on a consumer card, the consumer card is far cheaper per hour; the data-center card earns its price on work that needs its ${gbv(h100.vram)} of memory or its bandwidth.`);
 
   H(seg`Is your GPU worth renting out?`);
   if (owner.length) {

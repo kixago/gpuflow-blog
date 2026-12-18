@@ -8,7 +8,7 @@
 // the memory sticks.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { LANG } from "./format.mjs";
+import { LANG, value } from "./format.mjs";
 
 const OLLAMA = (process.env.PRICE_INDEX_OLLAMA_URL || "http://127.0.0.1:11434").replace(/\/+$/, "");
 const MODEL = process.env.PRICE_INDEX_MODEL || "translategemma:12b";
@@ -104,11 +104,49 @@ function sentences(text) {
 
 const JOIN = { ja: "", zh_cn: "", zh_tw: "" };
 
-async function tryTranslate(src, loc, temperatures, log) {
+// Names and numbers go to the model as themselves: it keeps "RTX 3090" and
+// "$0.21" far more reliably than "{1}". Each comes back as its placeholder,
+// written either the English way or the target language's way ("0,21 $").
+// Only a value that is unique in the text, and not part of another, is sent
+// this way; dates and months stay placeholders (the model translates them).
+const LITERAL = new Set(["name", "usd", "usd0", "pct", "num", "int", "gb"]);
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function literalValues(text, seg, loc) {
+  const found = [];
+  for (const [tok, i] of text.matchAll(/\{(\d+)\}/g)) {
+    const v = seg?.vals[Number(i)];
+    if (!v || !LITERAL.has(v.t)) continue;
+    const forms = [...new Set([value(v, "en"), value(v, loc)])];
+    found.push({ tok, en: forms[0], forms });
+  }
+  const plain = text.replace(/\{\d+\}/g, " ");
+  const safe = found.filter(
+    (f) =>
+      found.filter((g) => g.forms.some((x) => f.forms.some((y) => x.includes(y) || y.includes(x)))).length === 1 &&
+      !f.forms.some((x) => plain.includes(x)),
+  );
+  let send = text;
+  for (const f of safe) send = send.replace(f.tok, () => f.en);
+  const back = (out) => {
+    let s = out;
+    for (const f of safe) {
+      const re = new RegExp(`(?<![\\w.,])(?:${f.forms.map(esc).join("|")})(?![\\w]|[.,]\\d)`, "g");
+      if ((s.match(re) ?? []).length !== 1) return null;
+      s = s.replace(re, f.tok);
+    }
+    return s;
+  };
+  return { send, back };
+}
+
+async function tryTranslate(src, loc, temperatures, log, seg) {
   let why = "";
+  const { send, back } = literalValues(src, seg, loc);
   for (const temperature of temperatures) {
-    const got = tidy(src, await ollama(src, loc, temperature));
-    why = problem(src, got);
+    const raw = tidy(send, await ollama(send, loc, temperature));
+    const got = back(raw);
+    why = got === null ? "a name or number changed" : problem(src, got);
     if (!why) return { out: got };
     log(`  ${loc}: retry (${why}): ${src.slice(0, 60)}`);
   }
@@ -170,14 +208,14 @@ export async function translateDoc(doc, loc, { tm, fresh = new Set(), mode = "ol
     let out = !fresh.has(src) ? tm[src] : undefined;
     let why = out === undefined ? "not in memory" : "";
     if (out === undefined && mode === "ollama") {
-      let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log);
+      let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log, seg);
       // Whole segment kept losing markers: try it a sentence at a time.
       const parts = r.out === undefined ? sentences(src) : [];
       if (parts.length > 1) {
         log(`  ${loc}: sentence by sentence: ${src.slice(0, 60)}`);
         const done = [];
         for (const p of parts) {
-          const s = await tryTranslate(p, loc, TEMPERATURES.slice(0, 2), log);
+          const s = await tryTranslate(p, loc, TEMPERATURES.slice(0, 2), log, seg);
           if (s.out === undefined) break;
           done.push(s.out);
         }
