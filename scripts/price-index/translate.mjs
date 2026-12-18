@@ -8,6 +8,7 @@
 // the memory sticks.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { Converter } from "opencc-js";
 import { LANG, value } from "./format.mjs";
 
 const OLLAMA = (process.env.PRICE_INDEX_OLLAMA_URL || "http://127.0.0.1:11434").replace(/\/+$/, "");
@@ -16,6 +17,11 @@ const MODEL = process.env.PRICE_INDEX_MODEL || "translategemma:12b";
 // model when it changes.
 const THREADS = Number(process.env.PRICE_INDEX_THREADS) || 16;
 const TEMPERATURES = [0, 0.3, 0.6];
+
+// TranslateGemma slips simplified characters into Traditional Chinese.
+// OpenCC turns them into Taiwan forms and leaves traditional text as it is.
+const toTaiwan = Converter({ from: "cn", to: "twp" });
+const script = (loc, s) => (loc === "zh_tw" ? toTaiwan(s) : s);
 
 const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
@@ -146,7 +152,7 @@ async function tryTranslate(src, loc, temperatures, log, seg, kinds = AS_IS) {
   let why = "";
   const { send, back } = literalValues(src, seg, loc, kinds);
   for (const temperature of temperatures) {
-    const raw = tidy(send, await ollama(send, loc, temperature));
+    const raw = script(loc, tidy(send, await ollama(send, loc, temperature)));
     const got = back(raw);
     why = got === null ? "a name or number changed" : problem(src, got);
     if (!why) return { out: got };
@@ -207,7 +213,7 @@ export async function translateDoc(doc, loc, { tm, fresh = new Set(), mode = "ol
   const descMissing = [];
   for (const [seg, put] of segments(doc)) {
     const src = seg.text;
-    let out = !fresh.has(src) ? tm[src] : undefined;
+    let out = !fresh.has(src) && tm[src] !== undefined ? script(loc, tm[src]) : undefined;
     let why = out === undefined ? "not in memory" : "";
     if (out === undefined && mode === "ollama") {
       let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log, seg);

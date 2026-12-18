@@ -9,7 +9,7 @@
 //   --fx FILE          use saved exchange rates instead of Frankfurter
 //   --today YYYY-MM-DD the run date (pubDate, data age check); default today, UTC
 //   --translator X     ollama (default) or none (translation memory only)
-//   --locales a,b      only these locales besides en
+//   --locales a,b      only these locales besides en (or PRICE_INDEX_LOCALES)
 //   --out DIR          dry run: write the posts under DIR, touch nothing else
 //   --report FILE      write the run's report as JSON
 //   --force            run even if this month's post exists
@@ -17,7 +17,13 @@
 // Without --out it writes the posts into src/content/blog, the data snapshot
 // to data/price-index/YYYY-MM.json, the translation memory, and sets last
 // month's post to featured: false. The report's `files` lists every path it
-// wrote, for an explicit git add. Exit codes: 0 done (or already
+// wrote, for an explicit git add.
+//
+// Every language that passes its gates, in a dry run too, is kept in a
+// cache outside the checkout ($STATE_DIRECTORY/tm-cache under systemd, or
+// PRICE_INDEX_CACHE), so a later run only sends the model what is new or
+// what failed. The repo's memory wins over the cache where both have a
+// sentence. Exit codes: 0 done (or already
 // published), 2 data failed its sanity checks, 3 English failed its gates.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
@@ -117,11 +123,15 @@ if (enCheck.errs.length) finish("English failed its gates", 3);
 const posts = { en: enMd };
 
 // ---- translations
-const wanted = opt.locales ? opt.locales.split(",") : LOCALES;
+const only = opt.locales ?? process.env.PRICE_INDEX_LOCALES;
+const wanted = only ? only.split(",") : LOCALES;
+const CACHE =
+  process.env.PRICE_INDEX_CACHE ||
+  (process.env.STATE_DIRECTORY ? `${process.env.STATE_DIRECTORY}/tm-cache` : null);
 const used = {};
 for (const loc of LOCALES.filter((l) => l !== "en" && wanted.includes(l))) {
   // Segments this run already got right are kept between attempts.
-  const tm = loadTm(DATA, loc);
+  const tm = { ...(CACHE ? loadTm(CACHE, loc) : {}), ...loadTm(DATA, loc) };
   const fresh = new Set();
   let last = null;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -144,6 +154,7 @@ for (const loc of LOCALES.filter((l) => l !== "en" && wanted.includes(l))) {
     if (!last.errs.length) {
       posts[loc] = md;
       used[loc] = t.used;
+      if (CACHE) saveTm(CACHE, loc, { ...loadTm(CACHE, loc), ...t.used });
       break;
     }
     log(`${loc}: attempt ${attempt + 1} failed: ${last.errs.join("; ")}`);
@@ -169,6 +180,8 @@ const write = (path, s) => {
 if (opt.out) {
   for (const [loc, md] of Object.entries(posts)) if (md) write(`${opt.out}/${loc}/${slug}.md`, md);
   write(`${opt.out}/reddit.md`, report.reddit);
+  write(`${opt.out}/data.json`, `${JSON.stringify(raw, null, 2)}\n`);
+  write(`${opt.out}/fx.json`, `${JSON.stringify(fx, null, 2)}\n`);
   finish("dry run", 0);
 }
 for (const loc of report.published) write(postPath(loc, slug), posts[loc]);
