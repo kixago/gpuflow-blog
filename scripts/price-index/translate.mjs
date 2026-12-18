@@ -17,6 +17,12 @@ const MODEL = process.env.PRICE_INDEX_MODEL || "translategemma:12b";
 // model when it changes.
 const THREADS = Number(process.env.PRICE_INDEX_THREADS) || 16;
 const TEMPERATURES = [0, 0.3, 0.6];
+// A sentence and its prompt need a few hundred tokens. Ollama's default
+// context sizes the model's working memory for far more than that, which
+// the 27B model can't fit under the container's memory limit.
+const CONTEXT = Number(process.env.PRICE_INDEX_CONTEXT) || 4096;
+// Ollama restarts on its own after a crash; wait for it rather than lose the run.
+const RETRY_WAITS = [30, 60, 120, 240];
 
 // TranslateGemma slips simplified characters into Traditional Chinese.
 // OpenCC turns them into Taiwan forms and leaves traditional text as it is.
@@ -60,7 +66,7 @@ export function prompt(text, loc) {
   return `You are a professional English (en) to ${t} (${code}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to ${t} grammar, vocabulary, and cultural sensitivities.${keep(text)} Produce only the ${t} translation, without any additional explanations or commentary. Please translate the following English text into ${t}:\n\n\n${text}`;
 }
 
-async function ollama(text, loc, temperature) {
+async function ask(text, loc, temperature) {
   const res = await fetch(`${OLLAMA}/api/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -69,14 +75,29 @@ async function ollama(text, loc, temperature) {
       messages: [{ role: "user", content: prompt(text, loc) }],
       stream: false,
       keep_alive: "30m",
-      options: { temperature, num_thread: THREADS },
+      options: { temperature, num_thread: THREADS, num_ctx: CONTEXT },
     }),
     signal: AbortSignal.timeout(600_000),
   });
+  if (res.status >= 500) throw Object.assign(new Error(`Ollama answered ${res.status}`), { retry: true });
   if (!res.ok) throw new Error(`Ollama answered ${res.status}`);
   const out = (await res.json()).message?.content?.trim();
   if (!out) throw new Error("Ollama's answer was empty");
   return out;
+}
+
+async function ollama(text, loc, temperature) {
+  for (let i = 0; ; i++) {
+    try {
+      return await ask(text, loc, temperature);
+    } catch (e) {
+      // fetch throws a TypeError when the connection fails or drops.
+      const retry = e.retry || e instanceof TypeError || e.name === "TimeoutError";
+      if (!retry || i >= RETRY_WAITS.length) throw e;
+      console.error(`  ${loc}: Ollama unreachable (${e.message}), retrying in ${RETRY_WAITS[i]}s`);
+      await new Promise((r) => setTimeout(r, RETRY_WAITS[i] * 1000));
+    }
+  }
 }
 
 const tokens = (s) => (s.match(/\{\d+\}|<\/?a\d+>/g) ?? []).sort();
