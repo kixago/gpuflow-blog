@@ -23,6 +23,24 @@ const TEMPERATURES = [0, 0.3, 0.6];
 const toTaiwan = Converter({ from: "cn", to: "twp" });
 const script = (loc, s) => (loc === "zh_tw" ? toTaiwan(s) : s);
 
+// The model sometimes names the currency next to a price that already shows
+// its symbol ("0,35 € Euro", "¥1.41元"). Dropped from the template, so the
+// memory keeps the clean form.
+const WORDS =
+  "US-Dollars?|Dollars?|dollars?|dólares|dólar|USD|Euros?|euros?|EUR|reais|долл\\.|доллар(?:ов|а)?|евро|دولار(?:ًا|ا|ات)?|ש\"ח|שקלים|שקל|रुपये|रुपए|रुपया|डॉलर";
+// Chinese, Japanese and Korean put no space between words; symbols need none either.
+const CJK_WORDS = "美元|人民币|人民幣|新台币|新台幣|元|円|ドル|원|달러|US\\$|NT\\$|R\\$|[€$₹₪¥￥₩]";
+const AFTER = new RegExp(`(\\{\\d+\\})(?:\\s?(?:${WORDS})(?![\\p{L}\\p{M}])|\\s?(?:${CJK_WORDS}))`, "gu");
+const BEFORE = new RegExp(`(?:(?<![\\p{L}\\p{M}])(?:${WORDS})\\s?|(?:${CJK_WORDS})\\s?)(\\{\\d+\\})`, "gu");
+function plainValues(s, seg) {
+  const kind = (tok) => seg?.vals?.[Number(tok.slice(1, -1))]?.t;
+  const money = (m, tok) => (kind(tok) === "usd" || kind(tok) === "usd0" ? tok : m);
+  return s
+    .replace(AFTER, money)
+    .replace(BEFORE, money)
+    .replace(/(\{\d+\})\.(?=\s+\p{Ll})/gu, (m, tok) => (kind(tok) === "date" ? tok : m));
+}
+
 const list = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
 // Names only the markers this text has: a general mention of tags made the
@@ -153,7 +171,8 @@ async function tryTranslate(src, loc, temperatures, log, seg, kinds = AS_IS) {
   const { send, back } = literalValues(src, seg, loc, kinds);
   for (const temperature of temperatures) {
     const raw = script(loc, tidy(send, await ollama(send, loc, temperature)));
-    const got = back(raw);
+    const back_ = back(raw);
+    const got = back_ === null ? null : plainValues(back_, seg);
     why = got === null ? "a name or number changed" : problem(src, got);
     if (!why) return { out: got };
     log(`  ${loc}: retry (${why}): ${src.slice(0, 60)}`);
@@ -213,7 +232,7 @@ export async function translateDoc(doc, loc, { tm, fresh = new Set(), mode = "ol
   const descMissing = [];
   for (const [seg, put] of segments(doc)) {
     const src = seg.text;
-    let out = !fresh.has(src) && tm[src] !== undefined ? script(loc, tm[src]) : undefined;
+    let out = !fresh.has(src) && tm[src] !== undefined ? plainValues(script(loc, tm[src]), seg) : undefined;
     let why = out === undefined ? "not in memory" : "";
     if (out === undefined && mode === "ollama") {
       let r = await tryTranslate(src, loc, TEMPERATURES.slice(Math.min(attempt, 1)), log, seg);

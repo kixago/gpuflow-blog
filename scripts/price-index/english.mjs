@@ -103,8 +103,8 @@ export function english(d) {
       q: seg`What is the cheapest GPU with 24 GB of VRAM to rent?`,
       a:
         r4090 && c24 !== r4090
-          ? seg`The ${gpu(c24)}: ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median on ${day(d.asOf)}, ${pct((c24.me / r4090.me) * 100)} of the median price of an ${gpu(r4090)}.`
-          : seg`The ${gpu(c24)}: ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median on ${day(d.asOf)}.`,
+          ? seg`On ${day(d.asOf)}, it was the ${gpu(c24)}, at ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median. Its median price was ${pct((c24.me / r4090.me) * 100)} of the median price of an ${gpu(r4090)}.`
+          : seg`On ${day(d.asOf)}, it was the ${gpu(c24)}, at ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median.`,
     });
   const old = get("GTX 1080 Ti")?.watts ? get("GTX 1080 Ti") : lowBreakEven[0];
   const r3090 = get("RTX 3090");
