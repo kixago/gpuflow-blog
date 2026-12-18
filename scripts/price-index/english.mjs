@@ -103,8 +103,8 @@ export function english(d) {
       q: seg`What is the cheapest GPU with 24 GB of VRAM to rent?`,
       a:
         r4090 && c24 !== r4090
-          ? seg`On ${day(d.asOf)}, it was the ${gpu(c24)}, at ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median. Its median price was ${pct((c24.me / r4090.me) * 100)} of the median price of an ${gpu(r4090)}.`
-          : seg`On ${day(d.asOf)}, it was the ${gpu(c24)}, at ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median.`,
+          ? seg`As of ${day(d.asOf)}, the cheapest 24 GB card was the ${gpu(c24)}: ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median. An ${gpu(r4090)} cost about ${num(r4090.me / c24.me)} times as much.`
+          : seg`As of ${day(d.asOf)}, the cheapest 24 GB card was the ${gpu(c24)}: ${usd(c24.lo)} per hour at the cheap end and ${usd(c24.me)} at the median.`,
     });
   const old = get("GTX 1080 Ti")?.watts ? get("GTX 1080 Ti") : lowBreakEven[0];
   const r3090 = get("RTX 3090");
@@ -164,7 +164,7 @@ export function english(d) {
   // Shown only in languages priced in another currency (render.mjs).
   body.push({
     fx: true,
-    p: seg`Prices on this page are converted from US dollars at the exchange rate of ${day(d.fxDate ?? d.asOf)}.`,
+    p: seg`Prices on this page are converted from US dollars using exchange rates from ${day(d.fxDate ?? d.asOf)}.`,
   });
 
   H(seg`${month(d.asOf)} prices`);
